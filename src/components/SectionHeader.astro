@@ -1,0 +1,40 @@
+---
+interface Props {
+  eyebrow?: string;
+  title: string;
+  lede?: string;
+  id?: string;
+  align?: 'left' | 'center';
+}
+
+const { eyebrow, title, lede, id, align = 'left' } = Astro.props;
+---
+
+<header class:list={['sec-head', align === 'center' && 'sec-head--center']} id={id}>
+  {eyebrow && <p class="eyebrow">{eyebrow}</p>}
+  <h2>{title}</h2>
+  {lede && <p class="lede">{lede}</p>}
+</header>
+
+<style>
+  .sec-head {
+    display: grid;
+    gap: var(--space-4);
+    max-width: 900px;
+    margin-bottom: clamp(32px, 4vw, 56px);
+  }
+
+  .sec-head h2 {
+    max-width: 18ch;
+  }
+
+  .sec-head--center {
+    justify-items: center;
+    text-align: center;
+    margin-inline: auto;
+  }
+
+  .sec-head--center h2 {
+    max-width: 22ch;
+  }
+</style>

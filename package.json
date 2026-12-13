@@ -1,0 +1,38 @@
+{
+  "name": "crazymoon-web",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "dev": "astro dev",
+    "build": "node scripts/validate-content.mjs && astro build && node scripts/postbuild.mjs",
+    "preview": "astro preview",
+    "check": "astro check",
+    "assets": "node scripts/fetch-assets.mjs",
+    "render:spots": "node scripts/render-spots.mjs",
+    "render:posters": "node scripts/render-posters.mjs",
+    "qa": "node scripts/qa.mjs"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "module",
+  "private": "true",
+  "dependencies": {
+    "@astrojs/sitemap": "^3.7.8",
+    "@fontsource-variable/fraunces": "^5.3.2",
+    "@fontsource-variable/space-grotesk": "^5.3.1",
+    "@fontsource/jetbrains-mono": "^5.3.1",
+    "astro": "^5.18.2",
+    "sharp": "^0.35.6"
+  },
+  "devDependencies": {
+    "@astrojs/check": "^0.9.12",
+    "playwright-core": "^1.66.0",
+    "typescript": "^5.9.3"
+  },
+  "overrides": {
+    "@astrojs/language-server": "2.16.0"
+  }
+}

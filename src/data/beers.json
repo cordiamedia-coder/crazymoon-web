@@ -1,0 +1,120 @@
+[
+  {
+    "slug": "munich-helles",
+    "name": "Munich Helles Lager",
+    "style": "Helles Lager",
+    "abv": 5.1,
+    "ibu": 22,
+    "format": { "es": "Lata 355 ml · Barril", "en": "355 ml can · Keg" },
+    "description": {
+      "es": "Dorada, ligera y refrescante, con carbonatación moderada. Una lager clásica para un día caluroso.",
+      "en": "Golden, light and refreshing, with moderate carbonation. A classic lager for a hot day."
+    },
+    "ingredients": {
+      "es": "Agua, malta y lúpulo de Alemania.",
+      "en": "Water, German malt and hops."
+    },
+    "image": "beers/munich-helles.png",
+    "storeUrl": "https://www.crazymoon.com.mx/store/p3/Munich_Helles_Lager_-_5.1%25_ABV_%2F_22_IBU.html",
+    "accent": "#E3B341"
+  },
+  {
+    "slug": "honey-blonde",
+    "name": "Honey Blonde Ale",
+    "style": "Blonde Ale",
+    "abv": 8,
+    "ibu": 21,
+    "format": { "es": "Lata 355 ml · Barril", "en": "355 ml can · Keg" },
+    "description": {
+      "es": "Clara, fresca y de cuerpo medio, con notas de miel de azahar.",
+      "en": "Bright, fresh and medium-bodied, with orange-blossom honey notes."
+    },
+    "ingredients": {
+      "es": "Agua, malta, lúpulo, levadura y miel de azahar.",
+      "en": "Water, malt, hops, yeast and orange-blossom honey."
+    },
+    "image": "beers/honey-blonde.png",
+    "storeUrl": "https://www.crazymoon.com.mx/store/p1/Honey_Blond_Ale-_8%25_ABV_21_IBU.html",
+    "accent": "#E0A32E"
+  },
+  {
+    "slug": "dry-irish-stout",
+    "name": "Dry Irish Stout",
+    "style": "Irish Stout",
+    "abv": 5.5,
+    "ibu": 36,
+    "format": { "es": "Lata 355 ml · Barril", "en": "355 ml can · Keg" },
+    "description": {
+      "es": "Seca y ligeramente carbonatada, con café y chocolate de la malta tostada. Una receta de pub inglés.",
+      "en": "Dry and lightly carbonated, with coffee and chocolate from roasted malt. A proper English pub recipe."
+    },
+    "ingredients": {
+      "es": "Agua, malta, lúpulo y levadura de Gran Bretaña.",
+      "en": "Water, malt, hops and British yeast."
+    },
+    "image": "beers/dry-irish-stout.png",
+    "storeUrl": "https://www.crazymoon.com.mx/store/p5/Dry_Irish_Stout_-_5.5%25_ABV_36_IBU.html",
+    "accent": "#6B3A2E"
+  },
+  {
+    "slug": "apa-rye",
+    "name": "American Pale Ale",
+    "style": "APA Rye",
+    "abv": 6.2,
+    "ibu": 50,
+    "format": { "es": "Lata 355 ml · Barril", "en": "355 ml can · Keg" },
+    "description": {
+      "es": "Especiada por el centeno, equilibrada con lúpulo floral y cítrico.",
+      "en": "Rye spice balanced by floral and citrus American hops."
+    },
+    "ingredients": {
+      "es": "Agua, maltas norteamericanas y europeas, centeno, lúpulo y levadura norteamericana.",
+      "en": "Water, North American and European malts, rye, hops and American yeast."
+    },
+    "image": "beers/apa-rye.png",
+    "storeUrl": "https://www.crazymoon.com.mx/store/p4/American_Pale_Ale_%28APA_Rye%29_Centeno_6.2%25_ABV_%2F_50_IBU.html",
+    "accent": "#C4552D"
+  },
+  {
+    "slug": "neipa",
+    "name": "New England IPA",
+    "style": "NEIPA",
+    "abv": null,
+    "ibu": null,
+    "format": { "es": "Lata 355 ml · Barril", "en": "355 ml can · Keg" },
+    "description": {
+      "es": "Turbia, amarillo pajizo, con mango, guayaba y maracuyá. Amargura ligera.",
+      "en": "Hazy straw yellow, with mango, guava and passion fruit. Light bitterness."
+    },
+    "ingredients": {
+      "es": "Agua, malta, levadura y lúpulo.",
+      "en": "Water, malt, yeast and hops."
+    },
+    "image": "beers/neipa.png",
+    "storeUrl": "https://www.crazymoon.com.mx/store/p2/New_England_IPA.html",
+    "accent": "#D8C56A"
+  },
+  {
+    "slug": "hidromiel",
+    "name": "Hidromiel Dulce",
+    "style": "Sweet Mead",
+    "abv": 11.5,
+    "ibu": null,
+    "format": { "es": "Lata 355 ml · Barril", "en": "355 ml can · Keg" },
+    "description": {
+      "es": "Dulzor balanceado con acidez ligera. Aromas florales, cera de abeja, miel y cítricos.",
+      "en": "Sweetness balanced by light acidity. Floral aromas, beeswax, honey and citrus."
+    },
+    "ingredients": {
+      "es": "Miel multiflor de la Huasteca Potosina y levadura noruega.",
+      "en": "Multi-flower honey from the Huasteca Potosina and Norwegian yeast."
+    },
+    "pairing": {
+      "es": "Comida ligera, patés, quesos suaves, carne blanca a la plancha y pasta.",
+      "en": "Light food, pâtés, soft cheeses, grilled white meat and pasta."
+    },
+    "image": "beers/hidromiel.png",
+    "storeUrl": "https://www.crazymoon.com.mx/store/p6/Hidromiel_%28mead%29_11.5_ABV.html",
+    "accent": "#C9A227"
+  }
+]

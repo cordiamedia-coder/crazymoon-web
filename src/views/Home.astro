@@ -1,0 +1,574 @@
+---
+import { Image } from 'astro:assets';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import SceneCanvas from '../components/SceneCanvas.astro';
+import SectionHeader from '../components/SectionHeader.astro';
+import Marquee from '../components/Marquee.astro';
+import BeerCard from '../components/BeerCard.astro';
+import ArrowLink from '../components/ArrowLink.astro';
+import { beers, pages, ui } from '../data/content';
+import { site } from '../data/site';
+import { withBase, absolute } from '../lib/paths';
+import { routes, type Lang } from '../lib/i18n';
+import astroGuitar from '../assets/astro/astro-guitar.png';
+import astroKeg from '../assets/astro/astro-keg.png';
+import hidromiel from '../assets/beers/hidromiel.png';
+import taproomPhoto from '../assets/photos/taproom-1.jpg';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const page = 'home' as const;
+const p = pages.home;
+const hidromielBeer = beers.find((beer) => beer.slug === 'hidromiel')!;
+
+const website = {
+  '@context': 'https://schema.org',
+  '@type': 'WebSite',
+  name: 'Crazy Moon Brewing',
+  url: absolute('/'),
+  inLanguage: ['es', 'en'],
+};
+---
+
+<BaseLayout
+  lang={lang}
+  page={page}
+  title={p.title[lang]}
+  description={p.description[lang]}
+  jsonLd={[website]}
+>
+  <section class="hero">
+    <SceneCanvas name="moon-marquee" label="Luna de marquesina sobre Cholula" />
+    <div class="hero__shade"></div>
+
+    <div class="container hero__inner">
+      <p class="eyebrow hero__eyebrow">{p.eyebrow?.[lang]}</p>
+      <h1 class="hero__title">
+        {lang === 'es' ? (
+          <>La vida sabe<br />mejor bajo<br /><em>la luna.</em></>
+        ) : (
+          <>Life tastes<br />better under<br /><em>the moon.</em></>
+        )}
+      </h1>
+
+      <div class="hero__bottom">
+        <p class="hero__lede">{p.lede[lang]}</p>
+        <div class="hero__ctas">
+          <a class="btn btn--primary" href={withBase(routes.beers[lang])}>{ui.cta.beers[lang]}</a>
+          <a class="btn btn--ghost" href={withBase(routes.taproom[lang])}>{ui.cta.taproom[lang]}</a>
+        </div>
+        <p class="hero__meta mono">{site.addressLine}</p>
+      </div>
+    </div>
+
+    <Image
+      class="hero__astro"
+      src={astroGuitar}
+      alt=""
+      aria-hidden="true"
+      widths={[220, 320, 440]}
+      sizes="(max-width: 720px) 34vw, 28vw"
+      loading="eager"
+    />
+  </section>
+
+  <Marquee
+    items={[
+      'HECHO EN CHOLULA',
+      'HIDROMIEL 11.5%',
+      '100+ BARES',
+      'SEIS ESTILOS',
+      'DESDE 2017',
+      'BAJO LA LUNA',
+    ]}
+  />
+
+  <section class="section" id="cervezas">
+    <div class="container">
+      <div class="rail-head">
+        <SectionHeader
+          eyebrow={lang === 'es' ? 'La carta' : 'The lineup'}
+          title={lang === 'es' ? 'Seis formas de estar un poco loco.' : 'Six ways to be a little crazy.'}
+        />
+        <ArrowLink href={withBase(routes.beers[lang])} label={ui.cta.allBeers[lang]} />
+      </div>
+      <div class="beers-grid">
+        {beers.map((beer) => <BeerCard beer={beer} lang={lang} />)}
+      </div>
+    </div>
+  </section>
+
+  <section class="hidro">
+    <div class="container hidro__grid">
+      <div class="hidro__copy">
+        <p class="eyebrow">{lang === 'es' ? 'Producto héroe' : 'Hero product'}</p>
+        <h2>{lang === 'es' ? 'Oro de la Huasteca.' : 'Gold from the Huasteca.'}</h2>
+        <p class="lede">
+          {lang === 'es'
+            ? 'Miel multifloral, levadura noruega y 11.5% ABV. Nuestra hidromiel no se parece a nada en la carta.'
+            : 'Multi-flower honey, Norwegian yeast and 11.5% ABV. Our mead is unlike anything else on the list.'}
+        </p>
+        <div class="hidro__stats">
+          <div><span class="mono">ABV</span><strong>11.5%</strong></div>
+          <div><span class="mono">{lang === 'es' ? 'Miel' : 'Honey'}</span><strong>{lang === 'es' ? 'Huasteca' : 'Huasteca'}</strong></div>
+          <div><span class="mono">{lang === 'es' ? 'Levadura' : 'Yeast'}</span><strong>{lang === 'es' ? 'Noruega' : 'Norwegian'}</strong></div>
+        </div>
+        <a class="btn btn--primary" href={withBase(`/cervezas/${hidromielBeer.slug}/`)}>{ui.cta.hidromiel[lang]}</a>
+      </div>
+      <div class="hidro__media">
+        <Image src={hidromiel} alt={lang === 'es' ? 'Lata de hidromiel Crazy Moon' : 'Crazy Moon mead can'} widths={[280, 420, 560]} sizes="(max-width: 900px) 60vw, 34vw" />
+        <span class="hidro__badge mono">{lang === 'es' ? 'Dulce · 11.5% ABV' : 'Sweet · 11.5% ABV'}</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="section taproom-home">
+    <div class="container taproom-home__grid">
+      <div class="media-frame taproom-home__photo">
+        <Image src={taproomPhoto} alt={lang === 'es' ? 'Interior del Tap Room Crazy Moon en Cholula' : 'Inside the Crazy Moon taproom in Cholula'} widths={[640, 960, 1280]} sizes="(max-width: 900px) 90vw, 48vw" loading="lazy" />
+      </div>
+      <div class="taproom-home__copy">
+        <p class="eyebrow">{lang === 'es' ? 'Tap Room Cholula' : 'Cholula Taproom'}</p>
+        <h2>{lang === 'es' ? 'Nos vemos bajo la luna.' : 'See you under the moon.'}</h2>
+        <p class="lede">
+          {lang === 'es'
+            ? 'Cocina de humo, seis estilos en barril y una marquesina que no se apaga. En el centro de Cholula.'
+            : 'Smoke-kitchen food, six beers on tap and a marquee that never turns off. In downtown Cholula.'}
+        </p>
+        <dl class="hours">
+          {site.hours.slice(1, 4).map((row) => (
+            <div><dt>{row.day[lang]}</dt><dd>{row.value[lang]}</dd></div>
+          ))}
+          <div><dt>{site.hours[4].day[lang]}–{site.hours[5].day[lang]}</dt><dd>{site.hours[4].value[lang]}</dd></div>
+          <div><dt>{site.hours[6].day[lang]}</dt><dd>{site.hours[6].value[lang]}</dd></div>
+        </dl>
+        <div class="taproom-home__ctas">
+          <a class="btn btn--primary" href={withBase(routes.taproom[lang])}>{ui.cta.taproom[lang]}</a>
+          <ArrowLink href={site.maps} label={ui.cta.directions[lang]} />
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="story">
+    <div class="container story__grid">
+      <div class="story__copy">
+        <p class="eyebrow">{lang === 'es' ? 'Desde 2017' : 'Since 2017'}</p>
+        <h2>{lang === 'es' ? 'Nos dijeron que era una locura.' : 'They called us crazy.'}</h2>
+        <p class="lede">
+          {lang === 'es'
+            ? 'Abrir otro tap room. Hacer hidromiel. Competir con los estilos más queridos del mundo desde Cholula. Lo hicimos todo.'
+            : 'Open another taproom. Make mead. Compete with the world’s favorite styles from Cholula. We did it all.'}
+        </p>
+        <ArrowLink href={withBase(routes.about[lang])} label={ui.cta.story[lang]} />
+      </div>
+      <Image class="story__astro" src={astroKeg} alt="" aria-hidden="true" widths={[210, 320]} sizes="28vw" loading="lazy" />
+    </div>
+  </section>
+
+  <section class="b2b">
+    <div class="container b2b__grid">
+      <div>
+        <p class="eyebrow">{lang === 'es' ? 'Para tu negocio' : 'For your business'}</p>
+        <h2>{lang === 'es' ? '¿Quieres que Crazy Moon brille en tu bar?' : 'Want Crazy Moon to shine at your bar?'}</h2>
+      </div>
+      <div class="b2b__copy">
+        <p class="lede">
+          {lang === 'es'
+            ? 'Más de 100 bares y restaurantes en México ya lo hacen. Lata, barril y maquila con receta propia.'
+            : '100+ bars and restaurants across Mexico already do. Cans, kegs and contract brewing with your own recipe.'}
+        </p>
+        <div class="b2b__stats">
+          <div><strong>100+</strong><span class="mono">{lang === 'es' ? 'cuentas' : 'accounts'}</span></div>
+          <div><strong>6</strong><span class="mono">{lang === 'es' ? 'estilos' : 'styles'}</span></div>
+          <div><strong>2017</strong><span class="mono">{lang === 'es' ? 'fundación' : 'founded'}</span></div>
+        </div>
+        <a class="btn btn--ghost" href={withBase(routes.partners[lang])}>{ui.cta.partners[lang]}</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="club-band">
+    <SceneCanvas name="club-phases" label="Fases lunares del Club Lunático" />
+    <div class="club-band__shade"></div>
+    <div class="container club-band__inner">
+      <p class="eyebrow">Club Lunático</p>
+      <h2>{lang === 'es' ? 'No es un programa de lealtad. Es primera fila.' : 'Not a loyalty program. Front row.'}</h2>
+      <a class="btn btn--primary" href={withBase(routes.club[lang])}>{ui.cta.club[lang]}</a>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .hero {
+    position: relative;
+    min-height: 100svh;
+    display: flex;
+    align-items: flex-end;
+    overflow: hidden;
+    padding-top: var(--nav-h);
+  }
+
+  .hero__shade {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    background:
+      linear-gradient(to top, var(--ink) 4%, rgb(7 6 11 / 0.2) 55%, rgb(7 6 11 / 0.55) 100%),
+      radial-gradient(circle at 75% 40%, transparent 0, rgb(7 6 11 / 0.55) 70%);
+  }
+
+  .hero__inner {
+    position: relative;
+    z-index: 3;
+    display: flex;
+    flex-direction: column;
+    gap: clamp(20px, 4vh, 40px);
+    padding-bottom: clamp(32px, 6vh, 72px);
+  }
+
+  .hero__eyebrow {
+    margin-bottom: auto;
+    padding-top: clamp(20px, 4vh, 40px);
+  }
+
+  .hero__title {
+    font-size: clamp(3.2rem, 9.2vw, 9.6rem);
+    max-width: 12ch;
+    text-shadow: 0 8px 40px rgb(0 0 0 / 0.45);
+  }
+
+  .hero__title em {
+    font-weight: 400;
+    color: var(--brass);
+  }
+
+  .hero__bottom {
+    display: grid;
+    grid-template-columns: minmax(260px, 520px) auto;
+    align-items: end;
+    gap: var(--space-6);
+  }
+
+  .hero__lede {
+    color: var(--bone);
+    font-size: var(--step-1);
+    max-width: 46ch;
+    text-shadow: 0 2px 18px rgb(0 0 0 / 0.55);
+  }
+
+  .hero__ctas {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-3);
+  }
+
+  .hero__meta {
+    grid-column: 1 / -1;
+    color: var(--muted);
+    font-size: 0.62rem;
+  }
+
+  .hero__astro {
+    position: absolute;
+    right: clamp(8px, 5vw, 90px);
+    bottom: 8vh;
+    z-index: 2;
+    width: clamp(180px, 26vw, 420px);
+    height: auto;
+    pointer-events: none;
+    filter: drop-shadow(0 30px 50px rgb(0 0 0 / 0.6));
+  }
+
+  .rail-head {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: var(--space-6);
+    margin-bottom: clamp(24px, 4vw, 48px);
+  }
+
+  .rail-head :global(.sec-head) {
+    margin-bottom: 0;
+  }
+
+  .beers-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1px;
+    background: var(--line);
+    border: 1px solid var(--line);
+  }
+
+  .hidro {
+    position: relative;
+    overflow: hidden;
+    padding-block: clamp(64px, 9vw, 128px);
+    background:
+      radial-gradient(circle at 78% 20%, rgb(201 162 39 / 0.28), transparent 45%),
+      linear-gradient(120deg, #3a1a0d, #1b0f09 62%, #0b0706);
+    border-block: 1px solid var(--line);
+  }
+
+  .hidro__grid {
+    display: grid;
+    grid-template-columns: 1.05fr 0.95fr;
+    align-items: center;
+    gap: clamp(32px, 6vw, 96px);
+  }
+
+  .hidro__copy {
+    display: grid;
+    justify-items: start;
+    gap: var(--space-5);
+  }
+
+  .hidro__copy h2 {
+    max-width: 12ch;
+  }
+
+  .hidro__stats {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-6);
+    padding-block: var(--space-4);
+    border-block: 1px solid var(--line-strong);
+    width: 100%;
+  }
+
+  .hidro__stats div {
+    display: grid;
+    gap: 2px;
+  }
+
+  .hidro__stats strong {
+    font-family: var(--font-display);
+    font-size: var(--step-2);
+    font-weight: 500;
+  }
+
+  .hidro__stats span {
+    color: var(--muted);
+    font-size: 0.6rem;
+  }
+
+  .hidro__media {
+    position: relative;
+    display: grid;
+    place-items: center;
+    min-height: 340px;
+  }
+
+  .hidro__media img {
+    width: min(70%, 380px);
+    height: auto;
+    filter: drop-shadow(0 40px 60px rgb(0 0 0 / 0.65));
+  }
+
+  .hidro__badge {
+    position: absolute;
+    bottom: 8%;
+    right: 4%;
+    color: var(--brass);
+    font-size: 0.62rem;
+  }
+
+  .taproom-home__grid {
+    display: grid;
+    grid-template-columns: 1.1fr 0.9fr;
+    gap: clamp(32px, 6vw, 96px);
+    align-items: center;
+  }
+
+  .taproom-home__photo {
+    aspect-ratio: 4 / 3;
+  }
+
+  .taproom-home__copy {
+    display: grid;
+    gap: var(--space-5);
+    justify-items: start;
+  }
+
+  .hours {
+    width: 100%;
+    margin: 0;
+    border-top: 1px solid var(--line);
+  }
+
+  .hours div {
+    display: flex;
+    justify-content: space-between;
+    gap: var(--space-4);
+    padding-block: 10px;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .hours dt {
+    color: var(--muted);
+  }
+
+  .hours dd {
+    margin: 0;
+    font-family: var(--font-mono);
+    font-size: 0.78rem;
+  }
+
+  .taproom-home__ctas {
+    display: flex;
+    align-items: center;
+    gap: var(--space-5);
+    flex-wrap: wrap;
+  }
+
+  .story {
+    padding-block: clamp(64px, 9vw, 128px);
+    border-block: 1px solid var(--line);
+    background: var(--surface);
+  }
+
+  .story__grid {
+    display: grid;
+    grid-template-columns: 1.3fr 0.7fr;
+    align-items: center;
+    gap: clamp(24px, 5vw, 80px);
+  }
+
+  .story__copy {
+    display: grid;
+    gap: var(--space-5);
+    justify-items: start;
+  }
+
+  .story__copy h2 {
+    max-width: 14ch;
+  }
+
+  .story__astro {
+    width: min(100%, 320px);
+    justify-self: center;
+    filter: drop-shadow(0 30px 40px rgb(0 0 0 / 0.55));
+  }
+
+  .b2b {
+    padding-block: clamp(64px, 9vw, 128px);
+  }
+
+  .b2b__grid {
+    display: grid;
+    grid-template-columns: 1.1fr 0.9fr;
+    gap: clamp(32px, 6vw, 96px);
+    align-items: start;
+  }
+
+  .b2b__grid h2 {
+    max-width: 16ch;
+    margin-top: var(--space-4);
+  }
+
+  .b2b__copy {
+    display: grid;
+    gap: var(--space-5);
+    justify-items: start;
+  }
+
+  .b2b__stats {
+    display: flex;
+    gap: clamp(24px, 5vw, 56px);
+    width: 100%;
+    padding-block: var(--space-4);
+    border-block: 1px solid var(--line);
+  }
+
+  .b2b__stats div {
+    display: grid;
+  }
+
+  .b2b__stats strong {
+    font-family: var(--font-display);
+    font-size: var(--step-3);
+    font-weight: 500;
+    line-height: 1;
+  }
+
+  .b2b__stats span {
+    color: var(--muted);
+    font-size: 0.6rem;
+  }
+
+  .club-band {
+    position: relative;
+    min-height: 460px;
+    display: grid;
+    align-items: center;
+    overflow: hidden;
+    border-top: 1px solid var(--line);
+  }
+
+  .club-band__shade {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    background: linear-gradient(90deg, rgb(7 6 11 / 0.94) 0%, rgb(7 6 11 / 0.55) 55%, rgb(7 6 11 / 0.25) 100%);
+  }
+
+  .club-band__inner {
+    position: relative;
+    z-index: 2;
+    display: grid;
+    gap: var(--space-5);
+    justify-items: start;
+    padding-block: clamp(48px, 8vw, 96px);
+  }
+
+  .club-band__inner h2 {
+    max-width: 16ch;
+  }
+
+  @media (max-width: 1000px) {
+    .hero__bottom {
+      grid-template-columns: 1fr;
+    }
+
+    .beers-grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+
+    .hidro__grid,
+    .taproom-home__grid,
+    .story__grid,
+    .b2b__grid {
+      grid-template-columns: 1fr;
+    }
+
+    .story__astro {
+      display: none;
+    }
+  }
+
+  @media (max-width: 640px) {
+    .hero__astro {
+      display: none;
+    }
+
+    .hero__title {
+      font-size: clamp(2.9rem, 14vw, 4.4rem);
+    }
+
+    .beers-grid {
+      grid-template-columns: 1fr;
+    }
+
+    .rail-head {
+      flex-direction: column;
+      align-items: flex-start;
+    }
+
+    .hidro__media {
+      min-height: 260px;
+    }
+  }
+</style>

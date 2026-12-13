@@ -1,0 +1,323 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from '../components/PageHero.astro';
+import { pages, ui } from '../data/content';
+import { site, waLink } from '../data/site';
+import { absolute } from '../lib/paths';
+import { routes, type Lang } from '../lib/i18n';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const p = pages.contact;
+
+const contactPage = {
+  '@context': 'https://schema.org',
+  '@type': 'ContactPage',
+  name: p.title[lang],
+  url: absolute(routes.contact[lang]),
+  mainEntity: {
+    '@type': 'Organization',
+    name: site.legal,
+    telephone: site.phone,
+    email: site.email,
+    address: {
+      '@type': 'PostalAddress',
+      streetAddress: site.address.street,
+      addressLocality: site.address.city,
+      addressRegion: site.address.state,
+      postalCode: site.address.postal,
+      addressCountry: 'MX',
+    },
+  },
+};
+---
+
+<BaseLayout lang={lang} page="contact" title={p.title[lang]} description={p.description[lang]} jsonLd={[contactPage]}>
+  <PageHero
+    eyebrow={lang === 'es' ? 'Estamos aquí' : 'We are here'}
+    title={p.h1[lang]}
+    lede={p.lede[lang]}
+    scene="moon-marquee"
+    poster="/og/crazymoon.jpg"
+  />
+
+  <section class="section">
+    <div class="container contact-grid">
+      <div class="contact-channels">
+        <a class="channel" href={`mailto:${site.email}`}>
+          <span class="mono">{ui.misc.email[lang]}</span>
+          <strong>{site.email}</strong>
+        </a>
+        <a class="channel" href={site.phoneHref}>
+          <span class="mono">{ui.misc.phone[lang]}</span>
+          <strong>{site.phone}</strong>
+        </a>
+        <a class="channel" href={waLink(lang === 'es' ? 'Hola Crazy Moon, quiero información.' : 'Hi Crazy Moon, I would like some information.')} rel="noopener">
+          <span class="mono">WhatsApp</span>
+          <strong>{lang === 'es' ? 'Escríbenos' : 'Message us'}</strong>
+        </a>
+        <a class="channel" href={site.maps} rel="noopener">
+          <span class="mono">{ui.misc.address[lang]}</span>
+          <strong>{site.addressLine}</strong>
+        </a>
+      </div>
+
+      <div class="contact-hours">
+        <h2>{ui.misc.hours[lang]}</h2>
+        <dl class="hours">
+          {site.hours.map((row) => (
+            <div><dt>{row.day[lang]}</dt><dd>{row.value[lang]}</dd></div>
+          ))}
+        </dl>
+        <p class="mono">{lang === 'es' ? 'Tap Room Cholula' : 'Cholula Taproom'}</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="map">
+    <div class="container map__inner">
+      <div class="map__card">
+        <div class="map__grid" aria-hidden="true"></div>
+        <span class="map__pin" aria-hidden="true"></span>
+        <div class="map__copy">
+          <span class="mono">CHOLULA · PUEBLA · MÉXICO</span>
+          <h2>{lang === 'es' ? 'Tap Room Cholula' : 'Cholula Taproom'}</h2>
+          <p>{site.addressLine}</p>
+          <a class="btn btn--primary" href={site.maps} rel="noopener">{ui.cta.directions[lang]}</a>
+        </div>
+      </div>
+
+      <div class="map__side">
+        <p class="eyebrow">{lang === 'es' ? 'En el centro' : 'Downtown'}</p>
+        <h2>{lang === 'es' ? 'La luna está en el centro.' : 'The moon is downtown.'}</h2>
+        <p class="lede">
+          {lang === 'es'
+            ? 'Estamos en Av. Miguel Hidalgo, en el centro de Cholula. Llega caminando o en taxi; el Tap Room abre de martes a domingo.'
+            : 'We are on Av. Miguel Hidalgo, in downtown Cholula. Walk or take a taxi; the taproom is open Tuesday to Sunday.'}
+        </p>
+        <a class="link-arrow" href={site.maps} rel="noopener">{ui.cta.directions[lang]}</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="contact-cta">
+    <div class="container contact-cta__inner">
+      <h2>{lang === 'es' ? 'Para prensa, socios o una idea.' : 'For press, partners or an idea.'}</h2>
+      <p class="lede">
+        {lang === 'es'
+          ? 'Si es sobre distribución, maquila o colaboraciones, marca el asunto y te canalizamos.'
+          : 'For distribution, contract brewing or collaborations, tell us the subject and we will route it.'}
+      </p>
+      <a class="btn btn--primary" href={`mailto:${site.email}`}>{ui.cta.contact[lang]}</a>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .contact-grid {
+    display: grid;
+    grid-template-columns: 1.2fr 0.8fr;
+    gap: clamp(32px, 6vw, 96px);
+    align-items: start;
+  }
+
+  .contact-channels {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1px;
+    background: var(--line);
+    border: 1px solid var(--line);
+  }
+
+  .channel {
+    display: grid;
+    gap: var(--space-3);
+    align-content: start;
+    padding: clamp(22px, 3vw, 36px);
+    background: var(--surface);
+    text-decoration: none;
+    transition: background 0.2s var(--ease);
+  }
+
+  .channel:hover {
+    background: var(--surface-2);
+  }
+
+  .channel .mono {
+    color: var(--brass);
+    font-size: 0.6rem;
+  }
+
+  .channel strong {
+    font-family: var(--font-display);
+    font-size: var(--step-1);
+    font-weight: 500;
+    line-height: 1.3;
+  }
+
+  .contact-hours {
+    display: grid;
+    gap: var(--space-4);
+    padding: clamp(24px, 4vw, 40px);
+    border: 1px solid var(--line);
+  }
+
+  .contact-hours h2 {
+    font-size: var(--step-2);
+  }
+
+  .hours {
+    margin: 0;
+  }
+
+  .hours div {
+    display: flex;
+    justify-content: space-between;
+    gap: var(--space-4);
+    padding-block: 8px;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .hours dt {
+    color: var(--muted);
+  }
+
+  .hours dd {
+    margin: 0;
+    font-family: var(--font-mono);
+    font-size: 0.76rem;
+  }
+
+  .contact-hours .mono {
+    color: var(--muted);
+    font-size: 0.6rem;
+  }
+
+  .map {
+    border-block: 1px solid var(--line);
+    background: var(--surface);
+    padding-block: clamp(40px, 6vw, 80px);
+  }
+
+  .map__inner {
+    display: grid;
+    grid-template-columns: 1.35fr 0.65fr;
+    gap: clamp(28px, 5vw, 72px);
+    align-items: stretch;
+  }
+
+  .map__card {
+    position: relative;
+    min-height: 420px;
+    display: flex;
+    align-items: flex-end;
+    padding: clamp(24px, 4vw, 48px);
+    border: 1px solid var(--line);
+    overflow: hidden;
+    background:
+      radial-gradient(circle at 60% 35%, rgb(201 162 39 / 0.2), transparent 45%),
+      linear-gradient(145deg, #171320, #0a0810);
+  }
+
+  .map__grid {
+    position: absolute;
+    inset: -20%;
+    background-image:
+      linear-gradient(rgb(243 232 215 / 0.12) 1px, transparent 1px),
+      linear-gradient(90deg, rgb(243 232 215 / 0.12) 1px, transparent 1px);
+    background-size: 56px 56px;
+    transform: rotate(-8deg);
+    opacity: 0.6;
+  }
+
+  .map__pin {
+    position: absolute;
+    left: 62%;
+    top: 38%;
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+    background: var(--brass);
+    box-shadow:
+      0 0 0 8px rgb(201 162 39 / 0.18),
+      0 0 0 22px rgb(201 162 39 / 0.08);
+    animation: pin 3s var(--ease) infinite;
+  }
+
+  @keyframes pin {
+    50% {
+      box-shadow:
+        0 0 0 12px rgb(201 162 39 / 0.12),
+        0 0 0 32px rgb(201 162 39 / 0.03);
+    }
+  }
+
+  .map__copy {
+    position: relative;
+    z-index: 1;
+    display: grid;
+    gap: var(--space-3);
+    justify-items: start;
+  }
+
+  .map__copy .mono {
+    color: var(--brass);
+    font-size: 0.6rem;
+  }
+
+  .map__copy h2 {
+    font-size: var(--step-3);
+  }
+
+  .map__copy p {
+    color: var(--muted);
+    max-width: 36ch;
+  }
+
+  .map__side {
+    display: grid;
+    gap: var(--space-4);
+    align-content: center;
+    justify-items: start;
+    padding-block: var(--space-4);
+  }
+
+  .map__side h2 {
+    font-size: var(--step-3);
+    max-width: 14ch;
+  }
+
+  .map__side .lede {
+    font-size: var(--step-0);
+  }
+
+  .contact-cta {
+    padding-block: clamp(56px, 8vw, 112px);
+  }
+
+  .contact-cta__inner {
+    display: grid;
+    gap: var(--space-4);
+    justify-items: start;
+  }
+
+  .contact-cta h2 {
+    max-width: 18ch;
+  }
+
+  @media (max-width: 900px) {
+    .contact-grid,
+    .map__inner {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  @media (max-width: 560px) {
+    .contact-channels {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

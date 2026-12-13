@@ -1,0 +1,67 @@
+# Handoff — Crazy Moon
+
+## Requisitos
+
+- Node 24.19+ (probado con 24.19.0).
+- npm 11.17+.
+- ffmpeg/ffprobe 6.1+.
+- Chromium de Playwright en `/home/jhona/.cache/ms-playwright/chromium-1248/chrome-linux64/chrome`. En esta máquina faltan `libnspr4`/`libnss3` del sistema; se extrajeron en `/home/jhona/.cache/cm-chromium-libs` y los scripts los usan vía `LD_LIBRARY_PATH`. Si cambias de máquina, instala las dependencias de Chromium o ajusta `CM_LD_LIBRARY_PATH`.
+- `GEMINI_API_KEY` no es necesaria: el sitio no depende de imágenes generadas por IA.
+
+## Comandos
+
+```bash
+npm install
+npm run assets          # descarga 25 activos y genera logo/OG
+npm run check           # astro check
+npm run build           # valida contenido, genera 28 rutas + 8 spots + 6 posters + 404
+npm run preview         # http://localhost:4321/crazymoon-web/
+npm run qa              # QA con Playwright sobre el build
+npm run render:spots    # 8 MP4 en public/media/spots
+npm run render:posters  # 6 JPG en public/media/posters
+```
+
+Filtros útiles: `SPOTS=hidromiel LANGS=es npm run render:spots`.
+
+## Publicación
+
+El build usa `PUBLIC_SITE_URL` y `PUBLIC_BASE` (por defecto `https://cordiamedia-coder.github.io` y `/crazymoon-web`). El workflow `.github/workflows/deploy.yml` publica `dist/` en GitHub Pages.
+
+```bash
+gh repo create cordiamedia-coder/crazymoon-web --public --source=. --push
+gh api --method POST repos/cordiamedia-coder/crazymoon-web/pages -f build_type=workflow
+gh run watch
+```
+
+Si el repo ya existe: `git push origin main`. Verifica `https://cordiamedia-coder.github.io/crazymoon-web/`.
+
+## Cambios de contenido
+
+- **Cervezas:** `src/data/beers.json` (nombre, ABV/IBU, ingredientes, imagen, link de tienda). La NEIPA debe mantener `abv: null` hasta que el cliente publique el dato.
+- **Menú:** `src/data/menu.json`; `scripts/validate-content.mjs` rechaza precios no enteros.
+- **Textos de página:** `src/data/pages.json`; etiquetas de UI en `src/data/ui.json`.
+- **Horario, teléfono, dirección, social:** `src/data/site.ts`.
+- **Tienda:** el sitio enlaza a `crazymoon.com.mx/store/...`; al migrar el carrito, actualiza `storeUrl` en `beers.json` y `site.store`.
+
+## Corte de dominio (cuando el cliente apruebe)
+
+1. Congelar contenido y correr `npm run qa` + `npm run build`.
+2. Publicar Pages y revisar en móvil/desktop con el dominio de preview.
+3. En Wix, exportar cualquier página legal vigente y decidir si se migra o se deja enlazada.
+4. Cambiar DNS del dominio a GitHub Pages (A/AAAA o CNAME según el caso). Mantener Wix activo para la tienda hasta que exista reemplazo.
+5. Actualizar `PUBLIC_SITE_URL` y `PUBLIC_BASE` si el sitio pasa a la raíz del dominio; volver a publicar.
+6. Verificar canonical, `hreflang`, sitemap y 404 en el dominio final.
+
+## Qué no se migró
+
+- Carrito, pagos, envíos e inventario (siguen en Wix).
+- Blog y noticias.
+- Aviso de privacidad y términos: se enlazan al Wix actual.
+- Analítica y pixels: el sitio nuevo no carga GTM, Meta Pixel ni cookies de terceros.
+
+## Notas de calidad
+
+- Edad: overlay 18+ en todas las páginas, contenido indexable debajo.
+- Accesibilidad: landmarks, skip link, foco visible, contraste, `prefers-reduced-motion`, menú móvil con `<dialog>`.
+- Rendimiento: HTML estático, JS de escenas bajo demanda (~1–3 KB gzip por escena), imágenes AVIF/WebP responsive.
+- Videos: silenciosos por diseño (social autoplay). Si se requiere audio, se añade pista con licencia y se re-muxea.

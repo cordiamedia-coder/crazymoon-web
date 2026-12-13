@@ -1,0 +1,246 @@
+---
+import '@fontsource-variable/fraunces';
+import '@fontsource-variable/fraunces/wght-italic.css';
+import '@fontsource-variable/space-grotesk';
+import '@fontsource/jetbrains-mono/400.css';
+
+const CONFIG = {
+  hidromiel: { width: 1080, height: 1920, duration: 15 },
+  taproom: { width: 1080, height: 1920, duration: 15 },
+  socios: { width: 1080, height: 1920, duration: 15 },
+  manifiesto: { width: 1920, height: 1080, duration: 30 },
+} as const;
+
+type Spot = keyof typeof CONFIG;
+type Lang = 'es' | 'en';
+
+export function getStaticPaths() {
+  const spots = ['hidromiel', 'taproom', 'socios', 'manifiesto'];
+  const langs = ['es', 'en'];
+  const paths = [];
+  for (const spot of spots) {
+    for (const lang of langs) {
+      paths.push({ params: { spot, lang }, props: { spot, lang } });
+    }
+  }
+  return paths;
+}
+
+const { spot, lang } = Astro.props as { spot: Spot; lang: Lang };
+const cfg = CONFIG[spot];
+---
+
+<!doctype html>
+<html lang={lang}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex, nofollow" />
+    <link rel="icon" href="data:," />
+    <title>{spot}-{lang}</title>
+    <style is:inline>
+      html,
+      body {
+        margin: 0;
+        padding: 0;
+        width: 100%;
+        height: 100%;
+        overflow: hidden;
+        background: #07060b;
+      }
+      canvas {
+        display: block;
+        width: 100vw;
+        height: 100vh;
+      }
+    </style>
+  </head>
+  <body>
+    <canvas data-spot={spot} data-lang={lang} data-width={cfg.width} data-height={cfg.height} data-duration={cfg.duration}></canvas>
+
+    <script>
+      const COPY = {
+        hidromiel: {
+          es: [
+            ['PRODUCTO HÉROE', 'No es cerveza.', 'Es hidromiel.'],
+            ['11.5% ABV', 'Miel de la Huasteca.', 'Levadura noruega y paciencia.'],
+            ['DULCE · FLORAL', 'Pídela en el Tap Room.', 'Cholula, Puebla.'],
+          ],
+          en: [
+            ['HERO PRODUCT', 'Not beer.', 'It is mead.'],
+            ['11.5% ABV', 'Huasteca honey.', 'Norwegian yeast and patience.'],
+            ['SWEET · FLORAL', 'Find it at the Tap Room.', 'Cholula, Puebla.'],
+          ],
+        },
+        taproom: {
+          es: [
+            ['TAP ROOM CHOLULA', 'Nos vemos', 'bajo la luna.'],
+            ['COCINA DE HUMO', 'Seis estilos', 'en barril.'],
+            ['MAR–DOM', 'Reserva por WhatsApp.', 'Av. Miguel Hidalgo 106 A.'],
+          ],
+          en: [
+            ['CHOLULA TAPROOM', 'See you', 'under the moon.'],
+            ['SMOKE KITCHEN', 'Six beers', 'on tap.'],
+            ['TUE–SUN', 'Book on WhatsApp.', 'Av. Miguel Hidalgo 106 A.'],
+          ],
+        },
+        socios: {
+          es: [
+            ['SOCIOS', '100+ bares', 'ya lo hacen.'],
+            ['DISTRIBUCIÓN', 'Lleva Crazy Moon', 'a tu carta.'],
+            ['LATA · BARRIL · MAQUILA', 'Hablemos.', 'crazymoon.mx/socios'],
+          ],
+          en: [
+            ['PARTNERS', '100+ bars', 'already do.'],
+            ['DISTRIBUTION', 'Put Crazy Moon', 'on your list.'],
+            ['CAN · KEG · CONTRACT', 'Let’s talk.', 'crazymoon.mx/en/partners'],
+          ],
+        },
+        manifiesto: {
+          es: [
+            ['DESDE 2017', 'Nos dijeron', 'que era una locura.'],
+            ['LO HICIMOS TODO', 'Abrimos otro tap room.', 'Hicimos hidromiel. Ganamos premios.'],
+            ['CHOLULA · MÉXICO', 'La vida sabe mejor', 'bajo Crazy Moon.'],
+          ],
+          en: [
+            ['SINCE 2017', 'They called us', 'crazy.'],
+            ['WE DID IT ALL', 'We opened another taproom.', 'We made mead. We won awards.'],
+            ['CHOLULA · MEXICO', 'Life tastes better', 'under Crazy Moon.'],
+          ],
+        },
+      } as const;
+
+      const LOADERS = {
+        hidromiel: () => import('../../../scripts/scenes/honey-pour'),
+        taproom: () => import('../../../scripts/scenes/taproom-steam'),
+        socios: () => import('../../../scripts/scenes/export-globe'),
+        manifiesto: () => import('../../../scripts/scenes/moon-marquee'),
+      } as const;
+
+      const canvas = document.querySelector<HTMLCanvasElement>('canvas')!;
+      const ctx = canvas.getContext('2d')!;
+      const spot = canvas.dataset.spot as keyof typeof LOADERS;
+      const lang = canvas.dataset.lang as 'es' | 'en';
+      const width = Number(canvas.dataset.width);
+      const height = Number(canvas.dataset.height);
+      const duration = Number(canvas.dataset.duration);
+      const beats = COPY[spot][lang];
+
+      function wrap(text: string, maxWidth: number, font: string): string[] {
+        ctx.font = font;
+        const words = text.split(' ');
+        const lines: string[] = [];
+        let line = '';
+        for (const word of words) {
+          const test = line ? `${line} ${word}` : word;
+          if (ctx.measureText(test).width > maxWidth && line) {
+            lines.push(line);
+            line = word;
+          } else {
+            line = test;
+          }
+        }
+        if (line) lines.push(line);
+        return lines;
+      }
+
+      function drawOverlay(t: number) {
+        const beatDuration = duration / 3;
+        const index = Math.min(2, Math.floor(t / beatDuration));
+        const local = t - index * beatDuration;
+        const fadeIn = Math.min(1, local / 0.55);
+        const fadeOut = Math.min(1, (beatDuration - local) / 0.55);
+        const alpha = Math.max(0, Math.min(fadeIn, fadeOut));
+
+        const margin = Math.round(width * (width > height ? 0.05 : 0.075));
+        const vertical = height > width;
+
+        const topScrim = ctx.createLinearGradient(0, 0, 0, height * 0.22);
+        topScrim.addColorStop(0, 'rgba(7,6,11,.72)');
+        topScrim.addColorStop(1, 'rgba(7,6,11,0)');
+        ctx.fillStyle = topScrim;
+        ctx.fillRect(0, 0, width, height * 0.22);
+
+        const bottomScrim = ctx.createLinearGradient(0, height * 0.36, 0, height);
+        bottomScrim.addColorStop(0, 'rgba(7,6,11,0)');
+        bottomScrim.addColorStop(0.45, 'rgba(7,6,11,.75)');
+        bottomScrim.addColorStop(1, 'rgba(7,6,11,.97)');
+        ctx.fillStyle = bottomScrim;
+        ctx.fillRect(0, height * 0.36, width, height * 0.64);
+
+        ctx.textAlign = 'left';
+        ctx.textBaseline = 'alphabetic';
+        ctx.fillStyle = '#f3e8d7';
+        ctx.font = '400 22px "JetBrains Mono", monospace';
+        ctx.fillText('CRAZY MOON', margin, margin + 26);
+        ctx.textAlign = 'right';
+        ctx.fillStyle = '#c9a227';
+        ctx.fillText('CHOLULA · MX', width - margin, margin + 26);
+        ctx.textAlign = 'left';
+
+        const [eyebrow, headline, subline] = beats[index];
+        const headlineFont = `${vertical ? 104 : 118}px "Fraunces Variable", serif`;
+        const subFont = `${vertical ? 34 : 36}px "Space Grotesk Variable", sans-serif`;
+        const lines = wrap(headline, width - margin * 2, headlineFont);
+        const subLines = wrap(subline, width * (vertical ? 0.9 : 0.56), subFont);
+
+        const baseY = height - margin - (vertical ? 250 : 210);
+        const lineHeight = vertical ? 1.02 : 1.05;
+        const fontSize = vertical ? 104 : 118;
+
+        ctx.globalAlpha = alpha;
+        ctx.fillStyle = '#c9a227';
+        ctx.font = '400 24px "JetBrains Mono", monospace';
+        ctx.fillText(eyebrow, margin, baseY - lines.length * fontSize * lineHeight - 64);
+
+        ctx.fillStyle = '#f3e8d7';
+        ctx.font = headlineFont;
+        lines.forEach((line, i) => {
+          ctx.fillText(line, margin, baseY - (lines.length - 1 - i) * fontSize * lineHeight);
+        });
+
+        ctx.font = subFont;
+        ctx.fillStyle = '#d8cbb8';
+        const subStart = baseY + 40;
+        subLines.forEach((line, i) => {
+          ctx.fillText(line, margin, subStart + i * (vertical ? 44 : 46));
+        });
+
+        ctx.strokeStyle = 'rgba(243,232,215,.55)';
+        ctx.lineWidth = 1.5;
+        const ctaY = subStart + subLines.length * 46 + 40;
+        ctx.font = '400 22px "JetBrains Mono", monospace';
+        const cta = lang === 'es' ? 'CRAZYMOON.MX' : 'CRAZYMOON.MX';
+        const ctaWidth = ctx.measureText(cta).width + 44;
+        ctx.strokeRect(margin, ctaY - 26, ctaWidth, 52);
+        ctx.fillStyle = '#f3e8d7';
+        ctx.fillText(cta, margin + 22, ctaY + 8);
+        ctx.globalAlpha = 1;
+      }
+
+      async function boot() {
+        await Promise.all([
+          document.fonts.load('600 104px "Fraunces Variable"'),
+          document.fonts.load('400 34px "Space Grotesk Variable"'),
+          document.fonts.load('400 22px "JetBrains Mono"'),
+        ]);
+        await document.fonts.ready;
+        const mod = await LOADERS[spot]();
+        const scene = mod.default(canvas, { reducedMotion: false });
+        scene.resize();
+        window.__seek = (t: number) => {
+          scene.seek(t);
+          drawOverlay(t);
+        };
+        window.__duration = duration;
+        window.__seek(0);
+        window.__ready = true;
+      }
+
+      boot().catch((error) => {
+        console.error(error);
+        window.__error = String(error);
+      });
+    </script>
+  </body>
+</html>

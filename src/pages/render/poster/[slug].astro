@@ -1,0 +1,83 @@
+---
+import '@fontsource-variable/fraunces';
+import '@fontsource-variable/space-grotesk';
+import '@fontsource/jetbrains-mono/400.css';
+import { Image } from 'astro:assets';
+import { beers, beerBySlug, beerImage } from '../../../data/content';
+
+export function getStaticPaths() {
+  return beers.map((beer) => ({ params: { slug: beer.slug }, props: { slug: beer.slug } }));
+}
+
+const { slug } = Astro.props as { slug: string };
+const beer = beerBySlug(slug)!;
+const spec = [
+  beer.abv === null ? null : `${beer.abv}% ABV`,
+  beer.ibu === null ? null : `${beer.ibu} IBU`,
+].filter(Boolean).join(' · ');
+---
+
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex, nofollow" />
+    <link rel="icon" href="data:," />
+    <title>Poster {beer.slug}</title>
+    <style is:inline>
+      * { box-sizing: border-box; }
+      html, body { margin: 0; padding: 0; width: 100%; height: 100%; background: #07060b; }
+      .poster {
+        position: relative;
+        width: 100vw;
+        height: 100vh;
+        overflow: hidden;
+        padding: 64px;
+        display: grid;
+        grid-template-rows: auto 1fr auto;
+        background:
+          radial-gradient(circle at 78% 18%, color-mix(in srgb, var(--accent) 46%, transparent), transparent 42%),
+          linear-gradient(155deg, #141019, #07060b 62%);
+        color: #f3e8d7;
+      }
+      .poster::after {
+        content: '';
+        position: absolute;
+        inset: 0;
+        background-image: radial-gradient(rgba(243,232,215,.14) 1px, transparent 1px);
+        background-size: 34px 34px;
+        opacity: .35;
+        pointer-events: none;
+      }
+      .top, .bottom { position: relative; z-index: 2; display: flex; justify-content: space-between; gap: 24px; font-family: 'JetBrains Mono', monospace; font-size: 18px; letter-spacing: .16em; text-transform: uppercase; }
+      .top { color: #c9a227; }
+      .middle { position: relative; z-index: 2; display: grid; grid-template-columns: 1.1fr .9fr; align-items: center; gap: 32px; }
+      h1 { margin: 0; font-family: 'Fraunces Variable', serif; font-size: 96px; line-height: .9; letter-spacing: -.04em; font-weight: 600; text-transform: uppercase; }
+      .style { margin-top: 20px; font-family: 'JetBrains Mono', monospace; font-size: 20px; letter-spacing: .16em; text-transform: uppercase; color: color-mix(in srgb, var(--accent) 55%, #f3e8d7); }
+      .can { display: grid; place-items: center; }
+      .can img { width: 78%; height: auto; filter: drop-shadow(0 40px 50px rgba(0,0,0,.65)); }
+      .bottom { border-top: 1px solid rgba(243,232,215,.24); padding-top: 20px; color: #a79e8f; }
+      .bottom strong { color: #f3e8d7; font-weight: 400; }
+      .mark { position: absolute; left: 64px; bottom: 130px; z-index: 2; font-family: 'Fraunces Variable', serif; font-size: 54px; font-style: italic; color: rgba(243,232,215,.22); }
+      .accent-line { position: absolute; left: 0; top: 0; width: 12px; height: 100%; background: var(--accent); z-index: 1; }
+    </style>
+  </head>
+  <body>
+    <div class="poster" style={`--accent:${beer.accent}`}>
+      <div class="accent-line"></div>
+      <div class="top"><span>Crazy Moon</span><span>Cholula · MX</span></div>
+      <div class="middle">
+        <div>
+          <h1>{beer.name}</h1>
+          <p class="style">{beer.style}</p>
+        </div>
+        <div class="can">
+          <Image src={beerImage(beer.image)} alt={beer.name} widths={[300, 500]} sizes="500px" loading="eager" />
+        </div>
+      </div>
+      <div class="mark">La vida sabe mejor bajo la luna.</div>
+      <div class="bottom"><span><strong>{spec || 'House style'}</strong></span><span>crazymoon.mx</span></div>
+    </div>
+  </body>
+</html>

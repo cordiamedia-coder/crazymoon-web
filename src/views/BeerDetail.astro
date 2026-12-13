@@ -1,0 +1,341 @@
+---
+import { Image } from 'astro:assets';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { beers, beerImage, ui } from '../data/content';
+import { beerPath, routes, type Lang } from '../lib/i18n';
+import { absolute, withBase } from '../lib/paths';
+import { site } from '../data/site';
+
+interface Props {
+  lang: Lang;
+  slug?: string;
+}
+
+const { lang, slug } = Astro.props;
+const index = beers.findIndex((item) => item.slug === slug);
+const beer = beers[index];
+const prev = beers[(index - 1 + beers.length) % beers.length];
+const next = beers[(index + 1) % beers.length];
+
+const title = `${beer.name} — Crazy Moon Brewing`;
+const abvText = beer.abv === null ? '' : `${beer.abv}% ABV. `;
+const description = `${beer.style}. ${abvText}${beer.description[lang]}`.slice(0, 168);
+
+const breadcrumb = {
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: [
+    {
+      '@type': 'ListItem',
+      position: 1,
+      name: lang === 'es' ? 'Cervezas' : 'Beers',
+      item: absolute(routes.beers[lang]),
+    },
+    {
+      '@type': 'ListItem',
+      position: 2,
+      name: beer.name,
+      item: absolute(beerPath(beer.slug, lang)),
+    },
+  ],
+};
+
+const product = {
+  '@context': 'https://schema.org',
+  '@type': 'Product',
+  name: beer.name,
+  description: beer.description[lang],
+  category: beer.style,
+  brand: { '@type': 'Brand', name: 'Crazy Moon' },
+  url: absolute(beerPath(beer.slug, lang)),
+};
+---
+
+<BaseLayout
+  lang={lang}
+  page="beers"
+  beerSlug={beer.slug}
+  title={title}
+  description={description}
+  jsonLd={[breadcrumb, product]}
+>
+  <article class="beer-detail" style={`--accent:${beer.accent}`}>
+    <div class="container">
+      <nav class="crumbs" aria-label={lang === 'es' ? 'Ruta de navegación' : 'Breadcrumb'}>
+        <a href={withBase(routes.beers[lang])}>{lang === 'es' ? 'Cervezas' : 'Beers'}</a>
+        <span aria-hidden="true">/</span>
+        <span>{beer.name}</span>
+      </nav>
+
+      <div class="beer-detail__grid">
+        <div class="beer-detail__media">
+          <Image
+            src={beerImage(beer.image)}
+            alt={lang === 'es' ? `Lata de ${beer.name}` : `${beer.name} can`}
+            widths={[280, 420, 620]}
+            sizes="(max-width: 900px) 60vw, 32vw"
+            loading="eager"
+          />
+        </div>
+
+        <div class="beer-detail__copy">
+          <p class="eyebrow">{beer.style}</p>
+          <h1>{beer.name}</h1>
+          <p class="lede">{beer.description[lang]}</p>
+
+          <dl class="specs">
+            <div>
+              <dt class="mono">{ui.misc.format[lang]}</dt>
+              <dd>{beer.format[lang]}</dd>
+            </div>
+            {beer.abv !== null && (
+              <div>
+                <dt class="mono">{ui.misc.abv[lang]}</dt>
+                <dd>{beer.abv}%</dd>
+              </div>
+            )}
+            {beer.ibu !== null && (
+              <div>
+                <dt class="mono">{ui.misc.ibu[lang]}</dt>
+                <dd>{beer.ibu}</dd>
+              </div>
+            )}
+          </dl>
+
+          <div class="beer-detail__block">
+            <h2>{ui.misc.ingredients[lang]}</h2>
+            <p>{beer.ingredients[lang]}</p>
+          </div>
+
+          {beer.pairing && (
+            <div class="beer-detail__block">
+              <h2>{ui.misc.pairing[lang]}</h2>
+              <p>{beer.pairing[lang]}</p>
+            </div>
+          )}
+
+          <div class="beer-detail__actions">
+            <a class="btn btn--primary" href={beer.storeUrl} rel="noopener">{ui.cta.store[lang]}</a>
+            <a class="link-arrow" href={withBase(routes.beers[lang])}>{ui.cta.back[lang]}</a>
+          </div>
+        </div>
+      </div>
+
+      <nav class="pager" aria-label={lang === 'es' ? 'Más cervezas' : 'More beers'}>
+        <a href={withBase(beerPath(prev.slug, lang))}>
+          <span class="mono">← {lang === 'es' ? 'Anterior' : 'Previous'}</span>
+          <strong>{prev.name}</strong>
+        </a>
+        <a href={withBase(beerPath(next.slug, lang))} class="pager__next">
+          <span class="mono">{lang === 'es' ? 'Siguiente' : 'Next'} →</span>
+          <strong>{next.name}</strong>
+        </a>
+      </nav>
+    </div>
+  </article>
+
+  <section class="beer-cta">
+    <div class="container beer-cta__inner">
+      <p class="eyebrow">{lang === 'es' ? 'En el Tap Room' : 'At the Taproom'}</p>
+      <h2>{lang === 'es' ? 'La mejor ronda es la siguiente.' : 'The best round is the next one.'}</h2>
+      <div class="beer-cta__actions">
+        <a class="btn btn--primary" href={withBase(routes.taproom[lang])}>{ui.cta.taproom[lang]}</a>
+        <a class="btn btn--ghost" href={site.maps} rel="noopener">{ui.cta.directions[lang]}</a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .beer-detail {
+    padding-top: calc(var(--nav-h) + clamp(24px, 4vw, 56px));
+    padding-bottom: clamp(48px, 7vw, 96px);
+    background:
+      radial-gradient(circle at 78% 22%, color-mix(in srgb, var(--accent) 18%, transparent), transparent 44%),
+      var(--ink);
+  }
+
+  .crumbs {
+    display: flex;
+    gap: var(--space-2);
+    align-items: center;
+    color: var(--muted);
+    font-family: var(--font-mono);
+    font-size: 0.66rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    margin-bottom: clamp(24px, 4vw, 48px);
+  }
+
+  .crumbs a {
+    text-decoration: none;
+    color: var(--brass);
+  }
+
+  .beer-detail__grid {
+    display: grid;
+    grid-template-columns: 0.9fr 1.1fr;
+    gap: clamp(32px, 6vw, 96px);
+    align-items: center;
+  }
+
+  .beer-detail__media {
+    display: grid;
+    place-items: center;
+    padding: clamp(24px, 5vw, 64px);
+    border: 1px solid var(--line);
+    background: radial-gradient(circle at 50% 60%, color-mix(in srgb, var(--accent) 22%, transparent), transparent 64%);
+  }
+
+  .beer-detail__media img {
+    width: min(82%, 420px);
+    height: auto;
+    filter: drop-shadow(0 32px 46px rgb(0 0 0 / 0.6));
+  }
+
+  .beer-detail__copy {
+    display: grid;
+    gap: var(--space-5);
+    justify-items: start;
+  }
+
+  .beer-detail__copy h1 {
+    font-size: clamp(2.6rem, 5.4vw, 5.4rem);
+    max-width: 14ch;
+  }
+
+  .specs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: clamp(24px, 4vw, 56px);
+    margin: 0;
+    padding-block: var(--space-4);
+    border-block: 1px solid var(--line);
+    width: 100%;
+  }
+
+  .specs div {
+    display: grid;
+    gap: 2px;
+  }
+
+  .specs dt {
+    color: var(--muted);
+    font-size: 0.6rem;
+  }
+
+  .specs dd {
+    margin: 0;
+    font-family: var(--font-display);
+    font-size: var(--step-1);
+  }
+
+  .beer-detail__block {
+    display: grid;
+    gap: var(--space-2);
+    max-width: 52ch;
+  }
+
+  .beer-detail__block h2 {
+    font-family: var(--font-mono);
+    font-size: 0.66rem;
+    font-weight: 400;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--brass);
+  }
+
+  .beer-detail__block p {
+    color: var(--muted);
+  }
+
+  .beer-detail__actions {
+    display: flex;
+    align-items: center;
+    gap: var(--space-6);
+    flex-wrap: wrap;
+    padding-top: var(--space-3);
+  }
+
+  .pager {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: var(--space-5);
+    margin-top: clamp(48px, 7vw, 96px);
+    padding-top: var(--space-5);
+    border-top: 1px solid var(--line);
+  }
+
+  .pager a {
+    display: grid;
+    gap: var(--space-2);
+    text-decoration: none;
+    padding: var(--space-4);
+    border: 1px solid transparent;
+    transition: border-color 0.2s var(--ease);
+  }
+
+  .pager a:hover {
+    border-color: var(--line-strong);
+  }
+
+  .pager span {
+    color: var(--muted);
+    font-size: 0.62rem;
+  }
+
+  .pager strong {
+    font-family: var(--font-display);
+    font-size: var(--step-2);
+    font-weight: 500;
+  }
+
+  .pager__next {
+    text-align: right;
+    justify-items: end;
+  }
+
+  .beer-cta {
+    border-top: 1px solid var(--line);
+    padding-block: clamp(48px, 7vw, 96px);
+    background: var(--surface);
+  }
+
+  .beer-cta__inner {
+    display: grid;
+    gap: var(--space-4);
+    justify-items: start;
+  }
+
+  .beer-cta h2 {
+    max-width: 20ch;
+  }
+
+  .beer-cta__actions {
+    display: flex;
+    gap: var(--space-3);
+    flex-wrap: wrap;
+    margin-top: var(--space-3);
+  }
+
+  @media (max-width: 900px) {
+    .beer-detail__grid {
+      grid-template-columns: 1fr;
+    }
+
+    .beer-detail__media img {
+      width: min(70%, 300px);
+    }
+  }
+
+  @media (max-width: 560px) {
+    .pager {
+      grid-template-columns: 1fr;
+    }
+
+    .pager__next {
+      text-align: left;
+      justify-items: start;
+    }
+  }
+</style>

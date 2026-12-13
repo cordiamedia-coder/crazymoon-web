@@ -1,0 +1,178 @@
+---
+import { withBase } from '../lib/paths';
+import { routes, type Lang } from '../lib/i18n';
+import { ui } from '../data/content';
+import { site, waLink } from '../data/site';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const year = 2026;
+const navKeys = ['beers', 'taproom', 'menu', 'club', 'partners', 'about'] as const;
+---
+
+<footer class="site-foot">
+  <div class="container">
+    <div class="foot-top">
+      <div class="foot-brand">
+        <img src={withBase('/media/logo.png')} alt="Crazy Moon" width="96" height="66" />
+        <p class="foot-tag">{site.tagline[lang]}</p>
+      </div>
+
+      <div class="foot-cols">
+        <section>
+          <h2 class="foot-title mono">{ui.footer.visit[lang]}</h2>
+          <address>
+            {site.address.street}<br />
+            {site.address.neighborhood}, {site.address.postal}<br />
+            {site.address.city}, {site.address.state}
+          </address>
+          <a class="foot-link" href={site.maps} rel="noopener">{ui.cta.directions[lang]}</a>
+        </section>
+
+        <section>
+          <h2 class="foot-title mono">{ui.footer.explore[lang]}</h2>
+          {navKeys.map((key) => (
+            <a class="foot-link" href={withBase(routes[key][lang])}>{ui.nav[key][lang]}</a>
+          ))}
+        </section>
+
+        <section>
+          <h2 class="foot-title mono">{ui.footer.contact[lang]}</h2>
+          <a class="foot-link" href={`mailto:${site.email}`}>{site.email}</a>
+          <a class="foot-link" href={site.phoneHref}>{site.phone}</a>
+          <a class="foot-link" href={waLink(lang === 'es' ? 'Hola Crazy Moon, quiero información.' : 'Hi Crazy Moon, I would like some information.')} rel="noopener">WhatsApp</a>
+          <a class="foot-link" href={site.store} rel="noopener">{lang === 'es' ? 'Tienda' : 'Shop'}</a>
+        </section>
+
+        <section>
+          <h2 class="foot-title mono">{ui.footer.legal[lang]}</h2>
+          {site.legalLinks.map((item) => (
+            <a class="foot-link" href={item.href} rel="noopener">{item.label[lang]}</a>
+          ))}
+          {site.social.map((item) => (
+            <a class="foot-link" href={item.href} rel="noopener">{item.label}</a>
+          ))}
+        </section>
+      </div>
+    </div>
+
+    <div class="foot-wordmark wordmark" aria-hidden="true">Crazy Moon</div>
+
+    <div class="foot-bottom">
+      <p class="mono">{ui.footer.age[lang]}</p>
+      <p class="mono">{ui.footer.rights[lang].replace('2026', String(year))}</p>
+    </div>
+  </div>
+</footer>
+
+<style>
+  .site-foot {
+    border-top: 1px solid var(--line);
+    padding-top: clamp(48px, 7vw, 96px);
+    background: var(--surface);
+  }
+
+  .foot-top {
+    display: grid;
+    grid-template-columns: minmax(220px, 0.9fr) 2.4fr;
+    gap: clamp(32px, 6vw, 96px);
+    padding-bottom: clamp(48px, 7vw, 96px);
+  }
+
+  .foot-brand img {
+    width: 96px;
+    height: auto;
+    margin-bottom: var(--space-4);
+  }
+
+  .foot-tag {
+    font-family: var(--font-display);
+    font-size: var(--step-1);
+    font-style: italic;
+    max-width: 18ch;
+    color: var(--bone);
+  }
+
+  .foot-cols {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: var(--space-5);
+  }
+
+  .foot-title {
+    margin: 0 0 var(--space-4);
+    color: var(--brass);
+    font-weight: 400;
+  }
+
+  address {
+    font-style: normal;
+    color: var(--muted);
+    margin-bottom: var(--space-3);
+    font-size: 0.95rem;
+  }
+
+  .foot-link {
+    display: block;
+    width: fit-content;
+    padding-block: 4px;
+    color: var(--muted);
+    text-decoration: none;
+    font-size: 0.95rem;
+    border-bottom: 1px solid transparent;
+    transition: color 0.2s var(--ease), border-color 0.2s var(--ease);
+  }
+
+  .foot-link:hover {
+    color: var(--bone);
+    border-color: var(--line-strong);
+  }
+
+  .foot-wordmark {
+    font-size: clamp(3.4rem, 12vw, 13rem);
+    text-align: center;
+    color: transparent;
+    -webkit-text-stroke: 1px var(--line-strong);
+    white-space: nowrap;
+    overflow: hidden;
+    line-height: 0.78;
+    margin-bottom: var(--space-6);
+    user-select: none;
+  }
+
+  .foot-bottom {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: var(--space-3);
+    padding-block: var(--space-5);
+    border-top: 1px solid var(--line);
+    color: var(--muted);
+  }
+
+  .foot-bottom p {
+    font-size: 0.64rem;
+    letter-spacing: 0.08em;
+    text-transform: none;
+  }
+
+  @media (max-width: 980px) {
+    .foot-top {
+      grid-template-columns: 1fr;
+    }
+
+    .foot-cols {
+      grid-template-columns: repeat(2, 1fr);
+      gap: var(--space-6);
+    }
+  }
+
+  @media (max-width: 520px) {
+    .foot-cols {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

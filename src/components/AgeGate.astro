@@ -1,0 +1,72 @@
+---
+import { withBase } from '../lib/paths';
+import { ui } from '../data/content';
+import type { Lang } from '../lib/i18n';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+---
+
+<div id="age-gate" role="dialog" aria-modal="true" aria-labelledby="age-title">
+  <div class="age-card">
+    <img src={withBase('/media/logo.png')} alt="Crazy Moon" width="84" height="58" />
+    <h2 id="age-title">{ui.age.title[lang]}</h2>
+    <p>{ui.age.text[lang]}</p>
+    <div class="age-actions">
+      <button type="button" class="btn btn--primary" data-age-yes>{ui.age.yes[lang]}</button>
+      <button type="button" class="btn btn--ghost" data-age-no>{ui.age.no[lang]}</button>
+    </div>
+  </div>
+</div>
+
+<noscript>
+  <style>
+    #age-gate {
+      display: none;
+    }
+  </style>
+</noscript>
+
+<script>
+  const gate = document.getElementById('age-gate');
+  const yes = document.querySelector<HTMLButtonElement>('[data-age-yes]');
+  const no = document.querySelector<HTMLButtonElement>('[data-age-no]');
+
+  function closeGate() {
+    document.documentElement.classList.add('age-ok');
+    try {
+      localStorage.setItem('cmAge', '1');
+    } catch (e) {}
+    document.getElementById('contenido')?.focus?.();
+  }
+
+  if (gate && !document.documentElement.classList.contains('age-ok')) {
+    const first = gate.querySelector<HTMLElement>('button, a, input');
+    window.setTimeout(() => first?.focus(), 60);
+
+    gate.addEventListener('keydown', (event) => {
+      if (event.key !== 'Tab') return;
+      const focusable = Array.from(
+        gate.querySelectorAll<HTMLElement>('button, a[href], input, [tabindex]:not([tabindex="-1"])'),
+      ).filter((el) => !el.hasAttribute('disabled'));
+      if (focusable.length === 0) return;
+      const firstEl = focusable[0];
+      const lastEl = focusable[focusable.length - 1];
+      if (event.shiftKey && document.activeElement === firstEl) {
+        event.preventDefault();
+        lastEl.focus();
+      } else if (!event.shiftKey && document.activeElement === lastEl) {
+        event.preventDefault();
+        firstEl.focus();
+      }
+    });
+  }
+
+  yes?.addEventListener('click', closeGate);
+  no?.addEventListener('click', () => {
+    window.location.href = 'https://www.google.com';
+  });
+</script>

@@ -1,0 +1,55 @@
+---
+import HomeView from '../views/Home.astro';
+import BeersView from '../views/Beers.astro';
+import BeerDetailView from '../views/BeerDetail.astro';
+import TaproomView from '../views/Taproom.astro';
+import MenuView from '../views/Menu.astro';
+import ClubView from '../views/Club.astro';
+import PartnersView from '../views/Partners.astro';
+import AboutView from '../views/About.astro';
+import ContactView from '../views/Contact.astro';
+import { beers } from '../data/content';
+import { beerPath, routes, type Lang, type PageKey } from '../lib/i18n';
+
+type ViewProps = { lang: Lang; slug?: string };
+type ViewComponent = (props: ViewProps) => unknown;
+
+const views = {
+  home: HomeView,
+  beers: BeersView,
+  taproom: TaproomView,
+  menu: MenuView,
+  club: ClubView,
+  partners: PartnersView,
+  about: AboutView,
+  contact: ContactView,
+} as unknown as Record<PageKey, ViewComponent>;
+
+export function getStaticPaths() {
+  const cleanPath = (path: string) => path.replace(/^\/+|\/+$/g, '') || undefined;
+  const paths: { params: { path?: string }; props: { page: PageKey; lang: Lang; slug?: string } }[] = [];
+  const pageKeys = Object.keys(routes) as PageKey[];
+
+  for (const key of pageKeys) {
+    for (const lang of ['es', 'en'] as Lang[]) {
+      paths.push({ params: { path: cleanPath(routes[key][lang]) }, props: { page: key, lang } });
+    }
+  }
+
+  for (const beer of beers) {
+    for (const lang of ['es', 'en'] as Lang[]) {
+      paths.push({
+        params: { path: cleanPath(beerPath(beer.slug, lang)) },
+        props: { page: 'beers', lang, slug: beer.slug },
+      });
+    }
+  }
+
+  return paths;
+}
+
+const { page, lang, slug } = Astro.props;
+const View = slug ? BeerDetailView : views[page];
+---
+
+<View lang={lang} slug={slug} />

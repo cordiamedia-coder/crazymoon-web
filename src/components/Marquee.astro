@@ -1,0 +1,15 @@
+---
+interface Props {
+  items: string[];
+  duration?: number;
+}
+
+const { items, duration = 28 } = Astro.props;
+---
+
+<div class="marquee" aria-hidden="true">
+  <div class="marquee__track" style={`animation-duration:${duration}s`}>
+    {items.map((item) => <span>{item}</span>)}
+    {items.map((item) => <span>{item}</span>)}
+  </div>
+</div>

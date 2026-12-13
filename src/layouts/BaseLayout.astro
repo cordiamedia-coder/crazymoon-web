@@ -1,0 +1,121 @@
+---
+import '../styles/base.css';
+import AgeGate from '../components/AgeGate.astro';
+import Nav from '../components/Nav.astro';
+import Footer from '../components/Footer.astro';
+import { absolute, withBase } from '../lib/paths';
+import { routes, beerPath, type Lang, type PageKey } from '../lib/i18n';
+import { site } from '../data/site';
+
+interface Props {
+  lang: Lang;
+  page: PageKey;
+  title: string;
+  description: string;
+  image?: string;
+  noindex?: boolean;
+  jsonLd?: Record<string, unknown>[];
+  beerSlug?: string;
+  canonicalPath?: string;
+}
+
+const { lang, page, title, description, image, noindex = false, jsonLd = [], beerSlug, canonicalPath } = Astro.props;
+
+const path = canonicalPath ?? (page === 'beers' && beerSlug ? beerPath(beerSlug, lang) : routes[page][lang]);
+const canonical = absolute(path);
+const ogImage = absolute(image ?? '/og/crazymoon.jpg');
+const siteUrl = absolute('/');
+
+const org = {
+  '@context': 'https://schema.org',
+  '@type': 'Brewery',
+  '@id': `${siteUrl}#brewery`,
+  name: site.legal,
+  alternateName: site.name,
+  url: siteUrl,
+  telephone: site.phone,
+  email: site.email,
+  foundingDate: String(site.founded),
+  image: ogImage,
+  address: {
+    '@type': 'PostalAddress',
+    streetAddress: site.address.street,
+    addressLocality: site.address.city,
+    addressRegion: site.address.state,
+    postalCode: site.address.postal,
+    addressCountry: 'MX',
+  },
+  sameAs: site.social.map((item) => item.href),
+  hasMenu: absolute('/menu/'),
+};
+
+const graphs = [org, ...jsonLd];
+const json = JSON.stringify(graphs).replace(/</g, '\\u003c');
+---
+
+<!doctype html>
+<html lang={lang}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    {noindex && <meta name="robots" content="noindex, nofollow" />}
+    <link rel="canonical" href={canonical} />
+    {!canonicalPath && <link rel="alternate" hreflang="es" href={absolute(page === 'beers' && beerSlug ? beerPath(beerSlug, 'es') : routes[page].es)} />}
+    {!canonicalPath && <link rel="alternate" hreflang="en" href={absolute(page === 'beers' && beerSlug ? beerPath(beerSlug, 'en') : routes[page].en)} />}
+    {!canonicalPath && <link rel="alternate" hreflang="x-default" href={absolute(page === 'beers' && beerSlug ? beerPath(beerSlug, 'es') : routes[page].es)} />}
+    <meta name="theme-color" content="#07060B" />
+    <link rel="icon" href={withBase('/favicon.svg')} type="image/svg+xml" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Crazy Moon Brewing" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:locale" content={lang === 'es' ? 'es_MX' : 'en_US'} />
+    <meta property="og:locale:alternate" content={lang === 'es' ? 'en_US' : 'es_MX'} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImage} />
+
+    <script is:inline type="application/ld+json" set:html={json} />
+    <script is:inline>
+      document.documentElement.classList.add('js');
+      try {
+        if (localStorage.getItem('cmAge') === '1') document.documentElement.classList.add('age-ok');
+      } catch (e) {}
+    </script>
+  </head>
+  <body>
+    <a class="skip-link" href="#contenido">{lang === 'es' ? 'Saltar al contenido' : 'Skip to content'}</a>
+    <AgeGate lang={lang} />
+    <Nav lang={lang} page={page} beerSlug={beerSlug} />
+    <main id="contenido">
+      <slot />
+    </main>
+    <Footer lang={lang} />
+    <script>
+      const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const items = document.querySelectorAll<HTMLElement>('.reveal');
+      if (reduce) {
+        items.forEach((item) => item.classList.add('is-in'));
+      } else {
+        const io = new IntersectionObserver(
+          (entries) => {
+            for (const entry of entries) {
+              if (entry.isIntersecting) {
+                entry.target.classList.add('is-in');
+                io.unobserve(entry.target);
+              }
+            }
+          },
+          { rootMargin: '0px 0px -8% 0px', threshold: 0.05 },
+        );
+        items.forEach((item) => io.observe(item));
+      }
+    </script>
+  </body>
+</html>

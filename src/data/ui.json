@@ -1,0 +1,57 @@
+{
+  "nav": {
+    "beers": { "es": "Cervezas", "en": "Beers" },
+    "taproom": { "es": "Tap Room", "en": "Taproom" },
+    "menu": { "es": "Menú", "en": "Menu" },
+    "club": { "es": "Club", "en": "Club" },
+    "partners": { "es": "Socios", "en": "Partners" },
+    "about": { "es": "Nosotros", "en": "About" }
+  },
+  "cta": {
+    "visit": { "es": "Visítanos", "en": "Visit us" },
+    "beers": { "es": "Conoce las cervezas", "en": "Meet the beers" },
+    "taproom": { "es": "Visita el Tap Room", "en": "Visit the Taproom" },
+    "allBeers": { "es": "Ver las seis", "en": "See all six" },
+    "store": { "es": "Comprar en la tienda", "en": "Buy at the store" },
+    "directions": { "es": "Cómo llegar", "en": "Get directions" },
+    "whatsapp": { "es": "WhatsApp", "en": "WhatsApp" },
+    "menu": { "es": "Ver el menú", "en": "See the menu" },
+    "club": { "es": "Conoce el Club Lunático", "en": "Meet Club Lunático" },
+    "partners": { "es": "Ventas y distribución", "en": "Sales & distribution" },
+    "story": { "es": "Nuestra historia", "en": "Our story" },
+    "hidromiel": { "es": "Conoce la hidromiel", "en": "Meet the mead" },
+    "reserve": { "es": "Reserva por WhatsApp", "en": "Book on WhatsApp" },
+    "join": { "es": "Quiero unirme", "en": "I want to join" },
+    "contact": { "es": "Escríbenos", "en": "Write to us" },
+    "back": { "es": "Volver", "en": "Back" }
+  },
+  "footer": {
+    "visit": { "es": "Visita", "en": "Visit" },
+    "explore": { "es": "Explora", "en": "Explore" },
+    "contact": { "es": "Contacto", "en": "Contact" },
+    "legal": { "es": "Legal", "en": "Legal" },
+    "age": { "es": "Evita el exceso. Venta exclusiva a mayores de 18 años.", "en": "Enjoy responsibly. Sold to adults 18+ only." },
+    "rights": { "es": "© 2026 Cervecería Crazy Moon · Hecho en Cholula, Puebla", "en": "© 2026 Cervecería Crazy Moon · Made in Cholula, Puebla" }
+  },
+  "age": {
+    "title": { "es": "¿Tienes 18 años o más?", "en": "Are you 18 or older?" },
+    "text": { "es": "Crazy Moon promueve el consumo responsable.", "en": "Crazy Moon promotes responsible drinking." },
+    "yes": { "es": "Sí, soy mayor de edad", "en": "Yes, I am of legal age" },
+    "no": { "es": "No", "en": "No" }
+  },
+  "misc": {
+    "hours": { "es": "Horario", "en": "Hours" },
+    "address": { "es": "Dirección", "en": "Address" },
+    "phone": { "es": "Teléfono", "en": "Phone" },
+    "email": { "es": "Correo", "en": "Email" },
+    "closed": { "es": "Cerrado", "en": "Closed" },
+    "soon": { "es": "Próximamente", "en": "Coming soon" },
+    "priceNote": { "es": "Precios vigentes al 12 dic 2026, sujetos a cambios.", "en": "Prices valid as of Dec 12, 2026 and subject to change." },
+    "abv": { "es": "ABV", "en": "ABV" },
+    "ibu": { "es": "IBU", "en": "IBU" },
+    "format": { "es": "Formato", "en": "Format" },
+    "ingredients": { "es": "Ingredientes", "en": "Ingredients" },
+    "pairing": { "es": "Maridaje", "en": "Pairing" },
+    "notAvailable": { "es": "No publicado", "en": "Not published" }
+  }
+}

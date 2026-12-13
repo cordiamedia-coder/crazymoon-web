@@ -1,0 +1,123 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from '../components/PageHero.astro';
+import BeerCard from '../components/BeerCard.astro';
+import { beers, pages, ui } from '../data/content';
+import { withBase } from '../lib/paths';
+import { routes, type Lang } from '../lib/i18n';
+import { site } from '../data/site';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const p = pages.beers;
+---
+
+<BaseLayout lang={lang} page="beers" title={p.title[lang]} description={p.description[lang]}>
+  <PageHero
+    eyebrow={lang === 'es' ? 'La carta completa' : 'The full lineup'}
+    title={p.h1[lang]}
+    lede={p.lede[lang]}
+    scene="pour"
+    poster="/og/crazymoon.jpg"
+  />
+
+  <section class="section">
+    <div class="container">
+      <div class="beers-grid">
+        {beers.map((beer) => <BeerCard beer={beer} lang={lang} />)}
+      </div>
+
+      <div class="beers-foot">
+        <p class="mono">
+          {lang === 'es'
+            ? 'Lata 355 ml · Barril · Sin botella'
+            : '355 ml can · Keg · No bottles'}
+        </p>
+        <p>
+          {lang === 'es'
+            ? 'La tienda en línea sigue operando en el sitio actual de Crazy Moon. Los pedidos, envíos y pagos se gestionan ahí.'
+            : 'The online store keeps running on Crazy Moon’s current site. Orders, shipping and payments are handled there.'}
+        </p>
+        <a class="btn btn--ghost" href={site.store} rel="noopener">{ui.cta.store[lang]}</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="beers-cta">
+    <div class="container beers-cta__inner">
+      <div>
+        <p class="eyebrow">{lang === 'es' ? '¿Para tu negocio?' : 'For your business?'}</p>
+        <h2>{lang === 'es' ? 'Lleva la luna a tu barra.' : 'Bring the moon to your bar.'}</h2>
+      </div>
+      <a class="btn btn--primary" href={withBase(routes.partners[lang])}>{ui.cta.partners[lang]}</a>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .beers-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1px;
+    background: var(--line);
+    border: 1px solid var(--line);
+  }
+
+  .beers-foot {
+    display: grid;
+    grid-template-columns: 1fr 1.6fr auto;
+    align-items: center;
+    gap: var(--space-6);
+    margin-top: clamp(32px, 5vw, 64px);
+    padding-top: var(--space-5);
+    border-top: 1px solid var(--line);
+  }
+
+  .beers-foot p:first-child {
+    color: var(--brass);
+  }
+
+  .beers-foot p:nth-child(2) {
+    color: var(--muted);
+    font-size: 0.92rem;
+    max-width: 60ch;
+  }
+
+  .beers-cta {
+    border-top: 1px solid var(--line);
+    padding-block: clamp(48px, 7vw, 96px);
+    background: var(--surface);
+  }
+
+  .beers-cta__inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-6);
+    flex-wrap: wrap;
+  }
+
+  .beers-cta h2 {
+    margin-top: var(--space-3);
+    max-width: 18ch;
+  }
+
+  @media (max-width: 1000px) {
+    .beers-grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+
+    .beers-foot {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  @media (max-width: 640px) {
+    .beers-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

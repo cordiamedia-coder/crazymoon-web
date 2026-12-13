@@ -1,0 +1,103 @@
+---
+import { Image } from 'astro:assets';
+import { beerImage } from '../data/content';
+import { beerPath, type Lang } from '../lib/i18n';
+import { withBase } from '../lib/paths';
+import type { Beer } from '../data/types';
+
+interface Props {
+  beer: Beer;
+  lang: Lang;
+}
+
+const { beer, lang } = Astro.props;
+const alt = lang === 'es' ? `Lata de ${beer.name}` : `${beer.name} can`;
+const spec = [
+  beer.abv === null ? null : `${beer.abv}% ABV`,
+  beer.ibu === null ? null : `${beer.ibu} IBU`,
+].filter(Boolean).join(' · ');
+---
+
+<a class="beer-card" href={withBase(beerPath(beer.slug, lang))} style={`--accent:${beer.accent}`}>
+  <div class="beer-card__media">
+    <Image
+      src={beerImage(beer.image)}
+      alt={alt}
+      widths={[240, 360, 540]}
+      sizes="(max-width: 700px) 42vw, (max-width: 1100px) 28vw, 20vw"
+      loading="lazy"
+    />
+  </div>
+  <div class="beer-card__body">
+    <span class="beer-card__style mono">{beer.style}</span>
+    <h3>{beer.name}</h3>
+    <span class="beer-card__spec mono">{spec || (lang === 'es' ? 'Estilo de la casa' : 'House style')}</span>
+  </div>
+</a>
+
+<style>
+  .beer-card {
+    display: grid;
+    grid-template-rows: 1fr auto;
+    border: 1px solid var(--line);
+    background: var(--surface);
+    text-decoration: none;
+    transition: border-color 0.3s var(--ease), background 0.3s var(--ease);
+    min-height: 100%;
+  }
+
+  .beer-card:hover {
+    border-color: var(--accent);
+    background: var(--surface-2);
+  }
+
+  .beer-card__media {
+    position: relative;
+    display: grid;
+    place-items: center;
+    padding: clamp(24px, 4vw, 48px);
+    aspect-ratio: 1 / 1;
+    background:
+      radial-gradient(circle at 50% 65%, color-mix(in srgb, var(--accent) 16%, transparent), transparent 62%),
+      var(--surface);
+  }
+
+  .beer-card__media img {
+    width: min(64%, 220px);
+    height: auto;
+    transition: transform 0.6s var(--ease);
+    filter: drop-shadow(0 18px 26px rgb(0 0 0 / 0.45));
+  }
+
+  .beer-card:hover .beer-card__media img {
+    transform: translateY(-6px) rotate(-2deg);
+  }
+
+  .beer-card__body {
+    display: grid;
+    gap: var(--space-2);
+    padding: var(--space-5);
+    border-top: 1px solid var(--line);
+  }
+
+  .beer-card__style {
+    color: var(--accent);
+    font-size: 0.64rem;
+  }
+
+  .beer-card__body h3 {
+    font-size: var(--step-2);
+  }
+
+  .beer-card__spec {
+    color: var(--muted);
+    font-size: 0.64rem;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .beer-card,
+    .beer-card__media img {
+      transition: none;
+    }
+  }
+</style>

@@ -1,0 +1,57 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { withBase } from '../lib/paths';
+import { routes } from '../lib/i18n';
+---
+
+<BaseLayout
+  lang="es"
+  page="home"
+  title="Página no encontrada — Crazy Moon Brewing"
+  description="Esta página se perdió en el espacio. Vuelve a la luna."
+  noindex
+  canonicalPath="/404/"
+>
+  <section class="not-found">
+    <div class="container not-found__inner">
+      <p class="eyebrow">404</p>
+      <h1>Esta página se perdió en el espacio.</h1>
+      <p class="lede">Tal vez la luna se la llevó. Regresa al inicio o busca algo mejor que tomar.</p>
+      <div class="not-found__actions">
+        <a class="btn btn--primary" href={withBase(routes.home.es)}>Inicio</a>
+        <a class="btn btn--ghost" href={withBase(routes.beers.es)}>Cervezas</a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .not-found {
+    min-height: 100svh;
+    display: grid;
+    align-items: center;
+    padding-top: var(--nav-h);
+    background:
+      radial-gradient(circle at 72% 28%, rgb(201 162 39 / 0.16), transparent 42%),
+      var(--ink);
+  }
+
+  .not-found__inner {
+    display: grid;
+    gap: var(--space-5);
+    justify-items: start;
+    padding-block: var(--space-10);
+  }
+
+  .not-found h1 {
+    font-size: clamp(3rem, 8vw, 8rem);
+    max-width: 14ch;
+  }
+
+  .not-found__actions {
+    display: flex;
+    gap: var(--space-3);
+    flex-wrap: wrap;
+    padding-top: var(--space-4);
+  }
+</style>

@@ -1,0 +1,209 @@
+[
+  {
+    "id": "ensaladas",
+    "name": { "es": "Ensaladas", "en": "Salads" },
+    "items": [
+      {
+        "name": { "es": "De la casa", "en": "House salad" },
+        "description": {
+          "es": "Mezcla de lechugas con uvas, manzanas, fresas, arándanos, nuez caramelizada, blue cheese y aderezo mostaza miel.",
+          "en": "Mixed lettuces with grapes, apples, strawberries, blueberries, candied walnuts, blue cheese and honey-mustard dressing."
+        },
+        "price": 98
+      },
+      {
+        "name": { "es": "Ensalada de col", "en": "Coleslaw" },
+        "description": {
+          "es": "Col morada, col blanca y aderezo semi dulce cremoso.",
+          "en": "Red and white cabbage with a creamy semi-sweet dressing."
+        },
+        "price": 85
+      },
+      {
+        "name": { "es": "Ensalada italiana", "en": "Italian salad" },
+        "description": {
+          "es": "Lechugas frescas, jitomate, cebolla, blue cheese y aderezo italiano.",
+          "en": "Fresh lettuces, tomato, onion, blue cheese and Italian dressing."
+        },
+        "price": 85
+      },
+      {
+        "name": { "es": "Ensalada del chef", "en": "Chef's salad" },
+        "description": {
+          "es": "Lechugas, pechuga de pollo, jamón de pierna, queso manchego, huevo cocido, jitomate, cebolla morada y aderezo mil islas.",
+          "en": "Lettuces, chicken breast, leg ham, manchego, boiled egg, tomato, red onion and thousand-island dressing."
+        },
+        "price": 140
+      }
+    ]
+  },
+  {
+    "id": "hamburguesas",
+    "name": { "es": "Hamburguesas", "en": "Burgers" },
+    "note": {
+      "es": "160 g de carne 100% res choice, pan brioche con mantequilla y miel de la casa, acompañadas de papas a la francesa.",
+      "en": "160 g of 100% choice beef, brioche bun with house honey butter, served with french fries."
+    },
+    "items": [
+      {
+        "name": { "es": "La Clásica", "en": "The Classic" },
+        "description": {
+          "es": "Lechuga, jitomate, cebolla morada, pepinillos, queso americano y aderezo fresco de la casa.",
+          "en": "Lettuce, tomato, red onion, pickles, American cheese and house fresh dressing."
+        },
+        "price": 135
+      },
+      {
+        "name": { "es": "La Mexicana", "en": "The Mexican" },
+        "description": {
+          "es": "Guacamole, tocino, queso americano, lechuga, jitomate, cebolla morada y extra de guacamole picante.",
+          "en": "Guacamole, bacon, American cheese, lettuce, tomato, red onion and extra spicy guacamole."
+        },
+        "price": 145
+      },
+      {
+        "name": { "es": "La Hawaiana", "en": "The Hawaiian" },
+        "description": {
+          "es": "Piña asada, jamón, queso americano, aderezo sriracha con mayonesa, lechuga, jitomate y cebolla morada.",
+          "en": "Grilled pineapple, ham, American cheese, sriracha mayo, lettuce, tomato and red onion."
+        },
+        "price": 145
+      },
+      {
+        "name": { "es": "La Gaucho Stout", "en": "The Gaucho Stout" },
+        "description": {
+          "es": "Cebolla caramelizada con cerveza stout, chimichurri argentino, tocino, queso, lechuga y jitomate.",
+          "en": "Onion caramelized in stout, Argentine chimichurri, bacon, cheese, lettuce and tomato."
+        },
+        "price": 145
+      }
+    ]
+  },
+  {
+    "id": "bbq",
+    "name": { "es": "BBQ", "en": "BBQ" },
+    "items": [
+      {
+        "name": { "es": "Costillas BBQ", "en": "BBQ ribs" },
+        "description": {
+          "es": "La especialidad de la casa: 300 g de carne ahumada más de 8 horas, con ensalada de col y macarrones con queso.",
+          "en": "The house specialty: 300 g smoked for more than 8 hours, with coleslaw and mac & cheese."
+        },
+        "price": 275
+      },
+      {
+        "name": { "es": "Sándwich BBQ", "en": "BBQ sandwich" },
+        "description": {
+          "es": "Carne BBQ ahumada 18 horas, pan brioche de la casa, ensalada de col y macarrones con queso.",
+          "en": "BBQ beef smoked for 18 hours, house brioche bun, coleslaw and mac & cheese."
+        },
+        "price": 120
+      },
+      {
+        "name": { "es": "Super mega burrito gigante", "en": "Super mega burrito" },
+        "description": {
+          "es": "Carne BBQ, arroz, frijoles, guacamole, crema, queso, lechuga y salsa mexicana; se acompaña con guacamole picante.",
+          "en": "BBQ beef, rice, beans, guacamole, crema, cheese, lettuce and Mexican salsa; served with spicy guacamole."
+        },
+        "price": 140
+      },
+      {
+        "name": { "es": "Nachos con carne BBQ", "en": "BBQ beef nachos" },
+        "description": {
+          "es": "Totopos de maíz, salsa de frijol con tocino, carne BBQ, mezcla de quesos gratinados, salsa mexicana, crema y jalapeño.",
+          "en": "Corn chips, bacon bean sauce, BBQ beef, melted cheese blend, Mexican salsa, crema and jalapeño."
+        },
+        "price": 135
+      }
+    ]
+  },
+  {
+    "id": "acompanar",
+    "name": { "es": "Para acompañar", "en": "Sides" },
+    "items": [
+      {
+        "name": { "es": "Papas gajo", "en": "Potato wedges" },
+        "description": {
+          "es": "Sazonadas con especias, chile de árbol molido y tostado, y queso parmesano.",
+          "en": "Seasoned with spices, toasted ground chile de árbol and parmesan."
+        },
+        "price": 75
+      },
+      {
+        "name": { "es": "Papas a la francesa", "en": "French fries" },
+        "description": { "es": "Clásicas, con sal.", "en": "Classic, salted." },
+        "price": 75
+      },
+      {
+        "name": { "es": "Orden de alitas", "en": "Wings" },
+        "description": {
+          "es": "250 g en una de tres salsas: BBQ, habanero mango o búfalo; con papas a la francesa y aderezo blue cheese casero.",
+          "en": "250 g in one of three sauces: BBQ, habanero mango or buffalo; with french fries and house blue cheese dip."
+        },
+        "price": 90
+      },
+      {
+        "name": { "es": "Platón de alitas", "en": "Wing platter" },
+        "description": {
+          "es": "750 g con las tres salsas, papas a la francesa, aderezo blue cheese casero y bastones de zanahoria y apio.",
+          "en": "750 g with all three sauces, french fries, house blue cheese dip and carrot and celery sticks."
+        },
+        "price": 270
+      },
+      {
+        "name": { "es": "Macarrones con queso", "en": "Mac & cheese" },
+        "description": {
+          "es": "Pasta cremosa con queso cheddar y trocitos de pan de ajo de la casa.",
+          "en": "Creamy pasta with cheddar and pieces of house garlic bread."
+        },
+        "price": 90
+      },
+      {
+        "name": { "es": "Tabla de quesos", "en": "Cheese board" },
+        "description": {
+          "es": "Manchego, blue cheese, cheddar fuerte, brie, jamón de pierna, salami, aceitunas, fresas, uvas y manzanas.",
+          "en": "Manchego, blue cheese, sharp cheddar, brie, leg ham, salami, olives, strawberries, grapes and apples."
+        },
+        "price": 235
+      }
+    ]
+  },
+  {
+    "id": "postres",
+    "name": { "es": "Postres", "en": "Desserts" },
+    "items": [
+      {
+        "name": { "es": "Brownie de triple chocolate", "en": "Triple chocolate brownie" },
+        "description": {
+          "es": "Con helado de vainilla, crema batida, chocolate líquido, cerezas y nuez caramelizada.",
+          "en": "With vanilla ice cream, whipped cream, chocolate sauce, cherries and candied walnuts."
+        },
+        "price": 85
+      },
+      {
+        "name": { "es": "Bolsa de café ½ kg", "en": "Coffee bag, ½ kg" },
+        "description": { "es": "Café de la casa.", "en": "House coffee." },
+        "price": 190
+      }
+    ]
+  },
+  {
+    "id": "cocteles",
+    "name": { "es": "Cócteles y bebidas", "en": "Cocktails & drinks" },
+    "items": [
+      { "name": { "es": "Luna loca", "en": "Luna Loca" }, "description": { "es": "Cóctel de la casa.", "en": "House cocktail." }, "price": 120 },
+      { "name": { "es": "Moscow mule", "en": "Moscow Mule" }, "description": { "es": "Clásico.", "en": "Classic." }, "price": 120 },
+      { "name": { "es": "Beso de luna", "en": "Beso de Luna" }, "description": { "es": "Cóctel de la casa.", "en": "House cocktail." }, "price": 100 },
+      { "name": { "es": "Luna diabla", "en": "Luna Diabla" }, "description": { "es": "Cóctel de la casa.", "en": "House cocktail." }, "price": 120 },
+      { "name": { "es": "Snapple", "en": "Snapple" }, "description": { "es": "Bebida.", "en": "Soft drink." }, "price": 35 },
+      { "name": { "es": "Refrescos", "en": "Soft drinks" }, "description": { "es": "Lata.", "en": "Can." }, "price": 30 },
+      { "name": { "es": "Limonada", "en": "Lemonade" }, "description": { "es": "De la casa.", "en": "House-made." }, "price": 35 },
+      { "name": { "es": "Naranjada", "en": "Orangeade" }, "description": { "es": "De la casa.", "en": "House-made." }, "price": 35 },
+      { "name": { "es": "Café americano", "en": "Americano" }, "description": { "es": "Café de la casa.", "en": "House coffee." }, "price": 25 },
+      { "name": { "es": "Capuchino", "en": "Cappuccino" }, "description": { "es": "Café de la casa.", "en": "House coffee." }, "price": 35 },
+      { "name": { "es": "Té sabores", "en": "Flavored tea" }, "description": { "es": "Selección de tés.", "en": "Tea selection." }, "price": 25 },
+      { "name": { "es": "Té chai", "en": "Chai tea" }, "description": { "es": "Con especias.", "en": "Spiced." }, "price": 35 },
+      { "name": { "es": "Agua mineral", "en": "Mineral water" }, "description": { "es": "Botella.", "en": "Bottle." }, "price": 25 }
+    ]
+  }
+]

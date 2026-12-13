@@ -1,0 +1,40 @@
+:root {
+  --ink: #07060b;
+  --surface: #0e0c15;
+  --surface-2: #15121e;
+  --bone: #f3e8d7;
+  --muted: #a79e8f;
+  --brass: #c9a227;
+  --moon: #bfe3f2;
+  --rust: #b4552d;
+  --line: rgb(243 232 215 / 0.16);
+  --line-strong: rgb(243 232 215 / 0.32);
+
+  --step--1: clamp(0.78rem, 0.74rem + 0.2vw, 0.86rem);
+  --step-0: clamp(1rem, 0.95rem + 0.25vw, 1.125rem);
+  --step-1: clamp(1.25rem, 1.15rem + 0.5vw, 1.5rem);
+  --step-2: clamp(1.6rem, 1.4rem + 1vw, 2.25rem);
+  --step-3: clamp(2.2rem, 1.8rem + 2vw, 3.5rem);
+  --step-4: clamp(3rem, 2.2rem + 4vw, 6rem);
+  --step-5: clamp(4rem, 2.6rem + 7vw, 9rem);
+
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 32px;
+  --space-7: 48px;
+  --space-8: 64px;
+  --space-9: 96px;
+  --space-10: 128px;
+
+  --container: min(calc(100% - 2 * clamp(20px, 5vw, 64px)), 1440px);
+  --nav-h: 72px;
+
+  --font-display: 'Fraunces Variable', Georgia, 'Times New Roman', serif;
+  --font-body: 'Space Grotesk Variable', system-ui, -apple-system, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+
+  --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+}

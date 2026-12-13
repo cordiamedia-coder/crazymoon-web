@@ -1,0 +1,51 @@
+{
+  "home": {
+    "title": { "es": "Crazy Moon Brewing — La vida sabe mejor bajo la luna", "en": "Crazy Moon Brewing — Life tastes better under the moon" },
+    "description": { "es": "Cervecería artesanal en Cholula, Puebla. Seis estilos, hidromiel de la Huasteca, tap room y distribución en México.", "en": "Craft brewery in Cholula, Puebla. Six styles, Huasteca mead, a taproom and distribution across Mexico." },
+    "eyebrow": { "es": "Cervecería artesanal · Cholula, Puebla · Desde 2017", "en": "Craft brewery · Cholula, Puebla · Since 2017" },
+    "h1": { "es": "La vida sabe mejor bajo la luna.", "en": "Life tastes better under the moon." },
+    "lede": { "es": "Cerveza hecha en México para México y el mundo. Seis estilos, un tap room y una familia que no sabe hacer las cosas a medias.", "en": "Beer made in Mexico for Mexico and the world. Six styles, one taproom, and a family that never does things halfway." }
+  },
+  "beers": {
+    "title": { "es": "Cervezas — Crazy Moon Brewing", "en": "Beers — Crazy Moon Brewing" },
+    "description": { "es": "Munich Helles, Honey Blonde, Dry Irish Stout, APA Rye, NEIPA e hidromiel dulce. Conoce los seis estilos de Crazy Moon.", "en": "Munich Helles, Honey Blonde, Dry Irish Stout, APA Rye, NEIPA and sweet mead. Meet Crazy Moon's six styles." },
+    "h1": { "es": "La cerveza es una excusa para reunirse.", "en": "Beer is an excuse to get together." },
+    "lede": { "es": "Seis estilos, una sola obsesión: que la próxima ronda sepa mejor que la anterior.", "en": "Six styles, one obsession: the next round should taste better than the last." }
+  },
+  "taproom": {
+    "title": { "es": "Tap Room Cholula — Crazy Moon Brewing", "en": "Cholula Taproom — Crazy Moon Brewing" },
+    "description": { "es": "Av. Miguel Hidalgo 106 A, Centro, Cholula. Cerveza de barril, cocina de humo y horarios del Tap Room.", "en": "Av. Miguel Hidalgo 106 A, Centro, Cholula. Draft beer, smoke-kitchen food and taproom hours." },
+    "h1": { "es": "El Tap Room donde todo comenzó.", "en": "The taproom where it all began." },
+    "lede": { "es": "Un taller steam-punk en el centro de Cholula. Cerveza de barril, cocina de humo y la familia detrás de la barra.", "en": "A steampunk workshop in downtown Cholula. Draft beer, smoke-kitchen food, and the family behind the bar." }
+  },
+  "menu": {
+    "title": { "es": "Menú — Crazy Moon Brewing", "en": "Menu — Crazy Moon Brewing" },
+    "description": { "es": "Ensaladas, hamburguesas, BBQ, postres y cócteles. Precios en MXN, sujetos a cambios.", "en": "Salads, burgers, BBQ, desserts and cocktails. Prices in MXN, subject to change." },
+    "h1": { "es": "Llegar con hambre es parte del plan.", "en": "Arriving hungry is part of the plan." },
+    "lede": { "es": "Cocina de humo, burgers y botanas para acompañar la ronda. Precios en MXN, sujetos a cambios.", "en": "Smoke-kitchen plates, burgers and snacks for the round. Prices in MXN, subject to change." }
+  },
+  "club": {
+    "title": { "es": "Club Lunático — Crazy Moon Brewing", "en": "Club Lunático — Crazy Moon Brewing" },
+    "description": { "es": "Vaso personal, precio preferencial, acceso anticipado y eventos privados. El círculo cercano de Crazy Moon.", "en": "A personal glass, member pricing, early access and private events. Crazy Moon's inner circle." },
+    "h1": { "es": "No es un programa de lealtad. Es primera fila.", "en": "Not a loyalty program. Front row." },
+    "lede": { "es": "El círculo cercano de Crazy Moon: vaso personal, precio preferencial, acceso anticipado y eventos privados.", "en": "Crazy Moon's inner circle: a personal glass, member pricing, early access and private events." }
+  },
+  "partners": {
+    "title": { "es": "Socios y distribución — Crazy Moon Brewing", "en": "Partners & distribution — Crazy Moon Brewing" },
+    "description": { "es": "Lata, barril y maquila. Más de 100 bares y restaurantes en México confían en Crazy Moon.", "en": "Cans, kegs and contract brewing. 100+ bars and restaurants across Mexico trust Crazy Moon." },
+    "h1": { "es": "Lleva Crazy Moon a tu carta.", "en": "Put Crazy Moon on your list." },
+    "lede": { "es": "Más de 100 bares y restaurantes en México. Lata, barril y maquila con receta propia.", "en": "100+ bars and restaurants across Mexico. Cans, kegs and contract brewing with your own recipe." }
+  },
+  "about": {
+    "title": { "es": "Nosotros — Crazy Moon Brewing", "en": "About — Crazy Moon Brewing" },
+    "description": { "es": "La familia detrás de Crazy Moon. Desde 2017 en Cholula, Puebla, haciendo cerveza para México y el mundo.", "en": "The family behind Crazy Moon. Brewing in Cholula, Puebla since 2017 for Mexico and the world." },
+    "h1": { "es": "Una familia. Una luna. Una obsesión.", "en": "One family. One moon. One obsession." },
+    "lede": { "es": "Desde 2017, en Cholula, Puebla, hacemos cerveza para México y el mundo.", "en": "Since 2017, in Cholula, Puebla, we have brewed beer for Mexico and the world." }
+  },
+  "contact": {
+    "title": { "es": "Contacto — Crazy Moon Brewing", "en": "Contact — Crazy Moon Brewing" },
+    "description": { "es": "info@crazymoon.mx · +52 222 261 9290 · Av. Miguel Hidalgo 106 A, Cholula, Puebla.", "en": "info@crazymoon.mx · +52 222 261 9290 · Av. Miguel Hidalgo 106 A, Cholula, Puebla." },
+    "h1": { "es": "Encuéntranos bajo la luz de la luna loca.", "en": "Find us under the crazy moon." },
+    "lede": { "es": "Escríbenos, llámanos o ven al Tap Room.", "en": "Write, call, or come by the Taproom." }
+  }
+}

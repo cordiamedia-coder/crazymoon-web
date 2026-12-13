@@ -1,0 +1,262 @@
+---
+import { Image } from 'astro:assets';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from '../components/PageHero.astro';
+import { pages } from '../data/content';
+import type { Lang } from '../lib/i18n';
+import teamPhoto from '../assets/photos/team.jpg';
+import raul from '../assets/photos/family-raul.jpg';
+import fernando from '../assets/photos/family-fernando.jpg';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const p = pages.about;
+
+const family = [
+  { name: 'Alma', role: { es: 'Cofundadora', en: 'Co-founder' } },
+  { name: 'John', role: { es: 'Cofundador, cervecero', en: 'Co-founder, brewer' } },
+  { name: 'Mario', role: { es: 'Gerente de cervecería', en: 'Brewery manager' } },
+  { name: 'Raúl', role: { es: 'Gerente del Tap Room, San Pedro Cholula', en: 'Taproom manager, San Pedro Cholula' } },
+  { name: 'Fernando', role: { es: 'Director de ventas externa', en: 'External sales director' } },
+];
+---
+
+<BaseLayout lang={lang} page="about" title={p.title[lang]} description={p.description[lang]}>
+  <PageHero
+    eyebrow={lang === 'es' ? 'Desde 2017' : 'Since 2017'}
+    title={p.h1[lang]}
+    lede={p.lede[lang]}
+    image={teamPhoto}
+    imageAlt={lang === 'es' ? 'Equipo de Crazy Moon en el Tap Room' : 'Crazy Moon team at the taproom'}
+  />
+
+  <section class="section">
+    <div class="container about-grid">
+      <div class="about-copy">
+        <p class="eyebrow">{lang === 'es' ? 'La historia' : 'The story'}</p>
+        <h2>{lang === 'es' ? 'Nos dijeron que era una locura.' : 'They called us crazy.'}</h2>
+        <p class="lede">
+          {lang === 'es'
+            ? 'Alma Aguilar y John Lord aman México, la cerveza artesanal y, tal vez no en ese orden, se aman entre sí. Con la idea de que México podía competir con las mejores cervezas del mundo, comenzaron Cervecería Crazy Moon en 2017.'
+            : 'Alma Aguilar and John Lord love Mexico, craft beer and — perhaps not in that order — each other. Believing Mexico could compete with the world’s best beers, they started Cervecería Crazy Moon in 2017.'}
+        </p>
+        <p>
+          {lang === 'es'
+            ? 'Más de un “experto” dijo que elaborar los estilos más queridos del mundo aquí era una locura. Que abrir otro tap room era una locura. Que ganar premios era una locura. Lo hicimos todo.'
+            : 'More than one “expert” said brewing the world’s favorite styles here was crazy. That opening another taproom was crazy. That winning awards was crazy. We did it all.'}
+        </p>
+      </div>
+
+      <div class="about-quote">
+        <p>“Excelente cerveza reúne a buenas personas.”</p>
+        <span class="mono">John Lord · {lang === 'es' ? 'Cofundador' : 'Co-founder'}</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="family">
+    <div class="container">
+      <div class="family-head">
+        <p class="eyebrow">{lang === 'es' ? 'La familia' : 'The family'}</p>
+        <h2>{lang === 'es' ? 'Y realmente es una familia.' : 'And it really is a family.'}</h2>
+        <p class="lede">
+          {lang === 'es'
+            ? 'Esposos, hermanos, cuñadas y primos trabajando juntos. También gente que no comparte sangre, pero sí la misma mesa.'
+            : 'Spouses, siblings, in-laws and cousins working together. Also people who do not share blood, but do share the same table.'}
+        </p>
+      </div>
+
+      <div class="family-grid">
+        {family.map((person) => (
+          <article>
+            <span class="mono">{person.role[lang]}</span>
+            <h3>{person.name}</h3>
+          </article>
+        ))}
+      </div>
+
+      <div class="family-photos">
+        <div class="media-frame">
+          <Image src={raul} alt={lang === 'es' ? 'Raúl, gerente del Tap Room' : 'Raúl, taproom manager'} widths={[320, 480]} sizes="(max-width: 800px) 45vw, 22vw" loading="lazy" />
+        </div>
+        <div class="media-frame">
+          <Image src={fernando} alt={lang === 'es' ? 'Fernando, director de ventas externa' : 'Fernando, external sales director'} widths={[320, 480]} sizes="(max-width: 800px) 45vw, 22vw" loading="lazy" />
+        </div>
+        <div class="family-note">
+          <p class="eyebrow">{lang === 'es' ? 'Reconocimiento' : 'Recognition'}</p>
+          <p>Restaurant Guru 2022</p>
+          <span class="mono">Best Pub &amp; Bar · San Andrés Cholula</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="about-cta">
+    <div class="container about-cta__inner">
+      <h2>{lang === 'es' ? 'La vida sabe mejor bajo la luna.' : 'Life tastes better under the moon.'}</h2>
+      <p class="lede">
+        {lang === 'es'
+          ? 'Ven a conocer la casa, la barra y a la gente que la hace posible.'
+          : 'Come meet the house, the bar and the people who make it possible.'}
+      </p>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .about-grid {
+    display: grid;
+    grid-template-columns: 1.2fr 0.8fr;
+    gap: clamp(32px, 6vw, 96px);
+    align-items: start;
+  }
+
+  .about-copy {
+    display: grid;
+    gap: var(--space-5);
+  }
+
+  .about-copy h2 {
+    max-width: 14ch;
+  }
+
+  .about-copy p:not(.eyebrow):not(.lede) {
+    color: var(--muted);
+    max-width: 62ch;
+  }
+
+  .about-quote {
+    padding: clamp(24px, 4vw, 40px);
+    border: 1px solid var(--line);
+    background: var(--surface);
+    display: grid;
+    gap: var(--space-4);
+  }
+
+  .about-quote p {
+    font-family: var(--font-display);
+    font-size: var(--step-2);
+    font-style: italic;
+    line-height: 1.2;
+  }
+
+  .about-quote span {
+    color: var(--brass);
+    font-size: 0.62rem;
+  }
+
+  .family {
+    padding-block: clamp(56px, 8vw, 112px);
+    border-block: 1px solid var(--line);
+    background: var(--surface);
+  }
+
+  .family-head {
+    display: grid;
+    gap: var(--space-4);
+    max-width: 760px;
+    margin-bottom: clamp(32px, 5vw, 56px);
+  }
+
+  .family-head h2 {
+    max-width: 16ch;
+  }
+
+  .family-grid {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 1px;
+    background: var(--line);
+    border: 1px solid var(--line);
+  }
+
+  .family-grid article {
+    display: grid;
+    gap: var(--space-3);
+    padding: clamp(20px, 3vw, 32px);
+    background: var(--ink);
+  }
+
+  .family-grid .mono {
+    color: var(--brass);
+    font-size: 0.56rem;
+    line-height: 1.5;
+  }
+
+  .family-grid h3 {
+    font-size: var(--step-2);
+  }
+
+  .family-photos {
+    display: grid;
+    grid-template-columns: 0.8fr 0.8fr 1.4fr;
+    gap: var(--space-4);
+    margin-top: var(--space-5);
+    align-items: stretch;
+  }
+
+  .family-photos .media-frame {
+    aspect-ratio: 1 / 1;
+  }
+
+  .family-note {
+    display: grid;
+    gap: var(--space-2);
+    align-content: center;
+    padding: clamp(20px, 3vw, 36px);
+    border: 1px solid var(--line);
+  }
+
+  .family-note p:nth-child(2) {
+    font-family: var(--font-display);
+    font-size: var(--step-2);
+  }
+
+  .family-note .mono {
+    color: var(--muted);
+    font-size: 0.6rem;
+    text-transform: none;
+  }
+
+  .about-cta {
+    padding-block: clamp(56px, 8vw, 112px);
+  }
+
+  .about-cta__inner {
+    display: grid;
+    gap: var(--space-4);
+    justify-items: center;
+    text-align: center;
+  }
+
+  .about-cta__inner h2 {
+    max-width: 20ch;
+  }
+
+  @media (max-width: 1000px) {
+    .about-grid {
+      grid-template-columns: 1fr;
+    }
+
+    .family-grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+
+    .family-photos {
+      grid-template-columns: 1fr 1fr;
+    }
+
+    .family-note {
+      grid-column: 1 / -1;
+    }
+  }
+
+  @media (max-width: 560px) {
+    .family-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

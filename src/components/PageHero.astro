@@ -1,0 +1,83 @@
+---
+import { Image } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+import SceneCanvas from './SceneCanvas.astro';
+import type { SceneName } from '../scripts/scenes/registry';
+
+interface Props {
+  eyebrow: string;
+  title: string;
+  lede: string;
+  scene?: SceneName;
+  image?: ImageMetadata;
+  imageAlt?: string;
+  poster?: string;
+}
+
+const { eyebrow, title, lede, scene, image, imageAlt = '', poster } = Astro.props;
+---
+
+<section class="page-hero">
+  {scene && <SceneCanvas name={scene} label={title} poster={poster} />}
+  {image && (
+    <Image
+      class="page-hero__img"
+      src={image}
+      alt={imageAlt}
+      widths={[800, 1200, 1600]}
+      sizes="100vw"
+      loading="eager"
+    />
+  )}
+  <div class="page-hero__shade"></div>
+  <div class="container page-hero__inner">
+    <p class="eyebrow">{eyebrow}</p>
+    <h1>{title}</h1>
+    <p class="lede">{lede}</p>
+  </div>
+</section>
+
+<style>
+  .page-hero {
+    position: relative;
+    min-height: clamp(460px, 72svh, 780px);
+    display: flex;
+    align-items: flex-end;
+    overflow: hidden;
+    padding-top: var(--nav-h);
+    border-bottom: 1px solid var(--line);
+  }
+
+  .page-hero__img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .page-hero__shade {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    background: linear-gradient(to top, var(--ink) 2%, rgb(7 6 11 / 0.35) 62%, rgb(7 6 11 / 0.75) 100%);
+  }
+
+  .page-hero__inner {
+    position: relative;
+    z-index: 2;
+    display: grid;
+    gap: var(--space-4);
+    padding-bottom: clamp(40px, 7vh, 80px);
+  }
+
+  .page-hero h1 {
+    font-size: clamp(2.8rem, 6.4vw, 6.4rem);
+    max-width: 18ch;
+  }
+
+  .page-hero .lede {
+    color: var(--bone);
+    max-width: 56ch;
+  }
+</style>

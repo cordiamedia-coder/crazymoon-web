@@ -1,0 +1,138 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from '../components/PageHero.astro';
+import MenuList from '../components/MenuList.astro';
+import { menu, pages, ui } from '../data/content';
+import { site, waLink } from '../data/site';
+import type { Lang } from '../lib/i18n';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const p = pages.menu;
+---
+
+<BaseLayout lang={lang} page="menu" title={p.title[lang]} description={p.description[lang]}>
+  <PageHero
+    eyebrow={lang === 'es' ? 'Cocina de humo' : 'Smoke kitchen'}
+    title={p.h1[lang]}
+    lede={p.lede[lang]}
+    scene="hops"
+    poster="/og/crazymoon.jpg"
+  />
+
+  <div class="menu-bar">
+    <div class="container menu-bar__inner">
+      <nav aria-label={lang === 'es' ? 'Secciones del menú' : 'Menu sections'}>
+        {menu.map((section) => (
+          <a href={`#${section.id}`}>{section.name[lang]}</a>
+        ))}
+      </nav>
+      <p class="mono">{ui.misc.priceNote[lang]}</p>
+    </div>
+  </div>
+
+  <div class="section section--tight">
+    <div class="container">
+      {menu.map((section) => <MenuList section={section} lang={lang} />)}
+
+      <div class="menu-cta">
+        <div>
+          <p class="eyebrow">{lang === 'es' ? 'Reservaciones' : 'Reservations'}</p>
+          <h2>{lang === 'es' ? 'Trae a la familia.' : 'Bring the family.'}</h2>
+          <p class="lede">
+            {lang === 'es'
+              ? 'Escríbenos por WhatsApp para reservar mesa o preguntar por el menú del día.'
+              : 'Message us on WhatsApp to book a table or ask about the daily specials.'}
+          </p>
+        </div>
+        <div class="menu-cta__actions">
+          <a class="btn btn--primary" href={waLink(lang === 'es' ? 'Hola, quiero reservar una mesa en el Tap Room.' : 'Hi, I would like to book a table at the Taproom.')} rel="noopener">{ui.cta.reserve[lang]}</a>
+          <a class="btn btn--ghost" href={site.phoneHref}>{site.phone}</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</BaseLayout>
+
+<style>
+  .menu-bar {
+    position: sticky;
+    top: var(--nav-h);
+    z-index: 40;
+    background: color-mix(in srgb, var(--ink) 94%, transparent);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--line);
+  }
+
+  .menu-bar__inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-5);
+    padding-block: 12px;
+    overflow-x: auto;
+  }
+
+  .menu-bar nav {
+    display: flex;
+    gap: var(--space-5);
+    white-space: nowrap;
+  }
+
+  .menu-bar a {
+    font-family: var(--font-mono);
+    font-size: 0.66rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    text-decoration: none;
+    color: var(--muted);
+  }
+
+  .menu-bar a:hover {
+    color: var(--brass);
+  }
+
+  .menu-bar p {
+    color: var(--muted);
+    font-size: 0.58rem;
+    white-space: nowrap;
+  }
+
+  .menu-cta {
+    display: grid;
+    grid-template-columns: 1.2fr 0.8fr;
+    gap: var(--space-6);
+    align-items: center;
+    margin-top: clamp(48px, 7vw, 96px);
+    padding: clamp(28px, 5vw, 56px);
+    border: 1px solid var(--line);
+    background: var(--surface);
+  }
+
+  .menu-cta h2 {
+    margin-block: var(--space-3);
+    max-width: 14ch;
+  }
+
+  .menu-cta__actions {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3);
+    align-items: flex-start;
+  }
+
+  @media (max-width: 820px) {
+    .menu-bar__inner {
+      flex-direction: column;
+      align-items: flex-start;
+      gap: var(--space-2);
+    }
+
+    .menu-cta {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

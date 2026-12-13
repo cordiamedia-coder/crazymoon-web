@@ -1,0 +1,47 @@
+---
+import { withBase } from '../lib/paths';
+import type { SceneName } from '../scripts/scenes/registry';
+
+interface Props {
+  name: SceneName;
+  label: string;
+  poster?: string;
+  className?: string;
+}
+
+const { name, label, poster = '/og/crazymoon.jpg', className } = Astro.props;
+---
+
+<div class:list={['scene', className]}>
+  <canvas data-scene={name} aria-hidden="true"></canvas>
+  <noscript>
+    <img class="scene__poster" src={withBase(poster)} alt={label} />
+  </noscript>
+</div>
+
+<script>
+  import { mountScenes } from '../scripts/scenes/mount';
+  mountScenes();
+</script>
+
+<style>
+  .scene {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    z-index: 0;
+  }
+
+  .scene canvas {
+    width: 100%;
+    height: 100%;
+  }
+
+  .scene__poster {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+</style>

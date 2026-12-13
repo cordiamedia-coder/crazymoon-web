@@ -1,0 +1,262 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from '../components/PageHero.astro';
+import { pages, ui } from '../data/content';
+import { site } from '../data/site';
+import type { Lang } from '../lib/i18n';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const p = pages.club;
+const mailto = `mailto:${site.email}?subject=${encodeURIComponent(lang === 'es' ? 'Quiero unirme al Club Lunático' : 'I want to join Club Lunático')}`;
+
+const benefits = [
+  {
+    es: ['Vaso personal de 25 oz', 'Tu vaso. Tu lugar en la barra.'],
+    en: ['A 25 oz personal glass', 'Your glass. Your seat at the bar.'],
+  },
+  {
+    es: ['Precio preferencial', 'Beneficios especiales en draft y 10% de descuento en productos no-draft.'],
+    en: ['Member pricing', 'Special draft benefits and 10% off non-draft products.'],
+  },
+  {
+    es: ['Acceso anticipado', 'Lanzamientos limitados, lotes piloto y colaboraciones.'],
+    en: ['Early access', 'Limited releases, pilot batches and collaborations.'],
+  },
+  {
+    es: ['Eventos para miembros', 'Catas privadas y sesiones detrás de escena.'],
+    en: ['Member events', 'Private tastings and behind-the-scenes sessions.'],
+  },
+  {
+    es: ['Actualizaciones directas', 'Qué estamos construyendo y hacia dónde vamos.'],
+    en: ['Direct updates', 'What we are building and where we are going.'],
+  },
+];
+
+const roadmap = [
+  { es: 'Nuevas ubicaciones Mini-Moon', en: 'New Mini-Moon locations' },
+  { es: 'Programa ampliado de gin artesanal', en: 'Expanded craft gin program' },
+  { es: 'Alianzas de maquila / contract brewing', en: 'Contract brewing partnerships' },
+  { es: 'Evolución del taproom', en: 'Taproom evolution' },
+  { es: 'Oportunidades de participación e inversión', en: 'Participation and investment opportunities' },
+];
+---
+
+<BaseLayout lang={lang} page="club" title={p.title[lang]} description={p.description[lang]}>
+  <PageHero
+    eyebrow="Club Lunático"
+    title={p.h1[lang]}
+    lede={p.lede[lang]}
+    scene="club-phases"
+    poster="/og/crazymoon.jpg"
+  />
+
+  <section class="section">
+    <div class="container club-intro">
+      <p class="eyebrow">{lang === 'es' ? 'El círculo' : 'The circle'}</p>
+      <p class="club-intro__text">
+        {lang === 'es'
+          ? 'No es un programa de lealtad. Es primera fila. Un círculo para quien quiere más que una pinta, más que un descuento y más que un logo en un vaso.'
+          : 'It is not a loyalty program. It is the front row. A circle for people who want more than a pint, more than a discount, and more than a logo on a glass.'}
+      </p>
+    </div>
+
+    <div class="container benefits">
+      {benefits.map((benefit, index) => (
+        <article class="benefit">
+          <span class="mono">0{index + 1}</span>
+          <h2>{benefit[lang][0]}</h2>
+          <p>{benefit[lang][1]}</p>
+        </article>
+      ))}
+    </div>
+  </section>
+
+  <section class="roadmap">
+    <div class="container roadmap__grid">
+      <div>
+        <p class="eyebrow">{lang === 'es' ? '2026' : '2026'}</p>
+        <h2>{lang === 'es' ? 'Lo que estamos construyendo.' : 'What we are building.'}</h2>
+        <p class="lede">
+          {lang === 'es'
+            ? 'Crecimiento disciplinado, producto y comunidad. Sin atajos.'
+            : 'Disciplined growth, product and community. No shortcuts.'}
+        </p>
+      </div>
+      <ol class="roadmap__list">
+        {roadmap.map((item, index) => (
+          <li><span class="mono">0{index + 1}</span>{item[lang]}</li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <section class="why">
+    <div class="container why__grid">
+      <h2>{lang === 'es' ? 'Por qué existe.' : 'Why it exists.'}</h2>
+      <div>
+        <p class="lede">
+          {lang === 'es'
+            ? 'El craft independiente sobrevive cuando construye comunidad. Los márgenes del mayoreo son delgados, la calidad cuesta y el crecimiento exige disciplina.'
+            : 'Independent craft survives by building community. Wholesale margins are thin, quality costs money, and growth demands discipline.'}
+        </p>
+        <p class="lede">
+          {lang === 'es'
+            ? 'Club Lunático nos permite una relación directa con la gente que más se interesa: la que está en primera fila.'
+            : 'Club Lunático lets us build a direct relationship with the people who care most: the ones in the front row.'}
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="join">
+    <div class="container join__inner">
+      <p class="eyebrow">Club Lunático</p>
+      <h2>{lang === 'es' ? 'Quiero unirme.' : 'I want to join.'}</h2>
+      <p class="lede">
+        {lang === 'es'
+          ? 'Escríbenos con tu nombre y te contactamos con los detalles de la membresía.'
+          : 'Write to us with your name and we will send you membership details.'}
+      </p>
+      <a class="btn btn--primary" href={mailto}>{ui.cta.join[lang]}</a>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .club-intro {
+    display: grid;
+    grid-template-columns: 0.6fr 1.4fr;
+    gap: clamp(24px, 5vw, 80px);
+    margin-bottom: clamp(48px, 7vw, 96px);
+  }
+
+  .club-intro__text {
+    font-family: var(--font-display);
+    font-size: var(--step-2);
+    line-height: 1.25;
+    max-width: 34ch;
+  }
+
+  .benefits {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1px;
+    background: var(--line);
+    border: 1px solid var(--line);
+  }
+
+  .benefit {
+    display: grid;
+    gap: var(--space-3);
+    align-content: start;
+    padding: clamp(24px, 3vw, 40px);
+    background: var(--surface);
+  }
+
+  .benefit .mono {
+    color: var(--brass);
+    font-size: 0.62rem;
+  }
+
+  .benefit h2 {
+    font-size: var(--step-2);
+  }
+
+  .benefit p {
+    color: var(--muted);
+    font-size: 0.94rem;
+  }
+
+  .benefit:last-child {
+    grid-column: span 2;
+  }
+
+  .roadmap {
+    padding-block: clamp(56px, 8vw, 112px);
+    border-block: 1px solid var(--line);
+    background: var(--surface);
+  }
+
+  .roadmap__grid {
+    display: grid;
+    grid-template-columns: 0.9fr 1.1fr;
+    gap: clamp(32px, 6vw, 96px);
+  }
+
+  .roadmap__grid h2 {
+    margin-block: var(--space-3) var(--space-5);
+    max-width: 14ch;
+  }
+
+  .roadmap__list {
+    display: grid;
+  }
+
+  .roadmap__list li {
+    display: flex;
+    gap: var(--space-4);
+    align-items: baseline;
+    padding-block: var(--space-4);
+    border-bottom: 1px solid var(--line);
+    font-size: var(--step-1);
+  }
+
+  .roadmap__list li .mono {
+    color: var(--brass);
+    font-size: 0.62rem;
+  }
+
+  .why {
+    padding-block: clamp(56px, 8vw, 112px);
+  }
+
+  .why__grid {
+    display: grid;
+    grid-template-columns: 0.8fr 1.2fr;
+    gap: clamp(32px, 6vw, 96px);
+  }
+
+  .why__grid h2 {
+    max-width: 12ch;
+  }
+
+  .why__grid div {
+    display: grid;
+    gap: var(--space-4);
+  }
+
+  .join {
+    padding-block: clamp(56px, 8vw, 112px);
+    border-top: 1px solid var(--line);
+  }
+
+  .join__inner {
+    display: grid;
+    gap: var(--space-4);
+    justify-items: start;
+  }
+
+  .join h2 {
+    max-width: 16ch;
+  }
+
+  @media (max-width: 900px) {
+    .club-intro,
+    .roadmap__grid,
+    .why__grid {
+      grid-template-columns: 1fr;
+    }
+
+    .benefits {
+      grid-template-columns: 1fr;
+    }
+
+    .benefit:last-child {
+      grid-column: auto;
+    }
+  }
+</style>

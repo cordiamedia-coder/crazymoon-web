@@ -1,0 +1,288 @@
+---
+import { Image } from 'astro:assets';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from '../components/PageHero.astro';
+import { pages, ui } from '../data/content';
+import { site, waLink } from '../data/site';
+import { withBase, absolute } from '../lib/paths';
+import { routes, type Lang } from '../lib/i18n';
+import taproom1 from '../assets/photos/taproom-1.jpg';
+import taproom2 from '../assets/photos/taproom-2.jpg';
+import taproom3 from '../assets/photos/taproom-3.jpg';
+import wings from '../assets/photos/food-wings.jpg';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const p = pages.taproom;
+
+const schedule = [
+  { day: 'Tuesday', opens: '14:00', closes: '22:00' },
+  { day: 'Wednesday', opens: '14:00', closes: '22:00' },
+  { day: 'Thursday', opens: '14:00', closes: '22:00' },
+  { day: 'Friday', opens: '15:00', closes: '23:00' },
+  { day: 'Saturday', opens: '15:00', closes: '23:00' },
+  { day: 'Sunday', opens: '13:00', closes: '21:00' },
+];
+
+const localBusiness = {
+  '@context': 'https://schema.org',
+  '@type': 'Brewery',
+  name: 'Crazy Moon Tap Room Cholula',
+  url: absolute(routes.taproom[lang]),
+  telephone: site.phone,
+  email: site.email,
+  image: absolute('/og/crazymoon.jpg'),
+  address: {
+    '@type': 'PostalAddress',
+    streetAddress: site.address.street,
+    addressLocality: site.address.city,
+    addressRegion: site.address.state,
+    postalCode: site.address.postal,
+    addressCountry: 'MX',
+  },
+  hasMap: site.maps,
+  openingHoursSpecification: schedule.map((item) => ({
+    '@type': 'OpeningHoursSpecification',
+    dayOfWeek: item.day,
+    opens: item.opens,
+    closes: item.closes,
+  })),
+};
+---
+
+<BaseLayout lang={lang} page="taproom" title={p.title[lang]} description={p.description[lang]} jsonLd={[localBusiness]}>
+  <PageHero
+    eyebrow={lang === 'es' ? 'Cholula, Puebla' : 'Cholula, Puebla'}
+    title={p.h1[lang]}
+    lede={p.lede[lang]}
+    image={taproom1}
+    imageAlt={lang === 'es' ? 'Interior del Tap Room Crazy Moon en Cholula' : 'Inside the Crazy Moon taproom in Cholula'}
+  />
+
+  <section class="section">
+    <div class="container tap-grid">
+      <div class="tap-copy">
+        <p class="eyebrow">{lang === 'es' ? 'La casa' : 'The house'}</p>
+        <h2>{lang === 'es' ? 'Un taller steam-punk en el centro.' : 'A steampunk workshop downtown.'}</h2>
+        <p class="lede">
+          {lang === 'es'
+            ? 'La marquesina, el mural, la barra de madera y el olor del ahumador. Todo empezó aquí en 2017.'
+            : 'The marquee, the mural, the wooden bar and the smell of the smoker. It all started here in 2017.'}
+        </p>
+        <div class="tap-actions">
+          <a class="btn btn--primary" href={site.maps} rel="noopener">{ui.cta.directions[lang]}</a>
+          <a class="btn btn--ghost" href={waLink(lang === 'es' ? 'Hola, quiero reservar en el Tap Room Cholula.' : 'Hi, I would like to book a table at the Cholula Taproom.')} rel="noopener">{ui.cta.reserve[lang]}</a>
+        </div>
+      </div>
+
+      <div class="tap-info">
+        <div class="tap-info__block">
+          <h3 class="mono">{ui.misc.address[lang]}</h3>
+          <address>
+            {site.address.street}<br />
+            {site.address.neighborhood}, {site.address.postal}<br />
+            {site.address.city}, {site.address.state}
+          </address>
+          <a class="link-arrow" href={site.maps} rel="noopener">{ui.cta.directions[lang]}</a>
+        </div>
+
+        <div class="tap-info__block">
+          <h3 class="mono">{ui.misc.hours[lang]}</h3>
+          <dl class="hours">
+            {site.hours.map((row) => (
+              <div><dt>{row.day[lang]}</dt><dd>{row.value[lang]}</dd></div>
+            ))}
+          </dl>
+        </div>
+
+        <div class="tap-info__block">
+          <h3 class="mono">{lang === 'es' ? 'Contacto' : 'Contact'}</h3>
+          <a class="foot-link" href={site.phoneHref}>{site.phone}</a>
+          <a class="foot-link" href={`mailto:${site.email}`}>{site.email}</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="gallery">
+    <div class="container gallery__grid">
+      <div class="media-frame">
+        <Image src={taproom1} alt={lang === 'es' ? 'Interior del Tap Room con la marquesina Crazy Moon' : 'Taproom interior with the Crazy Moon marquee'} widths={[600, 900, 1200]} sizes="(max-width: 900px) 90vw, 48vw" loading="lazy" />
+      </div>
+      <div class="media-frame">
+        <Image src={taproom2} alt={lang === 'es' ? 'Clientes en el Tap Room de Cholula' : 'Guests at the Cholula taproom'} widths={[400, 600, 900]} sizes="(max-width: 900px) 45vw, 24vw" loading="lazy" />
+      </div>
+      <div class="media-frame">
+        <Image src={taproom3} alt={lang === 'es' ? 'Clientes brindando en el Tap Room' : 'Guests raising a glass at the taproom'} widths={[400, 600, 900]} sizes="(max-width: 900px) 45vw, 24vw" loading="lazy" />
+      </div>
+      <div class="media-frame">
+        <Image src={wings} alt={lang === 'es' ? 'Alitas de la cocina de humo' : 'Smoke-kitchen wings'} widths={[400, 600, 900]} sizes="(max-width: 900px) 45vw, 24vw" loading="lazy" />
+      </div>
+    </div>
+  </section>
+
+  <section class="oaxaca">
+    <div class="container oaxaca__inner">
+      <div>
+        <p class="eyebrow">Oaxaca</p>
+        <h2>{lang === 'es' ? 'La luna también se muda.' : 'The moon is moving too.'}</h2>
+      </div>
+      <div>
+        <p class="lede">
+          {lang === 'es'
+            ? 'Estamos preparando la siguiente parada. Sin dirección ni fecha todavía: cuando esté lista, se entera primero el Club Lunático.'
+            : 'We are preparing the next stop. No address or date yet: when it is ready, Club Lunático hears first.'}
+        </p>
+        <a class="link-arrow" href={withBase(routes.club[lang])}>{ui.cta.club[lang]}</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="tap-menu">
+    <div class="container tap-menu__inner">
+      <p class="eyebrow">{lang === 'es' ? 'Cocina de humo' : 'Smoke kitchen'}</p>
+      <h2>{lang === 'es' ? 'Llega con hambre.' : 'Come hungry.'}</h2>
+      <a class="btn btn--primary" href={withBase(routes.menu[lang])}>{ui.cta.menu[lang]}</a>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .tap-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: clamp(32px, 6vw, 96px);
+    align-items: start;
+  }
+
+  .tap-copy {
+    display: grid;
+    gap: var(--space-5);
+    justify-items: start;
+  }
+
+  .tap-copy h2 {
+    max-width: 14ch;
+  }
+
+  .tap-actions {
+    display: flex;
+    gap: var(--space-3);
+    flex-wrap: wrap;
+    padding-top: var(--space-3);
+  }
+
+  .tap-info {
+    display: grid;
+    gap: var(--space-6);
+    padding: clamp(24px, 4vw, 40px);
+    border: 1px solid var(--line);
+    background: var(--surface);
+  }
+
+  .tap-info h3 {
+    margin-bottom: var(--space-3);
+    color: var(--brass);
+    font-weight: 400;
+  }
+
+  address {
+    font-style: normal;
+    color: var(--muted);
+    margin-bottom: var(--space-4);
+  }
+
+  .hours {
+    margin: 0;
+  }
+
+  .hours div {
+    display: flex;
+    justify-content: space-between;
+    gap: var(--space-4);
+    padding-block: 7px;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .hours dt {
+    color: var(--muted);
+  }
+
+  .hours dd {
+    margin: 0;
+    font-family: var(--font-mono);
+    font-size: 0.76rem;
+  }
+
+  .foot-link {
+    display: block;
+    color: var(--muted);
+    text-decoration: none;
+    padding-block: 4px;
+  }
+
+  .foot-link:hover {
+    color: var(--bone);
+  }
+
+  .gallery {
+    padding-block: clamp(32px, 5vw, 64px);
+    border-block: 1px solid var(--line);
+  }
+
+  .gallery__grid {
+    display: grid;
+    grid-template-columns: 1.4fr 0.7fr 0.7fr 0.7fr;
+    gap: var(--space-4);
+  }
+
+  .gallery__grid .media-frame {
+    aspect-ratio: 4 / 3;
+  }
+
+  .oaxaca {
+    padding-block: clamp(56px, 8vw, 112px);
+    background: var(--surface);
+  }
+
+  .oaxaca__inner {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: clamp(32px, 6vw, 96px);
+    align-items: start;
+  }
+
+  .oaxaca__inner h2 {
+    max-width: 12ch;
+    margin-top: var(--space-3);
+  }
+
+  .oaxaca__inner .lede {
+    margin-bottom: var(--space-5);
+  }
+
+  .tap-menu {
+    padding-block: clamp(48px, 7vw, 96px);
+    border-top: 1px solid var(--line);
+  }
+
+  .tap-menu__inner {
+    display: grid;
+    gap: var(--space-4);
+    justify-items: start;
+  }
+
+  @media (max-width: 900px) {
+    .tap-grid,
+    .oaxaca__inner {
+      grid-template-columns: 1fr;
+    }
+
+    .gallery__grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>
