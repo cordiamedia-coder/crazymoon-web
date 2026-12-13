@@ -25,15 +25,26 @@ Filtros útiles: `SPOTS=hidromiel LANGS=es npm run render:spots`.
 
 ## Publicación
 
-El build usa `PUBLIC_SITE_URL` y `PUBLIC_BASE` (por defecto `https://cordiamedia-coder.github.io` y `/crazymoon-web`). El workflow `.github/workflows/deploy.yml` publica `dist/` en GitHub Pages.
+El build usa `PUBLIC_SITE_URL` y `PUBLIC_BASE` (por defecto `https://cordiamedia-coder.github.io` y `/crazymoon-web`).
+
+Repo: `https://github.com/cordiamedia-coder/crazymoon-web`
+Preview: `https://cordiamedia-coder.github.io/crazymoon-web/`
+
+El deploy usa la rama `gh-pages` (Pages configurado con `source.branch=gh-pages`, `source.path=/`). El token de `gh` de esta máquina no tiene scope `workflow`, por lo que el workflow de Actions no se pudo subir; la rama `gh-pages` evita esa dependencia. Si se recupera el scope, se puede volver a Actions.
+
+```bash
+npm run deploy:pages   # build + push de dist a gh-pages
+gh api repos/cordiamedia-coder/crazymoon-web/pages/builds/latest --jq .status
+```
+
+Para cambios de contenido: `npm run build && npm run qa`, luego `npm run deploy:pages`. La rama `gh-pages` contiene solo el artefacto estático; `main` contiene el código.
+
+Si el repo no existiera:
 
 ```bash
 gh repo create cordiamedia-coder/crazymoon-web --public --source=. --push
-gh api --method POST repos/cordiamedia-coder/crazymoon-web/pages -f build_type=workflow
-gh run watch
+gh api --method POST repos/cordiamedia-coder/crazymoon-web/pages -f 'source[branch]=gh-pages' -f 'source[path]=/'
 ```
-
-Si el repo ya existe: `git push origin main`. Verifica `https://cordiamedia-coder.github.io/crazymoon-web/`.
 
 ## Cambios de contenido
 

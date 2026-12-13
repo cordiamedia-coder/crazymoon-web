@@ -12,7 +12,8 @@
     "assets": "node scripts/fetch-assets.mjs",
     "render:spots": "node scripts/render-spots.mjs",
     "render:posters": "node scripts/render-posters.mjs",
-    "qa": "node scripts/qa.mjs"
+    "qa": "node scripts/qa.mjs",
+    "deploy:pages": "bash scripts/deploy-gh-pages.sh"
   },
   "keywords": [],
   "author": "",
