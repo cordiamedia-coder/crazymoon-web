@@ -22,6 +22,10 @@ Ronda de revisión sobre el build local (28 rutas de contenido, 8 spots, 6 poste
 - **Datos de mercado.** Las cifras del FODA son contexto interno y deben revalidarse antes de publicarse.
 - **NEIPA sin ABV.** Se mantiene `null` porque el sitio actual no lo publica; no se inventó.
 
+## Contraste con Octágono
+
+Se consultó el grafo con `mcp__octagono_ask` (door `auditoria`) sobre riesgos de claims, accesibilidad y despliegue. Devolvió nodos de accesibilidad/gates y entregables de otros proyectos, sin hallazgos específicos de Crazy Moon. Se usó como contraste, no como fuente de verdad; la revisión real fue la de este documento más QA Playwright.
+
 ## Pruebas ejecutadas
 
 - `astro check`: 0 errores.

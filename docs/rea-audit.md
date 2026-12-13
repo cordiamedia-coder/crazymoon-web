@@ -47,12 +47,28 @@ Fecha: 12 de diciembre de 2026. Objetivo: inventariar el sitio Wix antes de reco
 
 La reconstrucción está justificada por peso, duplicación, i18n rota, falta de age gate y ausencia de datos estructurados. La nueva arquitectura elimina terceros, unifica ES/EN y expone el canal B2B.
 
-## Estado del attach REA
+## Evidencia REA (attach real)
 
-El entorno tiene Chromium y REA montado. En esta corrida se priorizó la evidencia HTTP porque el attach CDP requiere una sesión de navegador adicional; si se necesita el inventario de bundles, ejecutar:
+Se lanzó Chromium headless con CDP y se inspeccionó la portada:
+
+- Endpoint: `http://127.0.0.1:9222`
+- Target: `5FB9E5573B162BEC595A1FDDA30008B4` (`https://www.crazymoon.com.mx/inicio.html#/`)
+- Evidence: `ev_c41055530bd1e4c0e08c2231c3285415f56454af1cc47a37b9805fdb687115ea`
+- Resultado normalizado: 25 scripts en el DOM (todos mismo origen), 28 recursos, 0 workers, 3 eventos de consola, 0 requests observados después del attach.
+- Límites: la observación empieza al conectar; no conserva headers, cuerpos, cookies, almacenamiento ni payloads. La actividad previa al attach no está disponible.
+
+Reproducir:
 
 ```bash
-chrome --headless=new --no-sandbox --remote-debugging-port=9222 --user-data-dir=/tmp/cm-rea https://www.crazymoon.com.mx/inicio.html
+LD_LIBRARY_PATH=$HOME/.cache/cm-chromium-libs/usr/lib/x86_64-linux-gnu \
+  $HOME/.cache/ms-playwright/chromium-1248/chrome-linux64/chrome \
+  --headless=new --no-sandbox --remote-debugging-port=9222 \
+  --user-data-dir=/tmp/cm-rea https://www.crazymoon.com.mx/inicio.html
 ```
 
-y luego `mcp__rea_list_browser_targets`, `mcp__rea_inspect_web_page` y `mcp__rea_analyze_web_bundle`. El resultado se anexa aquí sin cambiar el build.
+```bash
+mcp__rea_list_browser_targets http://127.0.0.1:9222 --allowed-origins https://www.crazymoon.com.mx
+mcp__rea_inspect_web_page http://127.0.0.1:9222 <target_id> --allowed-origins https://www.crazymoon.com.mx --observation-ms 1500
+```
+
+La diferencia entre “2 scripts externos” (curl) y “25 scripts en DOM” (REA) es esperada: REA cuenta scripts inline y bloques del DOM; la descarga cuenta solo etiquetas `<script>`.
