@@ -1,0 +1,91 @@
+---
+interface Props {
+  text: string;
+  as?: 'h1' | 'h2' | 'h3' | 'p';
+  class?: string;
+}
+
+// Astro's generated type for this component falls back to Record<string, any>; Props is the public boundary.
+const props = Astro.props as Props;
+const { text, as = 'h2', class: className } = props;
+const Tag = as;
+let offset = 0;
+const tokens = text.split(' ').map((word: string) => ({
+  chars: Array.from(word).map((char: string) => ({ char, i: offset++ })),
+}));
+---
+
+<Tag class:list={['split-text', className]} aria-label={text}>
+  {tokens.map((token: { chars: { char: string; i: number }[] }) => (
+    <span class="split-word" aria-hidden="true">
+      {token.chars.map(({ char, i }) => (
+        <span class="split-char" style={`--i:${i}`}>{char}</span>
+      ))}
+    </span>
+  ))}
+</Tag>
+
+<script>
+  const items = document.querySelectorAll<HTMLElement>('.split-text');
+  if (!('IntersectionObserver' in window)) {
+    items.forEach((item) => item.classList.add('is-in'));
+  } else {
+    const observer = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          if (!entry.isIntersecting) continue;
+          entry.target.classList.add('is-in');
+          observer.unobserve(entry.target);
+        }
+      },
+      { rootMargin: '0px 0px -8% 0px', threshold: 0.1 },
+    );
+    items.forEach((item) => observer.observe(item));
+  }
+</script>
+
+<style>
+  .split-word {
+    display: inline-block;
+    white-space: nowrap;
+    margin-right: 0.26em;
+  }
+
+  .split-word:last-child {
+    margin-right: 0;
+  }
+
+  .split-char {
+    display: inline-block;
+  }
+
+  :global(.js) .split-char {
+    opacity: 0;
+    transform: translateY(0.35em);
+  }
+
+  :global(.js) .split-text.is-in .split-char {
+    animation: split-rise var(--motion-slow) var(--ease) both;
+    animation-delay: calc(var(--i) * 18ms);
+  }
+
+  @keyframes split-rise {
+    from {
+      opacity: 0;
+      transform: translateY(0.35em);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    :global(.js) .split-char,
+    :global(.js) .split-text.is-in .split-char {
+      opacity: 1;
+      transform: none;
+      animation: none;
+    }
+  }
+</style>

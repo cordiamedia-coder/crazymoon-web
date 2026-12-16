@@ -159,8 +159,7 @@ const t = {
         : 'We could not send your request. Try again or reach us on WhatsApp or email.',
     };
     const track = (name: string, params: Record<string, unknown> = {}) => {
-      const gtag = (window as unknown as { gtag?: (...args: unknown[]) => void }).gtag;
-      gtag?.('event', name, params);
+      window.gtag?.('event', name, params);
     };
     const loadedAt = performance.now();
     let started = false;

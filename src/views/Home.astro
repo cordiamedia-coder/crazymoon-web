@@ -7,13 +7,15 @@ import Marquee from '../components/Marquee.astro';
 import BeerCard from '../components/BeerCard.astro';
 import ArrowLink from '../components/ArrowLink.astro';
 import WhatsAppCta from '../components/conversion/WhatsAppCta.astro';
+import Can3D from '../components/visual/Can3D.astro';
+import CircleText from '../components/visual/CircleText.astro';
+import SplitText from '../components/visual/SplitText.astro';
 import { beers, pages, ui } from '../data/content';
 import { site } from '../data/site';
 import { withBase, absolute } from '../lib/paths';
 import { routes, beerPath, type Lang } from '../lib/i18n';
 import astroGuitar from '../assets/astro/astro-guitar.png';
 import astroKeg from '../assets/astro/astro-keg.png';
-import hidromiel from '../assets/beers/hidromiel.png';
 import taproomPhoto from '../assets/photos/taproom-1.jpg';
 
 interface Props {
@@ -106,7 +108,7 @@ const website = {
     <div class="container hidro__grid">
       <div class="hidro__copy">
         <p class="eyebrow">{lang === 'es' ? 'Producto héroe' : 'Hero product'}</p>
-        <h2>{lang === 'es' ? 'Oro de la Huasteca.' : 'Gold from the Huasteca.'}</h2>
+        <SplitText as="h2" text={lang === 'es' ? 'Oro de la Huasteca.' : 'Gold from the Huasteca.'} />
         <p class="lede">
           {lang === 'es'
             ? 'Miel multifloral, levadura noruega y 11.5% ABV. Nuestra hidromiel no se parece a nada en la carta.'
@@ -129,7 +131,11 @@ const website = {
         </div>
       </div>
       <div class="hidro__media">
-        <Image src={hidromiel} alt={lang === 'es' ? 'Lata de hidromiel Crazy Moon' : 'Crazy Moon mead can'} widths={[280, 420, 560]} sizes="(max-width: 900px) 60vw, 34vw" />
+        <Can3D lang={lang} />
+        <CircleText
+          class="hidro__circle"
+          text={lang === 'es' ? 'HIDROMIEL · ORO DE LA HUASTECA · 11.5% ABV · ' : 'MEAD · GOLD FROM THE HUASTECA · 11.5% ABV · '}
+        />
         <span class="hidro__badge mono">{lang === 'es' ? 'Dulce · 11.5% ABV' : 'Sweet · 11.5% ABV'}</span>
       </div>
     </div>
@@ -167,7 +173,7 @@ const website = {
     <div class="container story__grid">
       <div class="story__copy">
         <p class="eyebrow">{lang === 'es' ? 'Desde 2017' : 'Since 2017'}</p>
-        <h2>{lang === 'es' ? 'Nos dijeron que era una locura.' : 'They called us crazy.'}</h2>
+        <SplitText as="h2" text={lang === 'es' ? 'Nos dijeron que era una locura.' : 'They called us crazy.'} />
         <p class="lede">
           {lang === 'es'
             ? 'Abrir otro tap room. Hacer hidromiel. Competir con los estilos más queridos del mundo desde Cholula. Lo hicimos todo.'
@@ -378,10 +384,13 @@ const website = {
     min-height: 340px;
   }
 
-  .hidro__media img {
-    width: min(70%, 380px);
-    height: auto;
-    filter: drop-shadow(0 40px 60px rgb(0 0 0 / 0.65));
+  :global(.hidro__circle) {
+    position: absolute;
+    top: 4%;
+    right: 2%;
+    color: var(--brass);
+    opacity: 0.92;
+    pointer-events: none;
   }
 
   .hidro__badge {
@@ -567,6 +576,10 @@ const website = {
 
   @media (max-width: 640px) {
     .hero__astro {
+      display: none;
+    }
+
+    :global(.hidro__circle) {
       display: none;
     }
 

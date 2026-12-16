@@ -146,6 +146,15 @@ try {
   await page.unroute('**/api/b2b-lead');
   ok('conversion CTAs and B2B form states');
 
+  // 3D can + visual pieces
+  await page.goto(origin + BASE + '/', { waitUntil: 'networkidle' });
+  await page.locator('.hidro').scrollIntoViewIfNeeded();
+  await page.waitForSelector('[data-can-3d].is-3d canvas', { timeout: 8000 }).catch(() => {});
+  if ((await page.locator('[data-can-3d].is-3d canvas').count()) !== 1) fail('can3d: did not mount on desktop');
+  if ((await page.locator('.hidro .split-text.is-in').count()) === 0) fail('split text: did not reveal');
+  if ((await page.locator('.hidro__circle svg').count()) === 0) fail('circle text missing');
+  ok('can3d mount, split text and circle text');
+
   // Consent analytics (only when configured at build time)
   if (process.env.PUBLIC_GA4_MEASUREMENT_ID) {
     const consentContext = await newContext();
@@ -209,6 +218,13 @@ try {
   const mobile = await newContext({ width: 390, height: 844 }, { isMobile: true, hasTouch: true, deviceScaleFactor: 2 });
   const mobilePage = await mobile.newPage();
   await mobilePage.goto(origin + BASE + '/', { waitUntil: 'networkidle' });
+  await mobilePage.locator('.hidro').scrollIntoViewIfNeeded();
+  await mobilePage.waitForTimeout(300);
+  if ((await mobilePage.locator('[data-can-3d].is-3d').count()) !== 0) fail('can3d: mounted on mobile');
+  if ((await mobilePage.locator('.can3d__fallback').evaluate((el) => getComputedStyle(el).opacity)) !== '1') {
+    fail('can3d: fallback hidden on mobile');
+  }
+  await mobilePage.evaluate(() => window.scrollTo(0, 0));
   await mobilePage.locator('[data-menu-open]').click();
   const open = await mobilePage.evaluate(() => document.getElementById('site-menu')?.hasAttribute('open'));
   if (!open) fail('mobile menu does not open');
@@ -232,6 +248,14 @@ try {
   const reducePage = await reduce.newPage();
   await reducePage.goto(origin + BASE + '/cervezas/', { waitUntil: 'networkidle' });
   if ((await reducePage.locator('canvas[data-scene]').count()) === 0) fail('reduced motion: missing canvas');
+  await reducePage.goto(origin + BASE + '/', { waitUntil: 'networkidle' });
+  await reducePage.locator('.hidro').scrollIntoViewIfNeeded();
+  await reducePage.waitForTimeout(400);
+  if ((await reducePage.locator('[data-can-3d].is-3d').count()) !== 0) fail('can3d: mounted with reduced motion');
+  const reduceOpacity = await reducePage
+    .locator('.can3d__fallback')
+    .evaluate((el) => getComputedStyle(el).opacity);
+  if (reduceOpacity !== '1') fail('can3d: fallback hidden with reduced motion');
   await reduce.close();
   ok('reduced motion');
 

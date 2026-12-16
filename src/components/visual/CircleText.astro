@@ -1,0 +1,58 @@
+---
+interface Props {
+  text: string;
+  size?: number;
+  class?: string;
+}
+
+const { text, size = 132, class: className } = Astro.props;
+let hash = 0;
+for (let i = 0; i < text.length; i++) hash = (hash * 31 + text.charCodeAt(i)) >>> 0;
+const id = `circle-text-${size}-${hash.toString(36)}`;
+---
+
+<div class:list={['circle-text', className]} style={`--circle-size:${size}px`} aria-hidden="true">
+  <svg viewBox="0 0 160 160" focusable="false">
+    <defs>
+      <path id={id} d="M 80,80 m -56,0 a 56,56 0 1,1 112,0 a 56,56 0 1,1 -112,0" />
+    </defs>
+    <text>
+      <textPath href={`#${id}`} startOffset="0%">{text}</textPath>
+    </text>
+  </svg>
+</div>
+
+<style>
+  .circle-text {
+    width: var(--circle-size);
+    height: var(--circle-size);
+    color: currentColor;
+  }
+
+  .circle-text svg {
+    width: 100%;
+    height: 100%;
+    animation: circle-text-spin 32s linear infinite;
+    overflow: visible;
+  }
+
+  .circle-text text {
+    font-family: var(--font-mono);
+    font-size: 10.5px;
+    letter-spacing: 0.13em;
+    text-transform: uppercase;
+    fill: currentColor;
+  }
+
+  @keyframes circle-text-spin {
+    to {
+      transform: rotate(360deg);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .circle-text svg {
+      animation: none;
+    }
+  }
+</style>

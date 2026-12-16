@@ -2,7 +2,7 @@
 @import '@fontsource-variable/fraunces/wght-italic.css';
 @import '@fontsource-variable/space-grotesk';
 @import '@fontsource/jetbrains-mono/400.css';
-@import './tokens.css';
+@import '../theme/tokens.css';
 
 *,
 *::before,
@@ -127,6 +127,11 @@ button {
   padding-block: clamp(64px, 9vw, 144px);
 }
 
+section[id],
+[id='contenido'] {
+  scroll-margin-top: calc(var(--nav-h) + 16px);
+}
+
 .section--tight {
   padding-block: clamp(40px, 6vw, 88px);
 }
@@ -180,6 +185,7 @@ button {
   align-items: center;
   justify-content: center;
   gap: var(--space-3);
+  min-height: 44px;
   padding: 14px 22px;
   border: 1px solid transparent;
   font-family: var(--font-mono);
@@ -188,11 +194,19 @@ button {
   text-transform: uppercase;
   text-decoration: none;
   line-height: 1;
-  transition: background 0.25s var(--ease), color 0.25s var(--ease), border-color 0.25s var(--ease), transform 0.25s var(--ease);
+  transition:
+    background var(--motion-fast) var(--ease),
+    color var(--motion-fast) var(--ease),
+    border-color var(--motion-fast) var(--ease),
+    transform var(--motion-fast) var(--ease);
 }
 
 .btn:hover {
   transform: translateY(-1px);
+}
+
+.btn:active {
+  transform: translateY(0);
 }
 
 .btn--primary {
@@ -270,7 +284,7 @@ button {
 .js .reveal.is-in {
   opacity: 1;
   transform: none;
-  transition: opacity 0.7s var(--ease), transform 0.7s var(--ease);
+  transition: opacity var(--motion-slow) var(--ease), transform var(--motion-slow) var(--ease);
 }
 
 .display-italic {
@@ -298,7 +312,10 @@ button {
   color: var(--bone);
   border-bottom: 1px solid var(--line-strong);
   padding-bottom: 4px;
-  transition: color 0.25s var(--ease), border-color 0.25s var(--ease), gap 0.25s var(--ease);
+  transition:
+    color var(--motion-fast) var(--ease),
+    border-color var(--motion-fast) var(--ease),
+    gap var(--motion-fast) var(--ease);
 }
 
 .link-arrow:hover {
@@ -403,7 +420,7 @@ html.age-ok #age-gate {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  transition: transform 0.9s var(--ease);
+  transition: transform var(--motion-slow) var(--ease);
 }
 
 .media-frame:hover img {
