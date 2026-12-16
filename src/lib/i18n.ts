@@ -8,7 +8,8 @@ export type PageKey =
   | 'club'
   | 'partners'
   | 'about'
-  | 'contact';
+  | 'contact'
+  | 'privacy';
 
 export const routes: Record<PageKey, Record<Lang, string>> = {
   home: { es: '/', en: '/en/' },
@@ -19,6 +20,7 @@ export const routes: Record<PageKey, Record<Lang, string>> = {
   partners: { es: '/socios/', en: '/en/partners/' },
   about: { es: '/nosotros/', en: '/en/about/' },
   contact: { es: '/contacto/', en: '/en/contact/' },
+  privacy: { es: '/aviso-de-privacidad/', en: '/en/privacy/' },
 };
 
 export const beerPath = (slug: string, lang: Lang): string =>

@@ -53,7 +53,7 @@ for (const section of menu) {
   }
 }
 
-const pageKeys = ['home', 'beers', 'taproom', 'menu', 'club', 'partners', 'about', 'contact'];
+const pageKeys = ['home', 'beers', 'taproom', 'menu', 'club', 'partners', 'about', 'contact', 'privacy'];
 for (const key of pageKeys) {
   const page = pages[key];
   if (!page) {

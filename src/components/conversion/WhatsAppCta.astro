@@ -1,0 +1,58 @@
+---
+import { waLink } from '../../data/site';
+import type { Lang } from '../../lib/i18n';
+
+type Context = 'hidromiel' | 'pedido' | 'b2b' | 'general' | 'evento';
+
+interface Props {
+  lang: Lang;
+  context?: Context;
+  source: string;
+  label?: string;
+  variant?: 'btn--primary' | 'btn--ghost' | 'link';
+  class?: string;
+}
+
+const { lang, context = 'general', source, label = 'WhatsApp', variant = 'btn--ghost', class: className } = Astro.props;
+
+const messages: Record<Context, Record<Lang, string>> = {
+  hidromiel: {
+    es: 'Hola Crazy Moon, me interesa la hidromiel de la Huasteca.',
+    en: 'Hi Crazy Moon, I am interested in your Huasteca mead.',
+  },
+  pedido: {
+    es: 'Hola Crazy Moon, quiero hacer un pedido de hidromiel.',
+    en: 'Hi Crazy Moon, I would like to order mead.',
+  },
+  b2b: {
+    es: 'Hola Crazy Moon, quiero información para llevar Crazy Moon a mi negocio.',
+    en: 'Hi Crazy Moon, I would like information about carrying Crazy Moon at my business.',
+  },
+  evento: {
+    es: 'Hola Crazy Moon, quiero cotizar Crazy Moon para un evento.',
+    en: 'Hi Crazy Moon, I would like a quote for Crazy Moon at an event.',
+  },
+  general: {
+    es: 'Hola Crazy Moon, quiero información.',
+    en: 'Hi Crazy Moon, I would like some information.',
+  },
+};
+
+const origin = lang === 'es' ? ` (desde ${source})` : ` (from ${source})`;
+const href = waLink(`${messages[context][lang]}${origin}`);
+const audience = context === 'b2b' ? 'b2b' : context === 'general' || context === 'evento' ? 'general' : 'hidromiel';
+const cls =
+  variant === 'link'
+    ? (className ?? 'foot-link')
+    : ['btn', variant, className].filter(Boolean).join(' ');
+---
+
+<a
+  class={cls}
+  href={href}
+  rel="noopener"
+  data-ga-event="cta_whatsapp_click"
+  data-ga-audience={audience}
+  data-ga-source={source}
+  data-ga-lang={lang}
+>{label}</a>

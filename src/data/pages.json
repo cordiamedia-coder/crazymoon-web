@@ -47,5 +47,11 @@
     "description": { "es": "info@crazymoon.mx · +52 222 261 9290 · Av. Miguel Hidalgo 106 A, Cholula, Puebla.", "en": "info@crazymoon.mx · +52 222 261 9290 · Av. Miguel Hidalgo 106 A, Cholula, Puebla." },
     "h1": { "es": "Encuéntranos bajo la luz de la luna loca.", "en": "Find us under the crazy moon." },
     "lede": { "es": "Escríbenos, llámanos o ven al Tap Room.", "en": "Write, call, or come by the Taproom." }
+  },
+  "privacy": {
+    "title": { "es": "Aviso de privacidad — Crazy Moon Brewing", "en": "Privacy policy — Crazy Moon Brewing" },
+    "description": { "es": "Cómo Crazy Moon trata los datos de contacto, formularios y analítica del sitio.", "en": "How Crazy Moon handles contact, form and analytics data from this site." },
+    "h1": { "es": "Aviso de privacidad.", "en": "Privacy policy." },
+    "lede": { "es": "Versión provisional del aviso de privacidad del sitio.", "en": "Provisional version of the site's privacy policy." }
   }
 }

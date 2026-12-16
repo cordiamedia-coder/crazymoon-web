@@ -2,7 +2,9 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import PageHero from '../components/PageHero.astro';
 import { pages } from '../data/content';
-import { site, waLink } from '../data/site';
+import { site } from '../data/site';
+import WhatsAppCta from '../components/conversion/WhatsAppCta.astro';
+import B2bForm from '../components/conversion/B2bForm.astro';
 import type { Lang } from '../lib/i18n';
 
 interface Props {
@@ -46,11 +48,6 @@ const maquila = [
   },
 ];
 
-const whatsapp = waLink(
-  lang === 'es'
-    ? 'Hola, quiero distribuir Crazy Moon en mi negocio.'
-    : 'Hi, I want to distribute Crazy Moon at my business.',
-);
 ---
 
 <BaseLayout lang={lang} page="partners" title={p.title[lang]} description={p.description[lang]}>
@@ -125,7 +122,7 @@ const whatsapp = waLink(
     </div>
   </section>
 
-  <section class="partners-cta">
+  <section class="partners-cta" id="contacto">
     <div class="container partners-cta__inner">
       <div>
         <p class="eyebrow">{lang === 'es' ? 'Hablemos' : 'Let’s talk'}</p>
@@ -135,12 +132,13 @@ const whatsapp = waLink(
             ? 'Cuéntanos qué necesitas: carta, evento, exportación o una receta propia.'
             : 'Tell us what you need: a draft list, an event, export, or your own recipe.'}
         </p>
+        <div class="partners-cta__actions">
+          <WhatsAppCta lang={lang} context="b2b" source="socios-cta" variant="btn--primary" />
+          <a class="btn btn--ghost" href={`mailto:${site.email}?subject=${encodeURIComponent(lang === 'es' ? 'Distribución Crazy Moon' : 'Crazy Moon distribution')}`}>{site.email}</a>
+          <a class="link-arrow" href={site.phoneHref}>{site.phone}</a>
+        </div>
       </div>
-      <div class="partners-cta__actions">
-        <a class="btn btn--primary" href={whatsapp} rel="noopener">WhatsApp</a>
-        <a class="btn btn--ghost" href={`mailto:${site.email}?subject=${encodeURIComponent(lang === 'es' ? 'Distribución Crazy Moon' : 'Crazy Moon distribution')}`}>{site.email}</a>
-        <a class="link-arrow" href={site.phoneHref}>{site.phone}</a>
-      </div>
+      <B2bForm lang={lang} source="socios" />
     </div>
   </section>
 </BaseLayout>
@@ -288,9 +286,9 @@ const whatsapp = waLink(
 
   .partners-cta__inner {
     display: grid;
-    grid-template-columns: 1.2fr 0.8fr;
+    grid-template-columns: 1.05fr 0.95fr;
     gap: clamp(32px, 6vw, 96px);
-    align-items: center;
+    align-items: start;
   }
 
   .partners-cta h2 {
@@ -303,6 +301,7 @@ const whatsapp = waLink(
     flex-direction: column;
     align-items: flex-start;
     gap: var(--space-4);
+    margin-top: var(--space-6);
   }
 
   @media (max-width: 1000px) {

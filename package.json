@@ -13,6 +13,7 @@
     "render:spots": "node scripts/render-spots.mjs",
     "render:posters": "node scripts/render-posters.mjs",
     "qa": "node scripts/qa.mjs",
+    "test:lead": "node --test scripts/test-b2b.mjs",
     "deploy:pages": "bash scripts/deploy-gh-pages.sh"
   },
   "keywords": [],

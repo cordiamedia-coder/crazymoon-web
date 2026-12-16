@@ -5,6 +5,7 @@ import { beers, beerImage, ui } from '../data/content';
 import { beerPath, routes, type Lang } from '../lib/i18n';
 import { absolute, withBase } from '../lib/paths';
 import { site } from '../data/site';
+import WhatsAppCta from '../components/conversion/WhatsAppCta.astro';
 
 interface Props {
   lang: Lang;
@@ -115,7 +116,20 @@ const product = {
           )}
 
           <div class="beer-detail__actions">
-            <a class="btn btn--primary" href={beer.storeUrl} rel="noopener">{ui.cta.store[lang]}</a>
+            {beer.slug === 'hidromiel' ? (
+              <>
+                <WhatsAppCta
+                  lang={lang}
+                  context="pedido"
+                  source="ficha-hidromiel"
+                  variant="btn--primary"
+                  label={lang === 'es' ? 'Pídelo por WhatsApp' : 'Order on WhatsApp'}
+                />
+                <a class="btn btn--ghost" href={beer.storeUrl} rel="noopener" data-ga-event="store_click" data-ga-source="ficha-hidromiel">{ui.cta.store[lang]}</a>
+              </>
+            ) : (
+              <a class="btn btn--primary" href={beer.storeUrl} rel="noopener" data-ga-event="store_click" data-ga-source="ficha-producto">{ui.cta.store[lang]}</a>
+            )}
             <a class="link-arrow" href={withBase(routes.beers[lang])}>{ui.cta.back[lang]}</a>
           </div>
         </div>

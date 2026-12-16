@@ -41,7 +41,7 @@ const p = pages.beers;
             ? 'La tienda en línea sigue operando en el sitio actual de Crazy Moon. Los pedidos, envíos y pagos se gestionan ahí.'
             : 'The online store keeps running on Crazy Moon’s current site. Orders, shipping and payments are handled there.'}
         </p>
-        <a class="btn btn--ghost" href={site.store} rel="noopener">{ui.cta.store[lang]}</a>
+        <a class="btn btn--ghost" href={site.store} rel="noopener" data-ga-event="store_click" data-ga-source="cervezas">{ui.cta.store[lang]}</a>
       </div>
     </div>
   </section>

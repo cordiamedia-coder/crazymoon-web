@@ -42,10 +42,6 @@ export const site = {
   ],
   legalLinks: [
     {
-      label: { es: 'Aviso de privacidad', en: 'Privacy policy' },
-      href: 'https://www.crazymoon.com.mx/poliacutetica-de-privacidad.html',
-    },
-    {
       label: { es: 'Términos y condiciones', en: 'Terms & conditions' },
       href: 'https://www.crazymoon.com.mx/teacuterminos-y-condiciones.html',
     },

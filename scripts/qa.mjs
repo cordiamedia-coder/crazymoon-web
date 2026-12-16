@@ -21,6 +21,8 @@ const routes = [
   '/en/partners/',
   '/en/about/',
   '/en/contact/',
+  '/aviso-de-privacidad/',
+  '/en/privacy/',
   ...beers.map((beer) => `/cervezas/${beer.slug}/`),
   ...beers.map((beer) => `/en/beers/${beer.slug}/`),
 ];
@@ -89,6 +91,87 @@ try {
   if ((await page.locator('text=Costillas BBQ').count()) === 0) fail('menu: Costillas BBQ missing');
   if ((await page.locator('text=$275').count()) === 0) fail('menu: $275 missing');
   ok('NEIPA without ABV and menu prices');
+
+  // Conversion: WhatsApp CTAs and B2B form
+  await page.goto(origin + BASE + '/', { waitUntil: 'networkidle' });
+  const homeWa = await page
+    .locator('a[data-ga-event="cta_whatsapp_click"][data-ga-source="home-hidromiel"]')
+    .first()
+    .getAttribute('href');
+  if (!homeWa?.startsWith('https://wa.me/522222619290?text=')) fail(`home WhatsApp CTA href: ${homeWa}`);
+  if (!homeWa?.includes('(desde%20home-hidromiel)')) fail(`home WhatsApp CTA missing source: ${homeWa}`);
+  await page.goto(origin + BASE + '/cervezas/hidromiel/', { waitUntil: 'networkidle' });
+  const meadWa = await page
+    .locator('a[data-ga-event="cta_whatsapp_click"][data-ga-audience="hidromiel"]')
+    .first()
+    .getAttribute('href');
+  if (!meadWa?.startsWith('https://wa.me/522222619290?text=')) fail(`mead WhatsApp CTA href: ${meadWa}`);
+
+  for (const route of ['/socios/', '/en/partners/']) {
+    await page.goto(origin + BASE + route, { waitUntil: 'networkidle' });
+    if ((await page.locator('[data-b2b-form]').count()) !== 1) fail(`${route}: B2B form missing`);
+    if ((await page.locator('a[data-ga-event="cta_whatsapp_click"][data-ga-audience="b2b"]').count()) === 0) {
+      fail(`${route}: B2B WhatsApp CTA missing`);
+    }
+  }
+
+  await page.route('**/api/b2b-lead', (route) =>
+    route.fulfill({ status: 502, contentType: 'application/json', body: '{"ok":false,"error":"SEND_FAILED"}' }),
+  );
+  await page.goto(origin + BASE + '/socios/', { waitUntil: 'networkidle' });
+  const form = page.locator('[data-b2b-form]');
+  await form.locator('input[name="name"]').fill('Ana López');
+  await form.locator('input[name="company"]').fill('Hotel Luna');
+  await form.locator('select[name="businessType"]').selectOption('hotel');
+  await form.locator('input[name="city"]').fill('Puebla');
+  await form.locator('input[name="email"]').fill('ana@example.com');
+  await form.locator('input[name="phone"]').fill('+52 222 123 4567');
+  await form.locator('input[name="consent"]').check();
+  await form.locator('button[type="submit"]').click();
+  await page.waitForSelector('[data-form-status][data-state="error"]', { timeout: 5000 }).catch(() => {});
+  if ((await form.locator('[data-form-status]').getAttribute('data-state')) !== 'error') {
+    fail('B2B form: error state not shown');
+  }
+  await page.unroute('**/api/b2b-lead');
+  await page.route('**/api/b2b-lead', (route) =>
+    route.fulfill({ status: 200, contentType: 'application/json', body: '{"ok":true}' }),
+  );
+  await form.locator('button[type="submit"]').click();
+  await page.waitForSelector('[data-form-status][data-state="ok"]', { timeout: 5000 }).catch(() => {});
+  if ((await form.locator('[data-form-status]').getAttribute('data-state')) !== 'ok') {
+    fail('B2B form: success state not shown');
+  }
+  const formReset = await form.locator('input[name="name"]').inputValue();
+  if (formReset !== '') fail('B2B form: not reset after success');
+  await page.unroute('**/api/b2b-lead');
+  ok('conversion CTAs and B2B form states');
+
+  // Consent analytics (only when configured at build time)
+  if (process.env.PUBLIC_GA4_MEASUREMENT_ID) {
+    const consentContext = await newContext();
+    const consentPage = await consentContext.newPage();
+    const gtagRequests = [];
+    consentPage.on('request', (request) => {
+      if (/googletagmanager\.com\/gtag\/js/.test(request.url())) gtagRequests.push(request.url());
+    });
+    await consentPage.goto(origin + BASE + '/', { waitUntil: 'domcontentloaded' });
+    if (!(await consentPage.locator('#consent-banner').isVisible())) fail('consent: banner not visible');
+    await consentPage.waitForTimeout(300);
+    if (gtagRequests.length) fail('consent: GA loaded before acceptance');
+    await consentPage.locator('[data-consent-reject]').click();
+    await consentPage.waitForTimeout(300);
+    if (gtagRequests.length) fail('consent: GA loaded after rejection');
+    await consentPage.locator('[data-consent-open]').click();
+    if (!(await consentPage.locator('#consent-banner').isVisible())) fail('consent: banner did not reopen');
+    await consentPage.locator('[data-consent-accept]').click();
+    await consentPage.waitForTimeout(300);
+    if (gtagRequests.length !== 1) fail(`consent: expected 1 GA request after accept, got ${gtagRequests.length}`);
+    await consentPage.reload({ waitUntil: 'domcontentloaded' });
+    await consentPage.waitForTimeout(300);
+    if (gtagRequests.length < 2) fail('consent: accepted choice not persisted');
+    await consentContext.close();
+    ok('consent banner and GA gating');
+  }
 
   // Internal links
   const links = new Set();

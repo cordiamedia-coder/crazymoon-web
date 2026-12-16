@@ -2,7 +2,8 @@
 import { withBase } from '../lib/paths';
 import { routes, type Lang } from '../lib/i18n';
 import { ui } from '../data/content';
-import { site, waLink } from '../data/site';
+import { site } from '../data/site';
+import WhatsAppCta from './conversion/WhatsAppCta.astro';
 
 interface Props {
   lang: Lang;
@@ -43,12 +44,13 @@ const navKeys = ['beers', 'taproom', 'menu', 'club', 'partners', 'about'] as con
           <h2 class="foot-title mono">{ui.footer.contact[lang]}</h2>
           <a class="foot-link" href={`mailto:${site.email}`}>{site.email}</a>
           <a class="foot-link" href={site.phoneHref}>{site.phone}</a>
-          <a class="foot-link" href={waLink(lang === 'es' ? 'Hola Crazy Moon, quiero información.' : 'Hi Crazy Moon, I would like some information.')} rel="noopener">WhatsApp</a>
-          <a class="foot-link" href={site.store} rel="noopener">{lang === 'es' ? 'Tienda' : 'Shop'}</a>
+          <WhatsAppCta lang={lang} context="general" source="footer" variant="link" class="foot-link" />
+          <a class="foot-link" href={site.store} rel="noopener" data-ga-event="store_click" data-ga-source="footer">{lang === 'es' ? 'Tienda' : 'Shop'}</a>
         </section>
 
         <section>
           <h2 class="foot-title mono">{ui.footer.legal[lang]}</h2>
+          <a class="foot-link" href={withBase(routes.privacy[lang])}>{lang === 'es' ? 'Aviso de privacidad' : 'Privacy policy'}</a>
           {site.legalLinks.map((item) => (
             <a class="foot-link" href={item.href} rel="noopener">{item.label[lang]}</a>
           ))}

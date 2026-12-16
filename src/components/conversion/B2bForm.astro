@@ -1,0 +1,411 @@
+---
+import { withBase } from '../../lib/paths';
+import { routes, type Lang } from '../../lib/i18n';
+import { site } from '../../data/site';
+import WhatsAppCta from './WhatsAppCta.astro';
+
+interface Props {
+  lang: Lang;
+  source?: string;
+}
+
+const { lang, source = 'socios' } = Astro.props;
+const endpoint = import.meta.env.PUBLIC_LEAD_ENDPOINT ?? withBase('/api/b2b-lead');
+const privacyHref = withBase(routes.privacy[lang]);
+
+const businessTypes = [
+  { value: 'hotel', es: 'Hotel / motel', en: 'Hotel / motel' },
+  { value: 'centro-comercial', es: 'Centro comercial', en: 'Shopping center' },
+  { value: 'bar-restaurante', es: 'Bar / restaurante', en: 'Bar / restaurant' },
+  { value: 'distribuidor', es: 'Distribuidor / exportación', en: 'Distributor / export' },
+  { value: 'otro', es: 'Otro', en: 'Other' },
+];
+const volumes = [
+  { value: 'por-definir', es: 'Por definir', en: 'To be defined' },
+  { value: 'menos-100l', es: 'Menos de 100 L / mes', en: 'Under 100 L / month' },
+  { value: '100-500l', es: '100–500 L / mes', en: '100–500 L / month' },
+  { value: '500-1500l', es: '500–1,500 L / mes', en: '500–1,500 L / month' },
+  { value: 'mas-1500l', es: 'Más de 1,500 L / mes', en: 'Over 1,500 L / month' },
+];
+
+const t = {
+  heading: { es: 'Cuéntanos qué necesitas', en: 'Tell us what you need' },
+  intro: {
+    es: 'Respondemos en horario laboral por correo o WhatsApp.',
+    en: 'We reply during business hours by email or WhatsApp.',
+  },
+  businessType: { es: 'Tipo de negocio', en: 'Business type' },
+  volume: { es: 'Volumen estimado', en: 'Estimated volume' },
+  select: { es: 'Selecciona una opción', en: 'Select an option' },
+  optional: { es: 'Opcional', en: 'Optional' },
+  message: { es: 'Mensaje', en: 'Message' },
+  consent: {
+    es: 'Acepto el aviso de privacidad y que Crazy Moon me contacte sobre esta solicitud.',
+    en: 'I accept the privacy policy and that Crazy Moon may contact me about this request.',
+  },
+  privacy: { es: 'Aviso de privacidad', en: 'Privacy policy' },
+  submit: { es: 'Enviar solicitud', en: 'Send request' },
+  sending: { es: 'Enviando…', en: 'Sending…' },
+  success: {
+    es: 'Recibimos tu solicitud. Te contactaremos pronto.',
+    en: 'We received your request. We will contact you soon.',
+  },
+  validation: {
+    es: 'Revisa los campos marcados e inténtalo de nuevo.',
+    en: 'Check the highlighted fields and try again.',
+  },
+  rate: {
+    es: 'Demasiadas solicitudes en poco tiempo. Inténtalo en unos minutos o escríbenos por WhatsApp.',
+    en: 'Too many requests in a short time. Try again in a few minutes or message us on WhatsApp.',
+  },
+  failed: {
+    es: 'No pudimos enviar tu solicitud. Inténtalo de nuevo o escríbenos por WhatsApp o correo.',
+    en: 'We could not send your request. Try again or reach us on WhatsApp or email.',
+  },
+  fallback: {
+    es: '¿Prefieres directo?',
+    en: 'Prefer to talk directly?',
+  },
+};
+---
+
+<div class="b2b-card">
+  <h3>{t.heading[lang]}</h3>
+  <p class="b2b-intro">{t.intro[lang]}</p>
+
+  <form class="b2b-form" data-b2b-form data-endpoint={endpoint} novalidate>
+    <input type="text" name="website" class="b2b-hp" tabindex="-1" autocomplete="off" aria-hidden="true" />
+    <input type="hidden" name="elapsedMs" value="0" />
+
+    <div class="b2b-grid">
+      <label>
+        <span class="mono">{lang === 'es' ? 'Nombre' : 'Name'}</span>
+        <input type="text" name="name" required minlength="2" maxlength="120" autocomplete="name" />
+      </label>
+      <label>
+        <span class="mono">{lang === 'es' ? 'Empresa' : 'Company'}</span>
+        <input type="text" name="company" required minlength="2" maxlength="160" autocomplete="organization" />
+      </label>
+      <label>
+        <span class="mono">{t.businessType[lang]}</span>
+        <select name="businessType" required>
+          <option value="">{t.select[lang]}</option>
+          {businessTypes.map((item) => <option value={item.value}>{item[lang]}</option>)}
+        </select>
+      </label>
+      <label>
+        <span class="mono">{lang === 'es' ? 'Ciudad' : 'City'}</span>
+        <input type="text" name="city" required minlength="2" maxlength="100" autocomplete="address-level2" />
+      </label>
+      <label>
+        <span class="mono">{lang === 'es' ? 'Correo' : 'Email'}</span>
+        <input type="email" name="email" required maxlength="254" autocomplete="email" />
+      </label>
+      <label>
+        <span class="mono">{lang === 'es' ? 'Teléfono / WhatsApp' : 'Phone / WhatsApp'}</span>
+        <input type="tel" name="phone" required minlength="6" maxlength="30" autocomplete="tel" />
+      </label>
+      <label>
+        <span class="mono">{t.volume[lang]} <em>({t.optional[lang]})</em></span>
+        <select name="volume">
+          {volumes.map((item) => <option value={item.value}>{item[lang]}</option>)}
+        </select>
+      </label>
+      <label class="b2b-full">
+        <span class="mono">{t.message[lang]} <em>({t.optional[lang]})</em></span>
+        <textarea name="message" rows="4" maxlength="2000"></textarea>
+      </label>
+    </div>
+
+    <label class="b2b-consent">
+      <input type="checkbox" name="consent" required value="on" />
+      <span>
+        {t.consent[lang]}
+        <a href={privacyHref}>{t.privacy[lang]}</a>.
+      </span>
+    </label>
+
+    <div class="b2b-actions">
+      <button type="submit" class="btn btn--primary">{t.submit[lang]}</button>
+      <p class="b2b-status" data-form-status role="status" aria-live="polite"></p>
+    </div>
+
+    <div class="b2b-fallback">
+      <span class="mono">{t.fallback[lang]}</span>
+      <WhatsAppCta lang={lang} context="b2b" source={`${source}-form`} variant="link" class="b2b-link" />
+      <a class="b2b-link" href={`mailto:${site.email}?subject=${encodeURIComponent(lang === 'es' ? 'Distribución Crazy Moon' : 'Crazy Moon distribution')}`}>{site.email}</a>
+    </div>
+  </form>
+</div>
+
+<script>
+  const form = document.querySelector<HTMLFormElement>('[data-b2b-form]');
+
+  if (form) {
+    const endpoint = form.dataset.endpoint || '/api/b2b-lead';
+    const status = form.querySelector<HTMLElement>('[data-form-status]');
+    const submit = form.querySelector<HTMLButtonElement>('button[type="submit"]');
+    const elapsed = form.querySelector<HTMLInputElement>('input[name="elapsedMs"]');
+    const isEs = document.documentElement.lang === 'es';
+    const labels = {
+      sending: isEs ? 'Enviando…' : 'Sending…',
+      success: isEs ? 'Recibimos tu solicitud. Te contactaremos pronto.' : 'We received your request. We will contact you soon.',
+      validation: isEs ? 'Revisa los campos marcados e inténtalo de nuevo.' : 'Check the highlighted fields and try again.',
+      rate: isEs
+        ? 'Demasiadas solicitudes en poco tiempo. Inténtalo en unos minutos o escríbenos por WhatsApp.'
+        : 'Too many requests in a short time. Try again in a few minutes or message us on WhatsApp.',
+      failed: isEs
+        ? 'No pudimos enviar tu solicitud. Inténtalo de nuevo o escríbenos por WhatsApp o correo.'
+        : 'We could not send your request. Try again or reach us on WhatsApp or email.',
+    };
+    const track = (name: string, params: Record<string, unknown> = {}) => {
+      const gtag = (window as unknown as { gtag?: (...args: unknown[]) => void }).gtag;
+      gtag?.('event', name, params);
+    };
+    const loadedAt = performance.now();
+    let started = false;
+    let sending = false;
+
+    const setStatus = (text: string, state: 'ok' | 'error' | '') => {
+      if (!status) return;
+      status.textContent = text;
+      status.dataset.state = state;
+    };
+
+    form.addEventListener(
+      'focusin',
+      () => {
+        if (started) return;
+        started = true;
+        track('b2b_form_start');
+      },
+      { once: true },
+    );
+
+    form.addEventListener('submit', async (event) => {
+      event.preventDefault();
+      if (sending) return;
+
+      if (!form.checkValidity()) {
+        form.reportValidity();
+        setStatus(labels.validation, 'error');
+        track('b2b_form_error', { code: 'VALIDATION' });
+        return;
+      }
+
+      const data = new FormData(form);
+      const payload = {
+        name: data.get('name'),
+        company: data.get('company'),
+        businessType: data.get('businessType'),
+        city: data.get('city'),
+        email: data.get('email'),
+        phone: data.get('phone'),
+        volume: data.get('volume') || 'por-definir',
+        message: data.get('message') || '',
+        consent: data.get('consent') === 'on',
+        website: data.get('website') || '',
+        elapsedMs: Math.round(performance.now() - loadedAt),
+      };
+      if (elapsed) elapsed.value = String(payload.elapsedMs);
+
+      sending = true;
+      if (submit) submit.disabled = true;
+      setStatus(labels.sending, '');
+
+      try {
+        const response = await fetch(endpoint, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(payload),
+        });
+        let result: { ok?: boolean; error?: string } = {};
+        try {
+          result = await response.json();
+        } catch {}
+        if (response.ok && result.ok) {
+          track('b2b_form_submit');
+          setStatus(labels.success, 'ok');
+          form.reset();
+        } else {
+          const code = result.error ?? (response.status === 429 ? 'RATE_LIMITED' : 'SEND_FAILED');
+          setStatus(code === 'RATE_LIMITED' ? labels.rate : code === 'VALIDATION' ? labels.validation : labels.failed, 'error');
+          track('b2b_form_error', { code });
+        }
+      } catch {
+        setStatus(labels.failed, 'error');
+        track('b2b_form_error', { code: 'NETWORK' });
+      } finally {
+        sending = false;
+        if (submit) submit.disabled = false;
+      }
+    });
+  }
+</script>
+
+<style>
+  .b2b-card {
+    padding: clamp(22px, 3vw, 36px);
+    border: 1px solid var(--line-strong);
+    background: var(--surface);
+  }
+
+  .b2b-card h3 {
+    font-size: var(--step-2);
+    margin-bottom: var(--space-2);
+  }
+
+  .b2b-intro {
+    color: var(--muted);
+    margin-bottom: var(--space-5);
+    font-size: 0.95rem;
+  }
+
+  .b2b-form {
+    display: grid;
+    gap: var(--space-4);
+  }
+
+  .b2b-hp {
+    position: absolute;
+    left: -9999px;
+    width: 1px;
+    height: 1px;
+    opacity: 0;
+  }
+
+  .b2b-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: var(--space-4);
+  }
+
+  .b2b-grid label {
+    display: grid;
+    gap: var(--space-2);
+    align-content: start;
+  }
+
+  .b2b-grid label > .mono {
+    color: var(--muted);
+    font-size: 0.64rem;
+  }
+
+  .b2b-grid em {
+    font-style: normal;
+    color: var(--muted);
+    opacity: 0.8;
+  }
+
+  .b2b-full {
+    grid-column: 1 / -1;
+  }
+
+  input[type='text'],
+  input[type='email'],
+  input[type='tel'],
+  select,
+  textarea {
+    width: 100%;
+    padding: 11px 12px;
+    border: 1px solid var(--line-strong);
+    background: var(--ink);
+    color: var(--bone);
+    font-size: 0.95rem;
+    border-radius: 0;
+  }
+
+  select {
+    appearance: none;
+    background-image: linear-gradient(45deg, transparent 50%, var(--muted) 50%),
+      linear-gradient(135deg, var(--muted) 50%, transparent 50%);
+    background-position: calc(100% - 18px) 50%, calc(100% - 13px) 50%;
+    background-size: 5px 5px, 5px 5px;
+    background-repeat: no-repeat;
+    padding-right: 32px;
+  }
+
+  textarea {
+    resize: vertical;
+    min-height: 96px;
+  }
+
+  input:focus-visible,
+  select:focus-visible,
+  textarea:focus-visible {
+    outline: 2px solid var(--brass);
+    outline-offset: 1px;
+  }
+
+  .b2b-consent {
+    display: flex;
+    gap: var(--space-3);
+    align-items: flex-start;
+    color: var(--muted);
+    font-size: 0.86rem;
+    line-height: 1.45;
+  }
+
+  .b2b-consent input {
+    margin-top: 3px;
+    accent-color: var(--brass);
+  }
+
+  .b2b-consent a {
+    color: var(--bone);
+  }
+
+  .b2b-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-4);
+  }
+
+  .b2b-status {
+    font-size: 0.86rem;
+    color: var(--muted);
+    flex: 1 1 220px;
+  }
+
+  .b2b-status[data-state='ok'] {
+    color: var(--moon);
+  }
+
+  .b2b-status[data-state='error'] {
+    color: var(--rust);
+  }
+
+  .b2b-fallback {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-3);
+    padding-top: var(--space-4);
+    border-top: 1px solid var(--line);
+  }
+
+  .b2b-fallback .mono {
+    color: var(--muted);
+    font-size: 0.6rem;
+  }
+
+  :global(.b2b-link) {
+    font-size: 0.8rem;
+    color: var(--bone);
+    border-bottom: 1px solid var(--line-strong);
+    text-decoration: none;
+    padding-bottom: 2px;
+  }
+
+  button[disabled] {
+    opacity: 0.65;
+    cursor: wait;
+  }
+
+  @media (max-width: 620px) {
+    .b2b-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

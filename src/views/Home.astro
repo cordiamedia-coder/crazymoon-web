@@ -6,10 +6,11 @@ import SectionHeader from '../components/SectionHeader.astro';
 import Marquee from '../components/Marquee.astro';
 import BeerCard from '../components/BeerCard.astro';
 import ArrowLink from '../components/ArrowLink.astro';
+import WhatsAppCta from '../components/conversion/WhatsAppCta.astro';
 import { beers, pages, ui } from '../data/content';
 import { site } from '../data/site';
 import { withBase, absolute } from '../lib/paths';
-import { routes, type Lang } from '../lib/i18n';
+import { routes, beerPath, type Lang } from '../lib/i18n';
 import astroGuitar from '../assets/astro/astro-guitar.png';
 import astroKeg from '../assets/astro/astro-keg.png';
 import hidromiel from '../assets/beers/hidromiel.png';
@@ -116,7 +117,16 @@ const website = {
           <div><span class="mono">{lang === 'es' ? 'Miel' : 'Honey'}</span><strong>{lang === 'es' ? 'Huasteca' : 'Huasteca'}</strong></div>
           <div><span class="mono">{lang === 'es' ? 'Levadura' : 'Yeast'}</span><strong>{lang === 'es' ? 'Noruega' : 'Norwegian'}</strong></div>
         </div>
-        <a class="btn btn--primary" href={withBase(`/cervezas/${hidromielBeer.slug}/`)}>{ui.cta.hidromiel[lang]}</a>
+        <div class="hidro__actions">
+          <a class="btn btn--primary" href={withBase(beerPath(hidromielBeer.slug, lang))}>{ui.cta.hidromiel[lang]}</a>
+          <WhatsAppCta
+            lang={lang}
+            context="pedido"
+            source="home-hidromiel"
+            variant="btn--ghost"
+            label={lang === 'es' ? 'Pide por WhatsApp' : 'Order on WhatsApp'}
+          />
+        </div>
       </div>
       <div class="hidro__media">
         <Image src={hidromiel} alt={lang === 'es' ? 'Lata de hidromiel Crazy Moon' : 'Crazy Moon mead can'} widths={[280, 420, 560]} sizes="(max-width: 900px) 60vw, 34vw" />
@@ -353,6 +363,12 @@ const website = {
   .hidro__stats span {
     color: var(--muted);
     font-size: 0.6rem;
+  }
+
+  .hidro__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-3);
   }
 
   .hidro__media {

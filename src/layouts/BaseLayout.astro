@@ -3,6 +3,7 @@ import '../styles/base.css';
 import AgeGate from '../components/AgeGate.astro';
 import Nav from '../components/Nav.astro';
 import Footer from '../components/Footer.astro';
+import ConsentAnalytics from '../components/consent/ConsentAnalytics.astro';
 import { absolute, withBase } from '../lib/paths';
 import { routes, beerPath, type Lang, type PageKey } from '../lib/i18n';
 import { site } from '../data/site';
@@ -97,6 +98,7 @@ const json = JSON.stringify(graphs).replace(/</g, '\\u003c');
       <slot />
     </main>
     <Footer lang={lang} />
+    <ConsentAnalytics lang={lang} />
     <script>
       const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
       const items = document.querySelectorAll<HTMLElement>('.reveal');
