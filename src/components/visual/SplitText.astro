@@ -65,8 +65,8 @@ const tokens = text.split(' ').map((word: string) => ({
   }
 
   :global(.js) .split-text.is-in .split-char {
-    animation: split-rise var(--motion-slow) var(--ease) both;
-    animation-delay: calc(var(--i) * 18ms);
+    animation: split-rise 1.2s var(--ease-silk) both;
+    animation-delay: calc(var(--i) * 22ms);
   }
 
   @keyframes split-rise {

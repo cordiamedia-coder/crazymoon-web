@@ -284,7 +284,7 @@ section[id],
 .js .reveal.is-in {
   opacity: 1;
   transform: none;
-  transition: opacity var(--motion-slow) var(--ease), transform var(--motion-slow) var(--ease);
+  transition: opacity var(--motion-slow) var(--ease-silk), transform var(--motion-slow) var(--ease-silk);
 }
 
 .display-italic {
@@ -387,7 +387,7 @@ html.age-ok #age-gate {
   display: inline-flex;
   gap: 2.5rem;
   padding-right: 2.5rem;
-  animation: marquee 28s linear infinite;
+  animation: marquee 46s linear infinite;
   font-family: var(--font-mono);
   font-size: 0.72rem;
   letter-spacing: 0.18em;
@@ -420,7 +420,7 @@ html.age-ok #age-gate {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  transition: transform var(--motion-slow) var(--ease);
+  transition: transform var(--motion-slow) var(--ease-silk);
 }
 
 .media-frame:hover img {

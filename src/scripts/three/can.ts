@@ -430,13 +430,16 @@ export function mountCan(root: HTMLElement, options: { lang?: Lang } = {}) {
 
   let pointerX = 0;
   let pointerY = 0;
+  let smoothPointerX = 0;
+  let smoothPointerY = 0;
   let interacted = false;
   let currentY = 0;
   let currentX = 0;
   let visible = false;
   let running = false;
   let raf = 0;
-  let startedAt = 0;
+  let elapsed = 0;
+  let lastNow = 0;
 
   const scrollProgress = () => {
     const rect = root.getBoundingClientRect();
@@ -444,33 +447,46 @@ export function mountCan(root: HTMLElement, options: { lang?: Lang } = {}) {
     return MathUtils.clamp((vh - rect.top) / (vh + rect.height), 0, 1);
   };
 
-  const render = (elapsed: number) => {
-    const targetY = (scrollProgress() - 0.5) * 1.8 + pointerX * 0.55;
-    const targetX = pointerY * 0.16;
-    currentY += (targetY - currentY) * 0.085;
-    currentX += (targetX - currentX) * 0.085;
+  // Start aligned with the page position so the first rendered frame never jumps.
+  let scrollSmooth = scrollProgress();
+
+  const render = (dtSeconds: number) => {
+    const dt = Math.min(0.05, Math.max(0.001, dtSeconds));
+    const targetScroll = scrollProgress();
+    scrollSmooth += (targetScroll - scrollSmooth) * (1 - Math.exp(-dt * 2.6));
+    smoothPointerX += (pointerX - smoothPointerX) * (1 - Math.exp(-dt * 2.0));
+    smoothPointerY += (pointerY - smoothPointerY) * (1 - Math.exp(-dt * 2.0));
+    const targetY = (scrollSmooth - 0.5) * 1.25 + smoothPointerX * 0.42;
+    const targetX = smoothPointerY * 0.1;
+    const damp = 1 - Math.exp(-dt * 2.2);
+    currentY += (targetY - currentY) * damp;
+    currentX += (targetX - currentX) * damp;
     // The cylinder UV seam starts at +Z; offset by PI so the label center faces the camera.
     group.rotation.y = Math.PI + currentY;
     group.rotation.x = currentX;
-    group.rotation.z = Math.sin(elapsed * 0.5) * 0.015;
-    group.position.y = Math.sin(elapsed * 0.85) * 0.04;
+    group.rotation.z = Math.sin(elapsed * 0.26) * 0.01;
+    group.position.y = Math.sin(elapsed * 0.38) * 0.03;
     renderer.render(scene, camera);
   };
 
   const loop = (now: number) => {
     if (!visible || document.hidden) {
       running = false;
+      lastNow = 0;
       return;
     }
     running = true;
-    render((now - startedAt) / 1000);
+    const dt = lastNow ? (now - lastNow) / 1000 : 1 / 60;
+    lastNow = now;
+    elapsed += Math.min(0.05, Math.max(0.001, dt));
+    render(dt);
     raf = requestAnimationFrame(loop);
   };
 
   const start = () => {
     if (running || !visible || document.hidden) return;
     running = true;
-    startedAt = performance.now();
+    lastNow = 0;
     raf = requestAnimationFrame(loop);
   };
 
@@ -522,6 +538,6 @@ export function mountCan(root: HTMLElement, options: { lang?: Lang } = {}) {
   });
 
   resize();
-  render(0);
+  render(1 / 60);
   requestAnimationFrame(() => root.classList.add('is-3d'));
 }
