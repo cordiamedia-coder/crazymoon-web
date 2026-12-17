@@ -41,7 +41,7 @@ Agregar una pieza: editarla en `campaign.json` → `npm run test:campaign` → r
 
 ## Contenido de campaña en el sitio
 
-- Experiencia de hidromiel: `/hidromiel/` y `/en/mead/` (contenido en `src/data/landings.json` + `pages.json`). Sigue la anatomía de la referencia Fizzi (hero con lata 3D, statement con acordeón de latas, sección pinneada por scroll, carrusel de seis productos, tres bloques de ingredientes, declaración gigante y footer de marca) con CTA de WhatsApp, ficha de producto y cruce a socios. Se oculta el footer estándar vía `hideFooter` en `BaseLayout`.
+- Home: `/` y `/en/` montan la experiencia inspirada en Fizzi (hero con lata 3D, statement con acordeón de latas, sección pinneada por scroll, carrusel de seis productos, tres bloques de ingredientes, declaración gigante y footer de marca) con CTA de WhatsApp, ficha de producto y cruce a socios; el copy de hidromiel vive en `src/data/landings.json`. Se oculta el footer estándar vía `hideFooter` en `BaseLayout`. Las rutas legadas `/hidromiel/` y `/en/mead/` redirigen al home preservando query string.
 - B2B: `/socios/` y `/en/partners/` incluyen formulario nativo, CTA de WhatsApp y **kit de distribuidor** con descargas de piezas (posters y spots del manifiesto).
 - El formulario B2B captura `utm_source`, `utm_medium`, `utm_campaign` de la URL, los envía en el lead y los incluye en el correo de Resend. Los eventos GA4 de CTA y formulario también llevan esas UTM.
 
@@ -53,7 +53,7 @@ Agregar una pieza: editarla en `campaign.json` → `npm run test:campaign` → r
 
 Ejemplos:
 
-- Instagram hidromiel: `/hidromiel/?utm_source=instagram&utm_medium=social&utm_campaign=hidromiel-2026`
+- Instagram hidromiel: `/?utm_source=instagram&utm_medium=social&utm_campaign=hidromiel-2026` (EN: `/en/?utm_source=instagram&utm_medium=social&utm_campaign=hidromiel-2026`)
 - LinkedIn B2B: `/socios/?utm_source=linkedin&utm_medium=social&utm_campaign=socios-2026`
 - Poster impreso B2B (QR): `/socios/?utm_source=poster&utm_medium=print&utm_campaign=socios-2026`
 

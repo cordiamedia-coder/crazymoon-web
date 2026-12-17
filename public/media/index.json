@@ -448,7 +448,7 @@
       "priority": "growth",
       "qr": false,
       "cta": "Pídelo por WhatsApp",
-      "ctaUrl": "https://crazymoon-web.vercel.app/hidromiel/?utm_source=poster&utm_medium=print&utm_campaign=hidromiel-2026",
+      "ctaUrl": "https://crazymoon-web.vercel.app/?utm_source=poster&utm_medium=print&utm_campaign=hidromiel-2026",
       "output": "public/media/posters/hidromiel-temporada-es-feed.jpg",
       "file": "media/posters/hidromiel-temporada-es-feed.jpg"
     },
@@ -468,7 +468,7 @@
       "priority": "growth",
       "qr": false,
       "cta": "Order on WhatsApp",
-      "ctaUrl": "https://crazymoon-web.vercel.app/en/mead/?utm_source=poster&utm_medium=print&utm_campaign=hidromiel-2026",
+      "ctaUrl": "https://crazymoon-web.vercel.app/en/?utm_source=poster&utm_medium=print&utm_campaign=hidromiel-2026",
       "output": "public/media/posters/hidromiel-temporada-en-feed.jpg",
       "file": "media/posters/hidromiel-temporada-en-feed.jpg"
     },
@@ -488,7 +488,7 @@
       "priority": "growth",
       "qr": false,
       "cta": "Pídelo por WhatsApp",
-      "ctaUrl": "https://crazymoon-web.vercel.app/hidromiel/?utm_source=poster&utm_medium=print&utm_campaign=hidromiel-2026",
+      "ctaUrl": "https://crazymoon-web.vercel.app/?utm_source=poster&utm_medium=print&utm_campaign=hidromiel-2026",
       "output": "public/media/posters/hidromiel-temporada-es-vertical.jpg",
       "file": "media/posters/hidromiel-temporada-es-vertical.jpg"
     },
@@ -508,7 +508,7 @@
       "priority": "growth",
       "qr": false,
       "cta": "Order on WhatsApp",
-      "ctaUrl": "https://crazymoon-web.vercel.app/en/mead/?utm_source=poster&utm_medium=print&utm_campaign=hidromiel-2026",
+      "ctaUrl": "https://crazymoon-web.vercel.app/en/?utm_source=poster&utm_medium=print&utm_campaign=hidromiel-2026",
       "output": "public/media/posters/hidromiel-temporada-en-vertical.jpg",
       "file": "media/posters/hidromiel-temporada-en-vertical.jpg"
     },

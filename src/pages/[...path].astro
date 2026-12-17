@@ -9,7 +9,6 @@ import PartnersView from '../views/Partners.astro';
 import AboutView from '../views/About.astro';
 import ContactView from '../views/Contact.astro';
 import PrivacyView from '../views/Privacy.astro';
-import HidromielView from '../views/Hidromiel.astro';
 import { beers } from '../data/content';
 import { beerPath, routes, type Lang, type PageKey } from '../lib/i18n';
 
@@ -26,7 +25,6 @@ const views = {
   about: AboutView,
   contact: ContactView,
   privacy: PrivacyView,
-  hidromiel: HidromielView,
 } as unknown as Record<PageKey, ViewComponent>;
 
 export function getStaticPaths() {

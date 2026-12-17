@@ -187,7 +187,7 @@
           "subline": "No es cerveza. Es hidromiel.",
           "note": "Miel multifloral · levadura noruega · 11.5% ABV",
           "cta": "Pídelo por WhatsApp",
-          "ctaUrl": "https://crazymoon-web.vercel.app/hidromiel/?utm_source=poster&utm_medium=print&utm_campaign=hidromiel-2026"
+          "ctaUrl": "https://crazymoon-web.vercel.app/?utm_source=poster&utm_medium=print&utm_campaign=hidromiel-2026"
         },
         "en": {
           "eyebrow": "SEASON · MEAD",
@@ -195,7 +195,7 @@
           "subline": "Not beer. Mead.",
           "note": "Multi-flower honey · Norwegian yeast · 11.5% ABV",
           "cta": "Order on WhatsApp",
-          "ctaUrl": "https://crazymoon-web.vercel.app/en/mead/?utm_source=poster&utm_medium=print&utm_campaign=hidromiel-2026"
+          "ctaUrl": "https://crazymoon-web.vercel.app/en/?utm_source=poster&utm_medium=print&utm_campaign=hidromiel-2026"
         }
       }
     },

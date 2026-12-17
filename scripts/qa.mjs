@@ -26,8 +26,6 @@ const routes = [
   '/en/contact/',
   '/aviso-de-privacidad/',
   '/en/privacy/',
-  '/hidromiel/',
-  '/en/mead/',
   ...beers.map((beer) => `/cervezas/${beer.slug}/`),
   ...beers.map((beer) => `/en/beers/${beer.slug}/`),
 ];
@@ -114,11 +112,11 @@ try {
   // Conversion: WhatsApp CTAs and B2B form
   await page.goto(origin + BASE + '/', { waitUntil: 'networkidle' });
   const homeWa = await page
-    .locator('a[data-ga-event="cta_whatsapp_click"][data-ga-source="home-hidromiel"]')
+    .locator('a[data-ga-event="cta_whatsapp_click"][data-ga-source="hidromiel-hero"]')
     .first()
     .getAttribute('href');
   if (!homeWa?.startsWith('https://wa.me/522222619290?text=')) fail(`home WhatsApp CTA href: ${homeWa}`);
-  if (!homeWa?.includes('(desde%20home-hidromiel)')) fail(`home WhatsApp CTA missing source: ${homeWa}`);
+  if (!homeWa?.includes('(desde%20hidromiel-hero)')) fail(`home WhatsApp CTA missing source: ${homeWa}`);
   await page.goto(origin + BASE + '/cervezas/hidromiel/', { waitUntil: 'networkidle' });
   const meadWa = await page
     .locator('a[data-ga-event="cta_whatsapp_click"][data-ga-audience="hidromiel"]')
@@ -126,15 +124,32 @@ try {
     .getAttribute('href');
   if (!meadWa?.startsWith('https://wa.me/522222619290?text=')) fail(`mead WhatsApp CTA href: ${meadWa}`);
 
-  for (const route of ['/hidromiel/', '/en/mead/']) {
+  for (const route of ['/', '/en/']) {
     await page.goto(origin + BASE + route, { waitUntil: 'networkidle' });
     if ((await page.locator('a[data-ga-event="cta_whatsapp_click"][data-ga-audience="hidromiel"]').count()) === 0) {
-      fail(`${route}: landing WhatsApp CTA missing`);
+      fail(`${route}: home mead WhatsApp CTA missing`);
     }
     if ((await page.locator('.fx-statement a.link-arrow').count()) !== 1) {
       fail(`${route}: product detail link missing`);
     }
   }
+
+  // Legacy mead URLs redirect to home, preserving UTM
+  for (const [from, to] of [
+    ['/hidromiel/?utm_source=qa&utm_medium=test&utm_campaign=home-redirect', '/?utm_source=qa&utm_medium=test&utm_campaign=home-redirect'],
+    ['/en/mead/', '/en/'],
+  ]) {
+    const redirectPage = await context.newPage();
+    await redirectPage.goto(origin + BASE + from, { waitUntil: 'domcontentloaded' });
+    await redirectPage.waitForURL((url) => url.pathname + url.search === new URL(origin + BASE + to).pathname + new URL(origin + BASE + to).search, { timeout: 5000 }).catch(() => {});
+    const finalUrl = new URL(redirectPage.url());
+    const expected = new URL(origin + BASE + to);
+    if (finalUrl.pathname !== expected.pathname || finalUrl.search !== expected.search) {
+      fail(`redirect ${from}: ended at ${redirectPage.url()}`);
+    }
+    await redirectPage.close();
+  }
+  ok('legacy mead redirects to home with UTM');
 
   for (const route of ['/socios/', '/en/partners/']) {
     await page.goto(origin + BASE + route, { waitUntil: 'networkidle' });
@@ -188,32 +203,25 @@ try {
   await page.unroute('**/api/b2b-lead');
   ok('conversion CTAs, distributor kit and B2B form states with UTM');
 
-  // 3D can + visual pieces
+  // 3D can + visual pieces on home experience
   await page.goto(origin + BASE + '/', { waitUntil: 'networkidle' });
-  await page.locator('.hidro').scrollIntoViewIfNeeded();
-  await page.waitForSelector('[data-can-3d].is-3d canvas', { timeout: 8000 }).catch(() => {});
-  if ((await page.locator('[data-can-3d].is-3d canvas').count()) !== 1) fail('can3d: did not mount on desktop');
-  if ((await page.locator('.hidro .split-text.is-in').count()) === 0) fail('split text: did not reveal');
-  if ((await page.locator('.hidro__circle svg').count()) === 0) fail('circle text missing');
-  ok('can3d mount, split text and circle text');
-
-  // Fizzi-style hidromiel experience
-  await page.goto(origin + BASE + '/hidromiel/', { waitUntil: 'networkidle' });
   await page.locator('.fx-hero').scrollIntoViewIfNeeded();
   await page.waitForSelector('[data-can-3d].is-3d canvas', { timeout: 8000 }).catch(() => {});
-  if ((await page.locator('[data-can-3d].is-3d canvas').count()) !== 1) fail('hidromiel hero: can3d did not mount');
-  if ((await page.locator('[data-fx-pin]').count()) !== 1) fail('hidromiel: pinned section missing');
-  if ((await page.locator('.fx-dot').count()) !== beers.length) fail('hidromiel: carousel dots mismatch');
+  if ((await page.locator('[data-can-3d].is-3d canvas').count()) !== 1) fail('can3d: did not mount on desktop');
+  if ((await page.locator('.fx-hero .split-text.is-in').count()) === 0) fail('split text: did not reveal');
+  if ((await page.locator('.fx-hero__stamp svg').count()) === 0) fail('circle text missing');
+  if ((await page.locator('[data-fx-pin]').count()) !== 1) fail('home: pinned section missing');
+  if ((await page.locator('.fx-dot').count()) !== beers.length) fail('home: carousel dots mismatch');
   const firstSlide = await page.locator('.fx-slide.is-active h3').innerText();
   await page.locator('[data-carousel-next]').click();
   await page.waitForTimeout(500);
   const secondSlide = await page.locator('.fx-slide.is-active h3').innerText();
-  if (firstSlide === secondSlide) fail('hidromiel: carousel next did not change slide');
+  if (firstSlide === secondSlide) fail('home: carousel next did not change slide');
   await page.locator('[data-carousel-prev]').click();
   await page.waitForTimeout(500);
   const backSlide = await page.locator('.fx-slide.is-active h3').innerText();
-  if (backSlide !== firstSlide) fail('hidromiel: carousel prev did not return');
-  ok('hidromiel experience: hero can, pinned section and carousel');
+  if (backSlide !== firstSlide) fail('home: carousel prev did not return');
+  ok('home experience: can3d, split text, circle text, pinned section and carousel');
 
   // Consent analytics (only when configured at build time)
   if (process.env.PUBLIC_GA4_MEASUREMENT_ID) {
@@ -278,7 +286,7 @@ try {
   const mobile = await newContext({ width: 390, height: 844 }, { isMobile: true, hasTouch: true, deviceScaleFactor: 2 });
   const mobilePage = await mobile.newPage();
   await mobilePage.goto(origin + BASE + '/', { waitUntil: 'networkidle' });
-  await mobilePage.locator('.hidro').scrollIntoViewIfNeeded();
+  await mobilePage.locator('.fx-hero').scrollIntoViewIfNeeded();
   await mobilePage.waitForTimeout(300);
   if ((await mobilePage.locator('[data-can-3d].is-3d').count()) !== 0) fail('can3d: mounted on mobile');
   if ((await mobilePage.locator('.can3d__fallback').evaluate((el) => getComputedStyle(el).opacity)) !== '1') {
@@ -299,14 +307,14 @@ try {
   });
   await mobilePage.waitForTimeout(600);
   await mobilePage.screenshot({ path: join(shotsDir, 'qa-mobile.png'), fullPage: true });
-  await mobilePage.goto(origin + BASE + '/hidromiel/', { waitUntil: 'networkidle' });
+  await mobilePage.goto(origin + BASE + '/en/', { waitUntil: 'networkidle' });
   await mobilePage.waitForTimeout(500);
   if ((await mobilePage.evaluate(() => document.documentElement.scrollWidth)) > 391) {
-    fail('hidromiel mobile horizontal overflow');
+    fail('home EN mobile horizontal overflow');
   }
-  if ((await mobilePage.locator('[data-can-3d].is-3d').count()) !== 0) fail('hidromiel: can3d mounted on mobile');
-  if ((await mobilePage.locator('.fx-carousel').count()) !== 1) fail('hidromiel mobile: carousel missing');
-  ok('mobile menu + layout + hidromiel experience');
+  if ((await mobilePage.locator('[data-can-3d].is-3d').count()) !== 0) fail('home EN: can3d mounted on mobile');
+  if ((await mobilePage.locator('.fx-carousel').count()) !== 1) fail('home EN mobile: carousel missing');
+  ok('mobile menu + layout + home experience');
   await mobile.close();
 
   // Reduced motion
@@ -316,7 +324,7 @@ try {
   await reducePage.goto(origin + BASE + '/cervezas/', { waitUntil: 'networkidle' });
   if ((await reducePage.locator('canvas[data-scene]').count()) === 0) fail('reduced motion: missing canvas');
   await reducePage.goto(origin + BASE + '/', { waitUntil: 'networkidle' });
-  await reducePage.locator('.hidro').scrollIntoViewIfNeeded();
+  await reducePage.locator('.fx-hero').scrollIntoViewIfNeeded();
   await reducePage.waitForTimeout(400);
   if ((await reducePage.locator('[data-can-3d].is-3d').count()) !== 0) fail('can3d: mounted with reduced motion');
   const reduceOpacity = await reducePage
@@ -357,7 +365,6 @@ try {
     ['/', 'qa-home'],
     ['/menu/', 'qa-menu'],
     ['/socios/', 'qa-partners'],
-    ['/hidromiel/', 'qa-hidromiel'],
     ['/club-lunatico/', 'qa-club'],
   ]) {
     const shot = await (await newContext()).newPage();

@@ -1,7 +1,6 @@
 {
   "nav": {
     "beers": { "es": "Cervezas", "en": "Beers" },
-    "hidromiel": { "es": "Hidromiel", "en": "Mead" },
     "taproom": { "es": "Tap Room", "en": "Taproom" },
     "menu": { "es": "Menú", "en": "Menu" },
     "club": { "es": "Club", "en": "Club" },

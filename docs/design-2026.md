@@ -78,7 +78,7 @@ Estado: validado en brainstorming (2026-12-16). Implementación pendiente.
 - Manifiesto `src/data/campaign.json` (id, escena, duración, formatos 9:16 / 4:5 / 16:9, idiomas, texto, CTA).
 - `render:spots` y `render:posters` leen el manifiesto con filtros `SPOTS`, `LANGS`, `FORMAT`, validan antes de ejecutar y emiten índice de entregables.
 - Piezas nuevas priorizadas en hidromiel y B2B; posters con tokens del sitio; documentación en `docs/`.
-- Landings de campaña `/hidromiel/` y `/socios/` (+ EN) generadas desde datos, con CTA y UTM documentadas; si no aportan diferencia, se enriquece la página existente.
+- Landings de campaña `/hidromiel/` y `/socios/` (+ EN) generadas desde datos, con CTA y UTM documentadas; si no aportan diferencia, se enriquece la página existente. Ajuste posterior: la experiencia de hidromiel inspirada en Fizzi pasó a ser el home (`/` y `/en/`) y `/hidromiel/` redirige al home preservando UTM.
 
 ### 5. Errores, casos límite y pruebas
 

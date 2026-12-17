@@ -55,7 +55,7 @@ for (const section of menu) {
   }
 }
 
-const pageKeys = ['home', 'beers', 'taproom', 'menu', 'club', 'partners', 'about', 'contact', 'privacy', 'hidromiel'];
+const pageKeys = ['home', 'beers', 'taproom', 'menu', 'club', 'partners', 'about', 'contact', 'privacy'];
 for (const key of pageKeys) {
   const page = pages[key];
   if (!page) {
@@ -70,7 +70,7 @@ for (const key of pageKeys) {
   }
 }
 
-for (const key of ['beers', 'hidromiel', 'taproom', 'menu', 'club', 'partners', 'about']) {
+for (const key of ['beers', 'taproom', 'menu', 'club', 'partners', 'about']) {
   if (!ui.nav?.[key]?.es || !ui.nav?.[key]?.en) errors.push(`ui.nav: missing ${key}`);
 }
 for (const key of ['eyebrow', 'intro', 'b2b', 'detailLabel']) {
