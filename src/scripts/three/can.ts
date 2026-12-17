@@ -4,15 +4,23 @@ import {
   CanvasTexture,
   CylinderGeometry,
   DirectionalLight,
+  DoubleSide,
+  EquirectangularReflectionMapping,
+  ExtrudeGeometry,
   Group,
+  LatheGeometry,
   MathUtils,
   Mesh,
+  MeshPhysicalMaterial,
   MeshStandardMaterial,
+  PMREMGenerator,
   PerspectiveCamera,
   PointLight,
   Scene,
   SRGBColorSpace,
+  Shape,
   TorusGeometry,
+  Vector2,
   WebGLRenderer,
 } from 'three';
 
@@ -47,6 +55,15 @@ function drawLabel(ctx: CanvasRenderingContext2D, lang: Lang) {
   edge.addColorStop(0.86, 'rgba(7, 6, 11, 0)');
   edge.addColorStop(1, 'rgba(7, 6, 11, 0.7)');
   ctx.fillStyle = edge;
+  ctx.fillRect(0, 0, w, h);
+
+  // Subtle darkening where the sleeve meets the shoulder and base.
+  const seam = ctx.createLinearGradient(0, 0, 0, h);
+  seam.addColorStop(0, 'rgba(7, 6, 11, 0.55)');
+  seam.addColorStop(0.07, 'rgba(7, 6, 11, 0)');
+  seam.addColorStop(0.92, 'rgba(7, 6, 11, 0)');
+  seam.addColorStop(1, 'rgba(7, 6, 11, 0.6)');
+  ctx.fillStyle = seam;
   ctx.fillRect(0, 0, w, h);
 
   // Deterministic star field.
@@ -172,6 +189,190 @@ function makeLabelTexture(lang: Lang, anisotropy: number): CanvasTexture {
   return texture;
 }
 
+// Studio-style equirectangular light probe so the aluminium reads as metal.
+function makeEnvironment(renderer: WebGLRenderer) {
+  const canvas = document.createElement('canvas');
+  canvas.width = 512;
+  canvas.height = 256;
+  const ctx = canvas.getContext('2d');
+  if (!ctx) return null;
+
+  const sky = ctx.createLinearGradient(0, 0, 0, 256);
+  sky.addColorStop(0, '#1b1722');
+  sky.addColorStop(0.24, '#4a4136');
+  sky.addColorStop(0.4, '#d8cdb8');
+  sky.addColorStop(0.48, '#b9ad95');
+  sky.addColorStop(0.54, '#2a231b');
+  sky.addColorStop(0.78, '#120d16');
+  sky.addColorStop(1, '#07060b');
+  ctx.fillStyle = sky;
+  ctx.fillRect(0, 0, 512, 256);
+
+  const softbox = (x: number, y: number, rx: number, ry: number, color: string) => {
+    const g = ctx.createRadialGradient(x, y, 0, x, y, rx);
+    g.addColorStop(0, color);
+    g.addColorStop(1, 'rgba(0,0,0,0)');
+    ctx.save();
+    ctx.translate(x, y);
+    ctx.scale(1, ry / rx);
+    ctx.translate(-x, -y);
+    ctx.fillStyle = g;
+    ctx.beginPath();
+    ctx.arc(x, y, rx, 0, TAU);
+    ctx.fill();
+    ctx.restore();
+  };
+
+  softbox(112, 84, 74, 74, 'rgba(255, 246, 226, 0.98)');
+  softbox(398, 78, 54, 54, 'rgba(191, 227, 242, 0.72)');
+  softbox(256, 112, 96, 96, 'rgba(224, 165, 58, 0.22)');
+
+  const texture = new CanvasTexture(canvas);
+  texture.mapping = EquirectangularReflectionMapping;
+  texture.colorSpace = SRGBColorSpace;
+
+  const pmrem = new PMREMGenerator(renderer);
+  const target = pmrem.fromEquirectangular(texture);
+  texture.dispose();
+  pmrem.dispose();
+  return target.texture;
+}
+
+const R = 0.5;
+const BODY_BOTTOM = -0.84;
+const BODY_TOP = 0.66;
+const SHOULDER_TOP = 0.825;
+const NECK_TOP = 0.858;
+const NECK_R = 0.405;
+const BASE_BOTTOM = -0.936;
+const BASE_R = 0.445;
+
+function buildCan(labelTexture: CanvasTexture) {
+  const can = new Group();
+
+  const labelMaterial = new MeshPhysicalMaterial({
+    map: labelTexture,
+    roughness: 0.34,
+    metalness: 0.08,
+    clearcoat: 0.6,
+    clearcoatRoughness: 0.28,
+    envMapIntensity: 0.9,
+  });
+  const metal = new MeshStandardMaterial({
+    color: 0xe4e4e2,
+    metalness: 1,
+    roughness: 0.24,
+    envMapIntensity: 1.05,
+  });
+  const metalShell = new MeshStandardMaterial({
+    color: 0xdedcd5,
+    metalness: 1,
+    roughness: 0.3,
+    envMapIntensity: 1,
+    side: DoubleSide,
+  });
+  const metalInner = new MeshStandardMaterial({
+    color: 0xa8a296,
+    metalness: 1,
+    roughness: 0.52,
+    envMapIntensity: 0.72,
+  });
+
+  // Printed aluminium sleeve.
+  const bodyHeight = BODY_TOP - BODY_BOTTOM;
+  const body = new Mesh(new CylinderGeometry(R, R, bodyHeight, 160, 1, true), labelMaterial);
+  body.position.y = (BODY_TOP + BODY_BOTTOM) / 2;
+  can.add(body);
+
+  // Tapered shoulder into the neck, smooth like a real drawn aluminium can.
+  const shoulderPts: Vector2[] = [];
+  const shoulderSteps = 20;
+  for (let i = 0; i <= shoulderSteps; i++) {
+    const t = i / shoulderSteps;
+    const y = MathUtils.lerp(BODY_TOP, SHOULDER_TOP, t);
+    const r = R - (R - NECK_R) * Math.pow(t, 1.85);
+    shoulderPts.push(new Vector2(r, y));
+  }
+  shoulderPts.push(new Vector2(NECK_R, NECK_TOP));
+  can.add(new Mesh(new LatheGeometry(shoulderPts, 128), metalShell));
+
+  // Top double seam (rolled lip).
+  const topRim = new Mesh(new TorusGeometry(NECK_R + 0.006, 0.02, 18, 128), metal);
+  topRim.rotation.x = Math.PI / 2;
+  topRim.position.y = NECK_TOP + 0.004;
+  can.add(topRim);
+
+  // Recessed lid panel with countersink.
+  const lid = new Mesh(new CylinderGeometry(0.386, 0.386, 0.012, 96), metalInner);
+  lid.position.y = 0.842;
+  can.add(lid);
+  const countersink = new Mesh(new TorusGeometry(0.35, 0.009, 10, 96), metalInner);
+  countersink.rotation.x = Math.PI / 2;
+  countersink.position.y = 0.849;
+  can.add(countersink);
+
+  // Pull tab: stamped stadium plate with finger hole and rivet.
+  const tab = new Group();
+  const tabShape = new Shape();
+  const tw = 0.078;
+  const th = 0.185;
+  const ty = 0.085;
+  tabShape.moveTo(-tw, ty - th + tw);
+  tabShape.lineTo(-tw, ty + th - tw);
+  tabShape.absarc(0, ty + th - tw, tw, Math.PI, 0, true);
+  tabShape.lineTo(tw, ty - th + tw);
+  tabShape.absarc(0, ty - th + tw, tw, 0, Math.PI, true);
+  const hole = new Shape();
+  hole.absellipse(0, ty + 0.085, 0.046, 0.064, 0, TAU, false);
+  tabShape.holes.push(hole);
+  const tabGeo = new ExtrudeGeometry(tabShape, {
+    depth: 0.011,
+    bevelEnabled: true,
+    bevelThickness: 0.0025,
+    bevelSize: 0.0025,
+    bevelSegments: 2,
+    curveSegments: 28,
+  });
+  const tabPlate = new Mesh(tabGeo, metal);
+  tabPlate.rotation.x = -Math.PI / 2;
+  tabPlate.position.y = 0.851;
+  tab.add(tabPlate);
+  const rivet = new Mesh(new CylinderGeometry(0.022, 0.027, 0.024, 24), metal);
+  rivet.position.set(0, 0.856, 0.078);
+  tab.add(rivet);
+  can.add(tab);
+
+  // Tapered base and rolled bottom seam.
+  const basePts: Vector2[] = [];
+  const baseSteps = 16;
+  for (let i = 0; i <= baseSteps; i++) {
+    const t = i / baseSteps;
+    const y = MathUtils.lerp(BASE_BOTTOM, BODY_BOTTOM, t);
+    const r = BASE_R + (R - BASE_R) * Math.pow(t, 1.7);
+    basePts.push(new Vector2(r, y));
+  }
+  can.add(new Mesh(new LatheGeometry(basePts, 128), metalShell));
+  const bottomRim = new Mesh(new TorusGeometry(BASE_R + 0.002, 0.016, 14, 128), metal);
+  bottomRim.rotation.x = Math.PI / 2;
+  bottomRim.position.y = BASE_BOTTOM;
+  can.add(bottomRim);
+
+  // Concave bottom dome.
+  const domePts = [
+    new Vector2(0.428, BASE_BOTTOM),
+    new Vector2(0.4, -0.922),
+    new Vector2(0.34, -0.896),
+    new Vector2(0.24, -0.874),
+    new Vector2(0.11, -0.862),
+    new Vector2(0.004, -0.86),
+  ];
+  can.add(new Mesh(new LatheGeometry(domePts, 96), metalInner));
+
+  // Centre the can around its own origin for tilt and float.
+  can.position.y = 0.04;
+  return can;
+}
+
 function trackEvent(name: string, params: Record<string, string>) {
   window.gtag?.('event', name, params);
 }
@@ -185,60 +386,36 @@ export function mountCan(root: HTMLElement, options: { lang?: Lang } = {}) {
   renderer.setClearColor(0x000000, 0);
   renderer.outputColorSpace = SRGBColorSpace;
   renderer.toneMapping = ACESFilmicToneMapping;
-  renderer.toneMappingExposure = 1.06;
+  renderer.toneMappingExposure = 1.08;
 
   const canvas = renderer.domElement;
   canvas.setAttribute('aria-hidden', 'true');
   host.appendChild(canvas);
 
   const scene = new Scene();
-  const camera = new PerspectiveCamera(30, 1, 0.1, 30);
-  camera.position.set(0, 0.34, 4.9);
-  camera.lookAt(0, 0.02, 0);
+  const envTexture = makeEnvironment(renderer);
+  if (envTexture) scene.environment = envTexture;
 
-  scene.add(new AmbientLight(0xf3e8d7, 1.05));
-  const key = new DirectionalLight(0xffe4b8, 3.4);
-  key.position.set(2.8, 3.6, 4.2);
+  const camera = new PerspectiveCamera(30, 1, 0.1, 30);
+  camera.position.set(0, 1.95, 4.55);
+  camera.lookAt(0, -0.02, 0);
+
+  scene.add(new AmbientLight(0xf3e8d7, 0.32));
+  const key = new DirectionalLight(0xffe8c4, 2.5);
+  key.position.set(2.6, 3.8, 4.4);
   scene.add(key);
-  const fill = new DirectionalLight(0xbfe3f2, 1.7);
-  fill.position.set(-3.2, 1.2, 2.4);
+  const fill = new DirectionalLight(0xbfe3f2, 1.05);
+  fill.position.set(-3.4, 1.0, 2.6);
   scene.add(fill);
-  const rim = new PointLight(0xc9a227, 14, 9);
-  rim.position.set(0.4, -1.4, -2.2);
+  const rim = new PointLight(0xc9a227, 9, 9);
+  rim.position.set(0.4, -1.6, -2.2);
   scene.add(rim);
 
   const group = new Group();
   scene.add(group);
 
   const labelTexture = makeLabelTexture(lang, Math.min(8, renderer.capabilities.getMaxAnisotropy()));
-  const labelMaterial = new MeshStandardMaterial({ map: labelTexture, roughness: 0.42, metalness: 0.1 });
-  const metal = new MeshStandardMaterial({ color: 0xd8d2c4, metalness: 0.88, roughness: 0.26 });
-
-  const body = new Mesh(new CylinderGeometry(0.62, 0.62, 1.84, 96, 1, true), labelMaterial);
-  group.add(body);
-
-  const lidGeo = new CylinderGeometry(0.6, 0.6, 0.055, 64);
-  const topLid = new Mesh(lidGeo, metal);
-  topLid.position.y = 0.94;
-  group.add(topLid);
-  const bottomLid = new Mesh(lidGeo, metal);
-  bottomLid.position.y = -0.94;
-  group.add(bottomLid);
-
-  const rimGeo = new TorusGeometry(0.605, 0.028, 14, 72);
-  const topRim = new Mesh(rimGeo, metal);
-  topRim.rotation.x = Math.PI / 2;
-  topRim.position.y = 0.915;
-  group.add(topRim);
-  const bottomRim = new Mesh(rimGeo, metal);
-  bottomRim.rotation.x = Math.PI / 2;
-  bottomRim.position.y = -0.915;
-  group.add(bottomRim);
-
-  const tab = new Mesh(new TorusGeometry(0.1, 0.017, 10, 32), metal);
-  tab.rotation.x = Math.PI / 2;
-  tab.position.set(0.04, 0.976, 0.03);
-  group.add(tab);
+  group.add(buildCan(labelTexture));
 
   const resize = () => {
     const rect = host.getBoundingClientRect();
@@ -276,7 +453,7 @@ export function mountCan(root: HTMLElement, options: { lang?: Lang } = {}) {
     group.rotation.y = Math.PI + currentY;
     group.rotation.x = currentX;
     group.rotation.z = Math.sin(elapsed * 0.5) * 0.015;
-    group.position.y = Math.sin(elapsed * 0.85) * 0.055;
+    group.position.y = Math.sin(elapsed * 0.85) * 0.04;
     renderer.render(scene, camera);
   };
 
