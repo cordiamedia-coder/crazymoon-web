@@ -119,6 +119,20 @@ const messages = {
 
       <div class="fx-hero__visual">
         <span class="fx-hero__orbit" aria-hidden="true"></span>
+        <div class="fx-hero__vbubbles" aria-hidden="true">
+          {[
+            { x: 4, y: 16, s: 22, t: 10, d: 0 },
+            { x: 84, y: 10, s: 30, t: 12, d: 2 },
+            { x: 6, y: 70, s: 14, t: 9, d: 3 },
+            { x: 88, y: 64, s: 18, t: 11, d: 1 },
+            { x: 46, y: 90, s: 12, t: 8, d: 4 },
+          ].map((bubble) => (
+            <span
+              class="fx-bubble fx-hero__v-bubble"
+              style={`--x:${bubble.x}%;--y:${bubble.y}%;--s:${bubble.s}px;--t:${bubble.t}s;--d:-${bubble.d}s`}
+            ></span>
+          ))}
+        </div>
         <div class="fx-hero__side fx-hero__side--a" aria-hidden="true">
           <Image src={beerImage(sideCans[0].image)} alt="" widths={[180, 320]} sizes="(max-width: 900px) 90px, 120px" loading="eager" />
         </div>
@@ -828,6 +842,17 @@ const messages = {
     inset: 0;
     pointer-events: none;
     overflow: hidden;
+  }
+
+  .fx-hero__vbubbles {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    pointer-events: none;
+  }
+
+  .fx-hero__v-bubble {
+    display: none;
   }
 
   .fx-hero__word {
@@ -2191,6 +2216,14 @@ const messages = {
 
     .fx-hero__visual {
       min-height: 440px;
+    }
+
+    .fx-hero__bg .fx-bubble {
+      display: none;
+    }
+
+    .fx-hero__v-bubble {
+      display: block;
     }
 
     .fx-hero__copy :global(h1) {
