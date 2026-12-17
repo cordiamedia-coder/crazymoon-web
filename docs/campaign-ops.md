@@ -41,7 +41,7 @@ Agregar una pieza: editarla en `campaign.json` → `npm run test:campaign` → r
 
 ## Contenido de campaña en el sitio
 
-- Landing de hidromiel: `/hidromiel/` y `/en/mead/` (contenido en `src/data/landings.json` + `pages.json`), con CTA de WhatsApp, ficha de producto y cruce a socios.
+- Experiencia de hidromiel: `/hidromiel/` y `/en/mead/` (contenido en `src/data/landings.json` + `pages.json`). Sigue la anatomía de la referencia Fizzi (hero con lata 3D, statement con acordeón de latas, sección pinneada por scroll, carrusel de seis productos, tres bloques de ingredientes, declaración gigante y footer de marca) con CTA de WhatsApp, ficha de producto y cruce a socios. Se oculta el footer estándar vía `hideFooter` en `BaseLayout`.
 - B2B: `/socios/` y `/en/partners/` incluyen formulario nativo, CTA de WhatsApp y **kit de distribuidor** con descargas de piezas (posters y spots del manifiesto).
 - El formulario B2B captura `utm_source`, `utm_medium`, `utm_campaign` de la URL, los envía en el lead y los incluye en el correo de Resend. Los eventos GA4 de CTA y formulario también llevan esas UTM.
 

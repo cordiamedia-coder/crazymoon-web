@@ -131,7 +131,7 @@ try {
     if ((await page.locator('a[data-ga-event="cta_whatsapp_click"][data-ga-audience="hidromiel"]').count()) === 0) {
       fail(`${route}: landing WhatsApp CTA missing`);
     }
-    if ((await page.locator('.mead-hero__actions a.link-arrow').count()) !== 1) {
+    if ((await page.locator('.fx-statement a.link-arrow').count()) !== 1) {
       fail(`${route}: product detail link missing`);
     }
   }
@@ -196,6 +196,24 @@ try {
   if ((await page.locator('.hidro .split-text.is-in').count()) === 0) fail('split text: did not reveal');
   if ((await page.locator('.hidro__circle svg').count()) === 0) fail('circle text missing');
   ok('can3d mount, split text and circle text');
+
+  // Fizzi-style hidromiel experience
+  await page.goto(origin + BASE + '/hidromiel/', { waitUntil: 'networkidle' });
+  await page.locator('.fx-hero').scrollIntoViewIfNeeded();
+  await page.waitForSelector('[data-can-3d].is-3d canvas', { timeout: 8000 }).catch(() => {});
+  if ((await page.locator('[data-can-3d].is-3d canvas').count()) !== 1) fail('hidromiel hero: can3d did not mount');
+  if ((await page.locator('[data-fx-pin]').count()) !== 1) fail('hidromiel: pinned section missing');
+  if ((await page.locator('.fx-dot').count()) !== beers.length) fail('hidromiel: carousel dots mismatch');
+  const firstSlide = await page.locator('.fx-slide.is-active h3').innerText();
+  await page.locator('[data-carousel-next]').click();
+  await page.waitForTimeout(500);
+  const secondSlide = await page.locator('.fx-slide.is-active h3').innerText();
+  if (firstSlide === secondSlide) fail('hidromiel: carousel next did not change slide');
+  await page.locator('[data-carousel-prev]').click();
+  await page.waitForTimeout(500);
+  const backSlide = await page.locator('.fx-slide.is-active h3').innerText();
+  if (backSlide !== firstSlide) fail('hidromiel: carousel prev did not return');
+  ok('hidromiel experience: hero can, pinned section and carousel');
 
   // Consent analytics (only when configured at build time)
   if (process.env.PUBLIC_GA4_MEASUREMENT_ID) {
@@ -281,7 +299,14 @@ try {
   });
   await mobilePage.waitForTimeout(600);
   await mobilePage.screenshot({ path: join(shotsDir, 'qa-mobile.png'), fullPage: true });
-  ok('mobile menu + layout');
+  await mobilePage.goto(origin + BASE + '/hidromiel/', { waitUntil: 'networkidle' });
+  await mobilePage.waitForTimeout(500);
+  if ((await mobilePage.evaluate(() => document.documentElement.scrollWidth)) > 391) {
+    fail('hidromiel mobile horizontal overflow');
+  }
+  if ((await mobilePage.locator('[data-can-3d].is-3d').count()) !== 0) fail('hidromiel: can3d mounted on mobile');
+  if ((await mobilePage.locator('.fx-carousel').count()) !== 1) fail('hidromiel mobile: carousel missing');
+  ok('mobile menu + layout + hidromiel experience');
   await mobile.close();
 
   // Reduced motion

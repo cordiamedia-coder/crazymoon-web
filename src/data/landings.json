@@ -1,39 +1,72 @@
 {
   "hidromiel": {
-    "eyebrow": { "es": "Oro de la Huasteca", "en": "Gold from the Huasteca" },
+    "eyebrow": {
+      "es": "Oro de la Huasteca",
+      "en": "Gold from the Huasteca"
+    },
     "intro": {
       "es": "Miel multifloral de la Huasteca, levadura noruega y paciencia. No es cerveza: es hidromiel.",
       "en": "Multi-flower honey from the Huasteca, Norwegian yeast and patience. Not beer: mead."
     },
     "proof": [
-      { "value": "11.5%", "label": { "es": "ABV · dulce y floral", "en": "ABV · sweet and floral" } },
-      { "value": "Huasteca", "label": { "es": "miel multifloral", "en": "multi-flower honey" } },
-      { "value": "Noruega", "label": { "es": "levadura Kveik", "en": "Kveik yeast" } }
+      {
+        "value": "11.5%",
+        "label": {
+          "es": "ABV · dulce y floral",
+          "en": "ABV · sweet and floral"
+        }
+      },
+      {
+        "value": "Huasteca",
+        "label": {
+          "es": "miel multifloral",
+          "en": "multi-flower honey"
+        }
+      },
+      {
+        "value": "Noruega",
+        "label": {
+          "es": "levadura Kveik",
+          "en": "Kveik yeast"
+        }
+      }
     ],
     "occasions": [
       {
-        "title": { "es": "Regalo", "en": "Gifting" },
+        "title": {
+          "es": "Regalo",
+          "en": "Gifting"
+        },
         "body": {
           "es": "Una lata que no se parece a nada en la mesa. Perfecta para llevar o compartir.",
           "en": "A can that stands apart on any table. Easy to bring and share."
         }
       },
       {
-        "title": { "es": "Gastronomía", "en": "Pairing" },
+        "title": {
+          "es": "Gastronomía",
+          "en": "Pairing"
+        },
         "body": {
           "es": "Va bien con quesos, postres, cocina de humo y platos con picante.",
           "en": "Pairs well with cheese, desserts, smoke kitchen and spicy dishes."
         }
       },
       {
-        "title": { "es": "Eventos", "en": "Events" },
+        "title": {
+          "es": "Eventos",
+          "en": "Events"
+        },
         "body": {
           "es": "Botanas, brindis y celebraciones pequeñas con algo distinto en la hielera.",
           "en": "Snacks, toasts and small gatherings with something different in the cooler."
         }
       },
       {
-        "title": { "es": "Hotelería", "en": "Hospitality" },
+        "title": {
+          "es": "Hotelería",
+          "en": "Hospitality"
+        },
         "body": {
           "es": "Minibar y bienvenida con una historia local que el huésped recuerda.",
           "en": "Minibar and welcome amenities with a local story guests remember."
@@ -43,37 +76,67 @@
     "process": [
       {
         "step": "01",
-        "title": { "es": "Miel de la Huasteca", "en": "Huasteca honey" },
+        "title": {
+          "es": "Miel de la Huasteca",
+          "en": "Huasteca honey"
+        },
         "body": {
           "es": "Miel multifloral de productores de la región, sin sabores artificiales.",
           "en": "Multi-flower honey from regional producers, with no artificial flavors."
+        },
+        "word": {
+          "es": "MIEL",
+          "en": "HONEY"
         }
       },
       {
         "step": "02",
-        "title": { "es": "Levadura noruega", "en": "Norwegian yeast" },
+        "title": {
+          "es": "Levadura noruega",
+          "en": "Norwegian yeast"
+        },
         "body": {
           "es": "Fermentación limpia que deja el perfume de la miel al frente.",
           "en": "A clean fermentation that keeps the honey's perfume forward."
+        },
+        "word": {
+          "es": "LEVADURA",
+          "en": "YEAST"
         }
       },
       {
         "step": "03",
-        "title": { "es": "Paciencia", "en": "Patience" },
+        "title": {
+          "es": "Paciencia",
+          "en": "Patience"
+        },
         "body": {
           "es": "Fermentación lenta y perfil dulce hasta el 11.5% ABV.",
           "en": "Slow fermentation and a sweet profile up to 11.5% ABV."
+        },
+        "word": {
+          "es": "PACIENCIA",
+          "en": "PATIENCE"
         }
       }
     ],
     "b2b": {
-      "eyebrow": { "es": "¿Tienes un negocio?", "en": "Do you run a business?" },
-      "title": { "es": "Lleva la hidromiel a tu carta.", "en": "Put mead on your list." },
+      "eyebrow": {
+        "es": "¿Tienes un negocio?",
+        "en": "Do you run a business?"
+      },
+      "title": {
+        "es": "Lleva la hidromiel a tu carta.",
+        "en": "Put mead on your list."
+      },
       "body": {
         "es": "Hoteles, restaurantes, bares y distribuidores: pide muestra y precios por volumen.",
         "en": "Hotels, restaurants, bars and distributors: ask for samples and volume pricing."
       }
     },
-    "detailLabel": { "es": "Ver ficha y formatos", "en": "See product details" }
+    "detailLabel": {
+      "es": "Ver ficha y formatos",
+      "en": "See product details"
+    }
   }
 }

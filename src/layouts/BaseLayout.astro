@@ -18,9 +18,21 @@ interface Props {
   jsonLd?: Record<string, unknown>[];
   beerSlug?: string;
   canonicalPath?: string;
+  hideFooter?: boolean;
 }
 
-const { lang, page, title, description, image, noindex = false, jsonLd = [], beerSlug, canonicalPath } = Astro.props;
+const {
+  lang,
+  page,
+  title,
+  description,
+  image,
+  noindex = false,
+  jsonLd = [],
+  beerSlug,
+  canonicalPath,
+  hideFooter = false,
+} = Astro.props;
 
 const path = canonicalPath ?? (page === 'beers' && beerSlug ? beerPath(beerSlug, lang) : routes[page][lang]);
 const canonical = absolute(path);
@@ -97,7 +109,7 @@ const json = JSON.stringify(graphs).replace(/</g, '\\u003c');
     <main id="contenido">
       <slot />
     </main>
-    <Footer lang={lang} />
+    {!hideFooter && <Footer lang={lang} />}
     <ConsentAnalytics lang={lang} />
     <script>
       const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
