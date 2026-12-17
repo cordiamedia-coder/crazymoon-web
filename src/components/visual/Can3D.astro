@@ -18,37 +18,45 @@ const { lang } = Astro.props;
     widths={[280, 420, 620]}
     sizes="(max-width: 900px) 60vw, 34vw"
   />
+  <span class="can3d__placeholder" aria-hidden="true"></span>
   <div class="can3d__canvas" data-can-canvas aria-hidden="true"></div>
 </div>
+
+<script is:inline>
+  (function () {
+    var root =
+      (document.currentScript && document.currentScript.previousElementSibling) ||
+      document.querySelector('[data-can-3d]');
+    if (!root || !root.matches || !root.matches('[data-can-3d]')) {
+      root = document.querySelector('[data-can-3d]');
+    }
+    if (!root) return;
+    var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var compact = window.matchMedia('(max-width: 640px)').matches;
+    var probe = document.createElement('canvas');
+    var gl = probe.getContext('webgl2') || probe.getContext('webgl');
+    if (gl) {
+      var lose = gl.getExtension('WEBGL_lose_context');
+      if (lose) lose.loseContext();
+    }
+    if (!reduced && !compact && gl) root.classList.add('can3d--pending');
+  })();
+</script>
 
 <script>
   const root = document.querySelector<HTMLElement>('[data-can-3d]');
 
-  if (root) {
-    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    const compact = window.matchMedia('(max-width: 640px)').matches;
-    const probe = document.createElement('canvas');
-    const gl = (probe.getContext('webgl2') || probe.getContext('webgl')) as WebGLRenderingContext | null;
-
-    if (gl) {
-      gl.getExtension('WEBGL_lose_context')?.loseContext();
-    }
-
-    if (!reduced && !compact && gl) {
-      const observer = new IntersectionObserver(
-        (entries) => {
-          if (!entries.some((entry) => entry.isIntersecting)) return;
-          observer.disconnect();
-          import('../../scripts/three/can')
-            .then(({ mountCan }) => {
-              mountCan(root, { lang: root.dataset.lang === 'en' ? 'en' : 'es' });
-            })
-            .catch(() => {});
-        },
-        { rootMargin: '200px 0px' },
-      );
-      observer.observe(root);
-    }
+  if (root && root.classList.contains('can3d--pending')) {
+    const restore = () => root.classList.remove('can3d--pending');
+    import('../../scripts/three/can')
+      .then(({ mountCan }) => {
+        mountCan(root, { lang: root.dataset.lang === 'en' ? 'en' : 'es' });
+        requestAnimationFrame(restore);
+      })
+      .catch(() => restore());
+    window.setTimeout(() => {
+      if (!root.classList.contains('is-3d')) restore();
+    }, 8000);
   }
 </script>
 
@@ -65,7 +73,20 @@ const { lang } = Astro.props;
     width: min(70%, 380px);
     height: auto;
     filter: drop-shadow(0 40px 60px rgb(0 0 0 / 0.65));
-    transition: opacity var(--motion-med) var(--ease);
+    transition: opacity 0.28s var(--ease);
+  }
+
+  .can3d__placeholder {
+    position: absolute;
+    inset: 12% 16%;
+    border-radius: 50%;
+    border: 1px solid rgb(201 162 39 / 0.28);
+    background: radial-gradient(circle at 50% 42%, rgb(201 162 39 / 0.18), transparent 68%);
+    box-shadow: 0 0 90px rgb(201 162 39 / 0.12) inset;
+    opacity: 0;
+    transform: scale(0.94);
+    transition: opacity 0.3s var(--ease), transform 0.5s var(--ease);
+    pointer-events: none;
   }
 
   .can3d__canvas {
@@ -73,7 +94,7 @@ const { lang } = Astro.props;
     inset: 0;
     opacity: 0;
     pointer-events: none;
-    transition: opacity var(--motion-med) var(--ease);
+    transition: opacity 0.45s var(--ease);
   }
 
   .can3d__canvas :global(canvas) {
@@ -82,7 +103,21 @@ const { lang } = Astro.props;
     height: 100%;
   }
 
+  .can3d--pending .can3d__fallback {
+    opacity: 0;
+  }
+
+  .can3d--pending:not(.is-3d) .can3d__placeholder {
+    opacity: 1;
+    transform: scale(1);
+    animation: can3d-breathe 1.8s ease-in-out infinite alternate;
+  }
+
   .can3d.is-3d .can3d__fallback {
+    opacity: 0;
+  }
+
+  .can3d.is-3d .can3d__placeholder {
     opacity: 0;
   }
 
@@ -91,10 +126,24 @@ const { lang } = Astro.props;
     pointer-events: auto;
   }
 
+  @keyframes can3d-breathe {
+    from {
+      box-shadow: 0 0 90px rgb(201 162 39 / 0.1) inset;
+    }
+    to {
+      box-shadow: 0 0 130px rgb(201 162 39 / 0.2) inset;
+    }
+  }
+
   @media (prefers-reduced-motion: reduce) {
     .can3d__fallback,
+    .can3d__placeholder,
     .can3d__canvas {
       transition: none;
+    }
+
+    .can3d__placeholder {
+      animation: none !important;
     }
   }
 </style>
