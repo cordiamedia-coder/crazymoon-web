@@ -1,0 +1,231 @@
+{
+  "campaign": "2026",
+  "baseUrl": "https://crazymoon-web.vercel.app",
+  "formats": {
+    "vertical": { "ratio": "9:16", "width": 1080, "height": 1920, "label": "Vertical 9:16" },
+    "feed": { "ratio": "4:5", "width": 1080, "height": 1350, "label": "Feed 4:5" },
+    "horizontal": { "ratio": "16:9", "width": 1920, "height": 1080, "label": "Horizontal 16:9" }
+  },
+  "spots": [
+    {
+      "id": "hidromiel",
+      "scene": "honey-pour",
+      "duration": 15,
+      "formats": ["vertical", "feed", "horizontal"],
+      "langs": ["es", "en"],
+      "priority": "core",
+      "use": "Reels · TikTok · feed · YouTube",
+      "copy": {
+        "es": {
+          "beats": [
+            ["PRODUCTO HÉROE", "No es cerveza.", "Es hidromiel."],
+            ["11.5% ABV", "Miel de la Huasteca.", "Levadura noruega y paciencia."],
+            ["DULCE · FLORAL", "Pídela en el Tap Room.", "Cholula, Puebla."]
+          ],
+          "cta": "CRAZYMOON.MX/HIDROMIEL"
+        },
+        "en": {
+          "beats": [
+            ["HERO PRODUCT", "Not beer.", "It is mead."],
+            ["11.5% ABV", "Huasteca honey.", "Norwegian yeast and patience."],
+            ["SWEET · FLORAL", "Find it at the Tap Room.", "Cholula, Puebla."]
+          ],
+          "cta": "CRAZYMOON.MX/EN/MEAD"
+        }
+      }
+    },
+    {
+      "id": "taproom",
+      "scene": "taproom-steam",
+      "duration": 15,
+      "formats": ["vertical", "feed"],
+      "langs": ["es", "en"],
+      "priority": "core",
+      "use": "Reels · Stories · feed",
+      "copy": {
+        "es": {
+          "beats": [
+            ["TAP ROOM CHOLULA", "Nos vemos", "bajo la luna."],
+            ["COCINA DE HUMO", "Seis estilos", "en barril."],
+            ["MAR–DOM", "Reserva por WhatsApp.", "Av. Miguel Hidalgo 106 A."]
+          ],
+          "cta": "CRAZYMOON.MX/TAPROOM"
+        },
+        "en": {
+          "beats": [
+            ["CHOLULA TAPROOM", "See you", "under the moon."],
+            ["SMOKE KITCHEN", "Six beers", "on tap."],
+            ["TUE–SUN", "Book on WhatsApp.", "Av. Miguel Hidalgo 106 A."]
+          ],
+          "cta": "CRAZYMOON.MX/EN/TAPROOM"
+        }
+      }
+    },
+    {
+      "id": "socios",
+      "scene": "export-globe",
+      "duration": 15,
+      "formats": ["vertical", "horizontal"],
+      "langs": ["es", "en"],
+      "priority": "growth",
+      "use": "LinkedIn · WhatsApp · YouTube",
+      "copy": {
+        "es": {
+          "beats": [
+            ["SOCIOS", "100+ bares", "ya lo hacen."],
+            ["DISTRIBUCIÓN", "Lleva Crazy Moon", "a tu carta."],
+            ["LATA · BARRIL · MAQUILA", "Hablemos.", "crazymoon.mx/socios"]
+          ],
+          "cta": "CRAZYMOON.MX/SOCIOS"
+        },
+        "en": {
+          "beats": [
+            ["PARTNERS", "100+ bars", "already do."],
+            ["DISTRIBUTION", "Put Crazy Moon", "on your list."],
+            ["CAN · KEG · CONTRACT", "Let’s talk.", "crazymoon.mx/en/partners"]
+          ],
+          "cta": "CRAZYMOON.MX/EN/PARTNERS"
+        }
+      }
+    },
+    {
+      "id": "manifiesto",
+      "scene": "moon-marquee",
+      "duration": 30,
+      "formats": ["horizontal", "vertical"],
+      "langs": ["es", "en"],
+      "priority": "core",
+      "use": "YouTube · sitio · reels",
+      "copy": {
+        "es": {
+          "beats": [
+            ["DESDE 2017", "Nos dijeron", "que era una locura."],
+            ["LO HICIMOS TODO", "Abrimos otro tap room.", "Hicimos hidromiel. Ganamos premios."],
+            ["CHOLULA · MÉXICO", "La vida sabe mejor", "bajo Crazy Moon."]
+          ],
+          "cta": "CRAZYMOON.MX"
+        },
+        "en": {
+          "beats": [
+            ["SINCE 2017", "They called us", "crazy."],
+            ["WE DID IT ALL", "We opened another taproom.", "We made mead. We won awards."],
+            ["CHOLULA · MEXICO", "Life tastes better", "under Crazy Moon."]
+          ],
+          "cta": "CRAZYMOON.MX"
+        }
+      }
+    }
+  ],
+  "posters": [
+    {
+      "id": "munich-helles",
+      "kind": "product",
+      "beer": "munich-helles",
+      "formats": ["feed"],
+      "langs": ["es"],
+      "priority": "core",
+      "use": "Feed / impresión"
+    },
+    {
+      "id": "honey-blonde",
+      "kind": "product",
+      "beer": "honey-blonde",
+      "formats": ["feed"],
+      "langs": ["es"],
+      "priority": "core",
+      "use": "Feed / impresión"
+    },
+    {
+      "id": "dry-irish-stout",
+      "kind": "product",
+      "beer": "dry-irish-stout",
+      "formats": ["feed"],
+      "langs": ["es"],
+      "priority": "core",
+      "use": "Feed / impresión"
+    },
+    {
+      "id": "apa-rye",
+      "kind": "product",
+      "beer": "apa-rye",
+      "formats": ["feed"],
+      "langs": ["es"],
+      "priority": "core",
+      "use": "Feed / impresión"
+    },
+    {
+      "id": "neipa",
+      "kind": "product",
+      "beer": "neipa",
+      "formats": ["feed"],
+      "langs": ["es"],
+      "priority": "core",
+      "use": "Feed / impresión"
+    },
+    {
+      "id": "hidromiel",
+      "kind": "product",
+      "beer": "hidromiel",
+      "formats": ["feed"],
+      "langs": ["es"],
+      "priority": "core",
+      "use": "Feed / impresión"
+    },
+    {
+      "id": "hidromiel-temporada",
+      "kind": "campaign",
+      "theme": "hidromiel",
+      "formats": ["feed", "vertical"],
+      "langs": ["es", "en"],
+      "priority": "growth",
+      "use": "Temporada / regalo / stories",
+      "qr": false,
+      "copy": {
+        "es": {
+          "eyebrow": "TEMPORADA · HIDROMIEL",
+          "headline": "Oro de la Huasteca.",
+          "subline": "No es cerveza. Es hidromiel.",
+          "note": "Miel multifloral · levadura noruega · 11.5% ABV",
+          "cta": "Pídelo por WhatsApp",
+          "ctaUrl": "https://crazymoon-web.vercel.app/hidromiel/?utm_source=poster&utm_medium=print&utm_campaign=hidromiel-2026"
+        },
+        "en": {
+          "eyebrow": "SEASON · MEAD",
+          "headline": "Gold from the Huasteca.",
+          "subline": "Not beer. Mead.",
+          "note": "Multi-flower honey · Norwegian yeast · 11.5% ABV",
+          "cta": "Order on WhatsApp",
+          "ctaUrl": "https://crazymoon-web.vercel.app/en/mead/?utm_source=poster&utm_medium=print&utm_campaign=hidromiel-2026"
+        }
+      }
+    },
+    {
+      "id": "socios-b2b",
+      "kind": "campaign",
+      "theme": "socios",
+      "formats": ["feed", "vertical"],
+      "langs": ["es", "en"],
+      "priority": "growth",
+      "use": "Kit distribuidor / LinkedIn / impresión",
+      "qr": true,
+      "copy": {
+        "es": {
+          "eyebrow": "SOCIOS COMERCIALES",
+          "headline": "100+ bares ya lo hacen.",
+          "subline": "Tu carta necesita una luna.",
+          "note": "Lata · barril · maquila · exportación",
+          "cta": "Escanea y hablemos",
+          "ctaUrl": "https://crazymoon-web.vercel.app/socios/?utm_source=poster&utm_medium=print&utm_campaign=socios-2026"
+        },
+        "en": {
+          "eyebrow": "BUSINESS PARTNERS",
+          "headline": "100+ bars already do.",
+          "subline": "Your list needs a moon.",
+          "note": "Cans · kegs · contract brewing · export",
+          "cta": "Scan and let’s talk",
+          "ctaUrl": "https://crazymoon-web.vercel.app/en/partners/?utm_source=poster&utm_medium=print&utm_campaign=socios-2026"
+        }
+      }
+    }
+  ]
+}

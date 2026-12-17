@@ -70,17 +70,14 @@
 
 ## Entregables renderizados
 
+El manifiesto `src/data/campaign.json` define las piezas y `public/media/index.json` es el índice generado (archivo, dimensiones, duración, idioma, uso y CTA). Comandos y filtros en `docs/campaign-ops.md`.
+
 | Archivo | Formato | Uso |
 |---|---|---|
-| `public/media/spots/hidromiel-es.mp4` | 1080×1920, 15 s | Reels / TikTok |
-| `public/media/spots/hidromiel-en.mp4` | 1080×1920, 15 s | Reels EN |
-| `public/media/spots/taproom-es.mp4` | 1080×1920, 15 s | Reels / Stories |
-| `public/media/spots/taproom-en.mp4` | 1080×1920, 15 s | Reels EN |
-| `public/media/spots/socios-es.mp4` | 1080×1920, 15 s | LinkedIn / WhatsApp |
-| `public/media/spots/socios-en.mp4` | 1080×1920, 15 s | Export / LinkedIn |
-| `public/media/spots/manifiesto-es.mp4` | 1920×1080, 30 s | YouTube / sitio |
-| `public/media/spots/manifiesto-en.mp4` | 1920×1080, 30 s | YouTube EN |
-| `public/media/posters/<slug>.jpg` | 1080×1350 | Feed / impresión |
+| `public/media/spots/<id>-<lang>-<format>.mp4` | 1080×1920 / 1080×1350 / 1920×1080 | 18 spots: hidromiel (vertical, feed, horizontal), taproom (vertical, feed), socios (vertical, horizontal), manifiesto (horizontal, vertical); ES/EN |
+| `public/media/posters/<slug>.jpg` | 1080×1350 | 6 posters de producto (ES) |
+| `public/media/posters/hidromiel-temporada-<lang>-<format>.jpg` | 1080×1350 / 1080×1920 | Hidromiel de temporada, ES/EN, feed y vertical |
+| `public/media/posters/socios-b2b-<lang>-<format>.jpg` | 1080×1350 / 1080×1920 | B2B con QR y URL con UTM, ES/EN, feed y vertical |
 
 Los spots no llevan audio: se reproducen silenciados en social y el sitio usa escenas en vivo. Si se necesita audio, se agrega una cama musical con licencia y se re-muxea sin tocar los frames.
 

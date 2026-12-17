@@ -162,6 +162,17 @@ const t = {
       window.gtag?.('event', name, params);
     };
     const loadedAt = performance.now();
+    const searchParams = new URLSearchParams(window.location.search);
+    const utm = {
+      utmSource: (searchParams.get('utm_source') ?? '').slice(0, 100),
+      utmMedium: (searchParams.get('utm_medium') ?? '').slice(0, 100),
+      utmCampaign: (searchParams.get('utm_campaign') ?? '').slice(0, 100),
+    };
+    const utmTrack = {
+      utm_source: utm.utmSource || undefined,
+      utm_medium: utm.utmMedium || undefined,
+      utm_campaign: utm.utmCampaign || undefined,
+    };
     let started = false;
     let sending = false;
 
@@ -176,7 +187,7 @@ const t = {
       () => {
         if (started) return;
         started = true;
-        track('b2b_form_start');
+        track('b2b_form_start', utmTrack);
       },
       { once: true },
     );
@@ -205,6 +216,7 @@ const t = {
         consent: data.get('consent') === 'on',
         website: data.get('website') || '',
         elapsedMs: Math.round(performance.now() - loadedAt),
+        ...utm,
       };
       if (elapsed) elapsed.value = String(payload.elapsedMs);
 
@@ -223,17 +235,17 @@ const t = {
           result = await response.json();
         } catch {}
         if (response.ok && result.ok) {
-          track('b2b_form_submit');
+          track('b2b_form_submit', utmTrack);
           setStatus(labels.success, 'ok');
           form.reset();
         } else {
           const code = result.error ?? (response.status === 429 ? 'RATE_LIMITED' : 'SEND_FAILED');
           setStatus(code === 'RATE_LIMITED' ? labels.rate : code === 'VALIDATION' ? labels.validation : labels.failed, 'error');
-          track('b2b_form_error', { code });
+          track('b2b_form_error', { code, ...utmTrack });
         }
       } catch {
         setStatus(labels.failed, 'error');
-        track('b2b_form_error', { code: 'NETWORK' });
+        track('b2b_form_error', { code: 'NETWORK', ...utmTrack });
       } finally {
         sending = false;
         if (submit) submit.disabled = false;

@@ -1,6 +1,7 @@
 import { readFileSync, existsSync } from 'node:fs';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { CAMPAIGN, validateCampaign } from './lib/campaign.mjs';
 
 const ROOT = fileURLToPath(new URL('..', import.meta.url));
 const read = (file) => JSON.parse(readFileSync(join(ROOT, 'src/data', file), 'utf8'));
@@ -10,6 +11,7 @@ const beers = read('beers.json');
 const menu = read('menu.json');
 const pages = read('pages.json');
 const ui = read('ui.json');
+const landings = read('landings.json');
 
 const requiredSlugs = [
   'munich-helles',
@@ -53,7 +55,7 @@ for (const section of menu) {
   }
 }
 
-const pageKeys = ['home', 'beers', 'taproom', 'menu', 'club', 'partners', 'about', 'contact', 'privacy'];
+const pageKeys = ['home', 'beers', 'taproom', 'menu', 'club', 'partners', 'about', 'contact', 'privacy', 'hidromiel'];
 for (const key of pageKeys) {
   const page = pages[key];
   if (!page) {
@@ -68,9 +70,22 @@ for (const key of pageKeys) {
   }
 }
 
-for (const key of ['beers', 'taproom', 'menu', 'club', 'partners', 'about']) {
+for (const key of ['beers', 'hidromiel', 'taproom', 'menu', 'club', 'partners', 'about']) {
   if (!ui.nav?.[key]?.es || !ui.nav?.[key]?.en) errors.push(`ui.nav: missing ${key}`);
 }
+for (const key of ['eyebrow', 'intro', 'b2b', 'detailLabel']) {
+  if (!landings.hidromiel?.[key]) errors.push(`landings.hidromiel: missing ${key}`);
+}
+if (!Array.isArray(landings.hidromiel?.proof) || landings.hidromiel.proof.length !== 3) {
+  errors.push('landings.hidromiel: expected 3 proof items');
+}
+if (!Array.isArray(landings.hidromiel?.occasions) || landings.hidromiel.occasions.length !== 4) {
+  errors.push('landings.hidromiel: expected 4 occasions');
+}
+if (!Array.isArray(landings.hidromiel?.process) || landings.hidromiel.process.length !== 3) {
+  errors.push('landings.hidromiel: expected 3 process steps');
+}
+errors.push(...validateCampaign(CAMPAIGN));
 for (const section of ['footer', 'age', 'misc']) {
   if (!ui[section]) errors.push(`ui: missing ${section}`);
 }

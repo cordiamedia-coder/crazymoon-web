@@ -1,9 +1,12 @@
-import { readFileSync, mkdirSync } from 'node:fs';
+import { readFileSync, mkdirSync, existsSync } from 'node:fs';
 import { join } from 'node:path';
 import { chromium } from 'playwright-core';
 import { BASE, ROOT, launchOptions, startPreview, stopPreview } from './lib/runtime.mjs';
+import { CAMPAIGN, spotDeliverables, posterDeliverables } from './lib/campaign.mjs';
 
 const beers = JSON.parse(readFileSync(join(ROOT, 'src/data/beers.json'), 'utf8'));
+const spotDeliverableList = spotDeliverables(CAMPAIGN);
+const posterDeliverableList = posterDeliverables(CAMPAIGN);
 const routes = [
   '/',
   '/cervezas/',
@@ -23,12 +26,13 @@ const routes = [
   '/en/contact/',
   '/aviso-de-privacidad/',
   '/en/privacy/',
+  '/hidromiel/',
+  '/en/mead/',
   ...beers.map((beer) => `/cervezas/${beer.slug}/`),
   ...beers.map((beer) => `/en/beers/${beer.slug}/`),
 ];
-const spots = ['hidromiel', 'taproom', 'socios', 'manifiesto'];
-const renderRoutes = spots.flatMap((spot) => [`/render/${spot}/es/`, `/render/${spot}/en/`]);
-const posterRoutes = beers.map((beer) => `/render/poster/${beer.slug}/`);
+const renderRoutes = spotDeliverableList.map((item) => item.sourceUrl);
+const posterRoutes = posterDeliverableList.map((item) => item.sourceUrl);
 const shotsDir = '/tmp/cm-shots';
 mkdirSync(shotsDir, { recursive: true });
 
@@ -50,6 +54,21 @@ async function newContext(viewport = { width: 1440, height: 900 }, options = {})
 }
 
 try {
+  const mediaFiles = [...spotDeliverableList, ...posterDeliverableList];
+  for (const item of mediaFiles) {
+    if (!existsSync(join(ROOT, 'dist', item.file))) fail(`campaign asset missing: ${item.file}`);
+  }
+  const indexFile = join(ROOT, 'dist/media/index.json');
+  if (!existsSync(indexFile)) {
+    fail('campaign index missing: dist/media/index.json');
+  } else {
+    const indexData = JSON.parse(readFileSync(indexFile, 'utf8'));
+    if (indexData.spots?.length !== spotDeliverableList.length || indexData.posters?.length !== posterDeliverableList.length) {
+      fail('campaign index counts do not match manifest');
+    }
+  }
+  ok(`${mediaFiles.length} campaign assets and index present`);
+
   const context = await newContext();
   const consoleErrors = [];
   const page = await context.newPage();
@@ -107,18 +126,31 @@ try {
     .getAttribute('href');
   if (!meadWa?.startsWith('https://wa.me/522222619290?text=')) fail(`mead WhatsApp CTA href: ${meadWa}`);
 
+  for (const route of ['/hidromiel/', '/en/mead/']) {
+    await page.goto(origin + BASE + route, { waitUntil: 'networkidle' });
+    if ((await page.locator('a[data-ga-event="cta_whatsapp_click"][data-ga-audience="hidromiel"]').count()) === 0) {
+      fail(`${route}: landing WhatsApp CTA missing`);
+    }
+    if ((await page.locator('.mead-hero__actions a.link-arrow').count()) !== 1) {
+      fail(`${route}: product detail link missing`);
+    }
+  }
+
   for (const route of ['/socios/', '/en/partners/']) {
     await page.goto(origin + BASE + route, { waitUntil: 'networkidle' });
     if ((await page.locator('[data-b2b-form]').count()) !== 1) fail(`${route}: B2B form missing`);
     if ((await page.locator('a[data-ga-event="cta_whatsapp_click"][data-ga-audience="b2b"]').count()) === 0) {
       fail(`${route}: B2B WhatsApp CTA missing`);
     }
+    if ((await page.locator('.kit-link').count()) < 4) fail(`${route}: distributor kit missing`);
   }
 
   await page.route('**/api/b2b-lead', (route) =>
     route.fulfill({ status: 502, contentType: 'application/json', body: '{"ok":false,"error":"SEND_FAILED"}' }),
   );
-  await page.goto(origin + BASE + '/socios/', { waitUntil: 'networkidle' });
+  await page.goto(origin + BASE + '/socios/?utm_source=qa&utm_medium=test&utm_campaign=socios-qa', {
+    waitUntil: 'networkidle',
+  });
   const form = page.locator('[data-b2b-form]');
   await form.locator('input[name="name"]').fill('Ana López');
   await form.locator('input[name="company"]').fill('Hotel Luna');
@@ -133,9 +165,11 @@ try {
     fail('B2B form: error state not shown');
   }
   await page.unroute('**/api/b2b-lead');
-  await page.route('**/api/b2b-lead', (route) =>
-    route.fulfill({ status: 200, contentType: 'application/json', body: '{"ok":true}' }),
-  );
+  let leadBodies = [];
+  await page.route('**/api/b2b-lead', (route) => {
+    leadBodies.push(route.request().postDataJSON());
+    return route.fulfill({ status: 200, contentType: 'application/json', body: '{"ok":true}' });
+  });
   await form.locator('button[type="submit"]').click();
   await page.waitForSelector('[data-form-status][data-state="ok"]', { timeout: 5000 }).catch(() => {});
   if ((await form.locator('[data-form-status]').getAttribute('data-state')) !== 'ok') {
@@ -143,8 +177,16 @@ try {
   }
   const formReset = await form.locator('input[name="name"]').inputValue();
   if (formReset !== '') fail('B2B form: not reset after success');
+  if (leadBodies.length !== 1) {
+    fail('B2B form: lead not sent');
+  } else {
+    const body = leadBodies[0];
+    if (body.utmSource !== 'qa' || body.utmMedium !== 'test' || body.utmCampaign !== 'socios-qa') {
+      fail(`B2B form: UTM not forwarded (${JSON.stringify(body)})`);
+    }
+  }
   await page.unroute('**/api/b2b-lead');
-  ok('conversion CTAs and B2B form states');
+  ok('conversion CTAs, distributor kit and B2B form states with UTM');
 
   // 3D can + visual pieces
   await page.goto(origin + BASE + '/', { waitUntil: 'networkidle' });
@@ -290,6 +332,7 @@ try {
     ['/', 'qa-home'],
     ['/menu/', 'qa-menu'],
     ['/socios/', 'qa-partners'],
+    ['/hidromiel/', 'qa-hidromiel'],
     ['/club-lunatico/', 'qa-club'],
   ]) {
     const shot = await (await newContext()).newPage();
@@ -315,4 +358,4 @@ if (failures.length) {
   console.error(`\nQA FAILED: ${failures.length} issue(s)`);
   process.exit(1);
 }
-console.log(`\nQA PASS — ${routes.length} content routes, ${renderRoutes.length} spots, ${posterRoutes.length} posters`);
+console.log(`\nQA PASS — ${routes.length} content routes, ${renderRoutes.length} render spots, ${posterRoutes.length} poster renders`);

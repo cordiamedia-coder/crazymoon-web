@@ -1,0 +1,289 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from '../components/PageHero.astro';
+import Can3D from '../components/visual/Can3D.astro';
+import CircleText from '../components/visual/CircleText.astro';
+import SplitText from '../components/visual/SplitText.astro';
+import WhatsAppCta from '../components/conversion/WhatsAppCta.astro';
+import { pages, beerBySlug } from '../data/content';
+import landings from '../data/landings.json';
+import { routes, beerPath, type Lang } from '../lib/i18n';
+import { withBase } from '../lib/paths';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const p = pages.hidromiel;
+const l = landings.hidromiel;
+const beer = beerBySlug('hidromiel')!;
+---
+
+<BaseLayout lang={lang} page="hidromiel" title={p.title[lang]} description={p.description[lang]}>
+  <PageHero
+    eyebrow={l.eyebrow[lang]}
+    title={p.h1[lang]}
+    lede={p.lede[lang]}
+    scene="honey-pour"
+    poster="/og/crazymoon.jpg"
+  />
+
+  <section class="section mead-hero">
+    <div class="container mead-hero__inner">
+      <div class="mead-hero__copy">
+        <p class="eyebrow">{lang === 'es' ? 'Hidromiel Crazy Moon' : 'Crazy Moon mead'}</p>
+        <SplitText as="h2" text={l.eyebrow[lang]} />
+        <p class="lede">{l.intro[lang]}</p>
+        <div class="mead-hero__proof">
+          {l.proof.map((item) => (
+            <div>
+              <strong>{item.value}</strong>
+              <span class="mono">{item.label[lang]}</span>
+            </div>
+          ))}
+        </div>
+        <div class="mead-hero__actions">
+          <WhatsAppCta
+            lang={lang}
+            context="pedido"
+            source="landing-hidromiel"
+            variant="btn--primary"
+            label={lang === 'es' ? 'Pídelo por WhatsApp' : 'Order on WhatsApp'}
+          />
+          <a class="link-arrow" href={withBase(beerPath(beer.slug, lang))}>{l.detailLabel[lang]}</a>
+        </div>
+      </div>
+      <div class="mead-hero__media">
+        <Can3D lang={lang} />
+        <CircleText
+          class="mead-hero__circle"
+          text={lang === 'es' ? 'HIDROMIEL · ORO DE LA HUASTECA · 11.5% ABV · ' : 'MEAD · GOLD FROM THE HUASTECA · 11.5% ABV · '}
+        />
+      </div>
+    </div>
+  </section>
+
+  <section class="section mead-occasions">
+    <div class="container">
+      <div class="mead-head">
+        <p class="eyebrow">{lang === 'es' ? 'Cuatro momentos' : 'Four moments'}</p>
+        <h2>{lang === 'es' ? '¿Cuándo se abre una hidromiel?' : 'When does a mead come out?'}</h2>
+      </div>
+      <div class="occasions">
+        {l.occasions.map((item, index) => (
+          <article>
+            <span class="mono">0{index + 1}</span>
+            <h3>{item.title[lang]}</h3>
+            <p>{item.body[lang]}</p>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="mead-process">
+    <div class="container">
+      <div class="mead-head">
+        <p class="eyebrow">{lang === 'es' ? 'Tres ingredientes' : 'Three ingredients'}</p>
+        <h2>{lang === 'es' ? 'Miel, levadura y paciencia.' : 'Honey, yeast and patience.'}</h2>
+      </div>
+      <div class="process">
+        {l.process.map((item) => (
+          <article>
+            <span class="mono">{item.step}</span>
+            <h3>{item.title[lang]}</h3>
+            <p>{item.body[lang]}</p>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section mead-b2b">
+    <div class="container mead-b2b__inner">
+      <div>
+        <p class="eyebrow">{l.b2b.eyebrow[lang]}</p>
+        <h2>{l.b2b.title[lang]}</h2>
+        <p class="lede">{l.b2b.body[lang]}</p>
+      </div>
+      <div class="mead-b2b__actions">
+        <WhatsAppCta lang={lang} context="b2b" source="landing-hidromiel-b2b" variant="btn--primary" />
+        <a class="link-arrow" href={withBase(routes.partners[lang])}>
+          {lang === 'es' ? 'Conoce el programa de socios' : 'See the partner program'}
+        </a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .mead-hero__inner {
+    display: grid;
+    grid-template-columns: 1.05fr 0.95fr;
+    gap: clamp(32px, 6vw, 96px);
+    align-items: center;
+  }
+
+  .mead-hero__copy {
+    display: grid;
+    gap: var(--space-5);
+    align-content: start;
+  }
+
+  .mead-hero__copy h2 {
+    font-size: var(--step-4);
+    line-height: 0.95;
+  }
+
+  .mead-hero__proof {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: var(--space-4);
+    padding-top: var(--space-5);
+    border-top: 1px solid var(--line);
+  }
+
+  .mead-hero__proof div {
+    display: grid;
+    gap: var(--space-2);
+  }
+
+  .mead-hero__proof strong {
+    font-family: var(--font-display);
+    font-size: var(--step-2);
+    font-weight: 500;
+    line-height: 1;
+  }
+
+  .mead-hero__proof .mono {
+    color: var(--muted);
+    font-size: 0.62rem;
+    line-height: 1.4;
+  }
+
+  .mead-hero__actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-4);
+  }
+
+  .mead-hero__media {
+    position: relative;
+    display: grid;
+    place-items: center;
+  }
+
+  :global(.mead-hero__circle) {
+    position: absolute;
+    top: 2%;
+    right: 0;
+    color: var(--brass);
+    pointer-events: none;
+  }
+
+  .mead-head {
+    margin-bottom: clamp(28px, 4vw, 48px);
+  }
+
+  .mead-head h2 {
+    margin-top: var(--space-3);
+    max-width: 18ch;
+  }
+
+  .occasions {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1px;
+    background: var(--line);
+    border: 1px solid var(--line);
+  }
+
+  .occasions article,
+  .process article {
+    display: grid;
+    gap: var(--space-3);
+    align-content: start;
+    padding: clamp(22px, 3vw, 36px);
+    background: var(--surface);
+  }
+
+  .occasions .mono,
+  .process .mono {
+    color: var(--brass);
+    font-size: 0.62rem;
+  }
+
+  .occasions h3,
+  .process h3 {
+    font-size: var(--step-1);
+  }
+
+  .occasions p,
+  .process p {
+    color: var(--muted);
+    font-size: 0.92rem;
+  }
+
+  .mead-process {
+    padding-block: clamp(56px, 8vw, 112px);
+    border-block: 1px solid var(--line);
+    background: var(--surface);
+  }
+
+  .process {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1px;
+    background: var(--line);
+    border: 1px solid var(--line);
+  }
+
+  .mead-b2b__inner {
+    display: grid;
+    grid-template-columns: 1.1fr 0.9fr;
+    gap: clamp(32px, 6vw, 96px);
+    align-items: center;
+    padding: clamp(28px, 5vw, 64px);
+    border: 1px solid var(--line-strong);
+    background: var(--surface);
+  }
+
+  .mead-b2b h2 {
+    margin-block: var(--space-3) var(--space-4);
+    max-width: 16ch;
+  }
+
+  .mead-b2b__actions {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--space-4);
+  }
+
+  @media (max-width: 900px) {
+    .mead-hero__inner,
+    .mead-b2b__inner {
+      grid-template-columns: 1fr;
+    }
+
+    .occasions {
+      grid-template-columns: 1fr 1fr;
+    }
+
+    .process {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  @media (max-width: 640px) {
+    .occasions {
+      grid-template-columns: 1fr;
+    }
+
+    :global(.mead-hero__circle) {
+      display: none;
+    }
+  }
+</style>

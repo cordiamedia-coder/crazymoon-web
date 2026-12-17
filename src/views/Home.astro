@@ -13,7 +13,7 @@ import SplitText from '../components/visual/SplitText.astro';
 import { beers, pages, ui } from '../data/content';
 import { site } from '../data/site';
 import { withBase, absolute } from '../lib/paths';
-import { routes, beerPath, type Lang } from '../lib/i18n';
+import { routes, type Lang } from '../lib/i18n';
 import astroGuitar from '../assets/astro/astro-guitar.png';
 import astroKeg from '../assets/astro/astro-keg.png';
 import taproomPhoto from '../assets/photos/taproom-1.jpg';
@@ -25,7 +25,6 @@ interface Props {
 const { lang } = Astro.props;
 const page = 'home' as const;
 const p = pages.home;
-const hidromielBeer = beers.find((beer) => beer.slug === 'hidromiel')!;
 
 const website = {
   '@context': 'https://schema.org',
@@ -120,7 +119,7 @@ const website = {
           <div><span class="mono">{lang === 'es' ? 'Levadura' : 'Yeast'}</span><strong>{lang === 'es' ? 'Noruega' : 'Norwegian'}</strong></div>
         </div>
         <div class="hidro__actions">
-          <a class="btn btn--primary" href={withBase(beerPath(hidromielBeer.slug, lang))}>{ui.cta.hidromiel[lang]}</a>
+          <a class="btn btn--primary" href={withBase(routes.hidromiel[lang])}>{ui.cta.hidromiel[lang]}</a>
           <WhatsAppCta
             lang={lang}
             context="pedido"

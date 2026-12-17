@@ -6,6 +6,8 @@ import { site } from '../data/site';
 import WhatsAppCta from '../components/conversion/WhatsAppCta.astro';
 import B2bForm from '../components/conversion/B2bForm.astro';
 import type { Lang } from '../lib/i18n';
+import { withBase } from '../lib/paths';
+import { posterFile, spotFile } from '../lib/campaign';
 
 interface Props {
   lang: Lang;
@@ -30,6 +32,34 @@ const segments = [
   {
     es: ['Distribuidores y exportación', 'Cobertura regional y mercados internacionales.'],
     en: ['Distributors & export', 'Regional coverage and international markets.'],
+  },
+];
+
+const kit = [
+  {
+    href: posterFile('socios-b2b', lang, 'feed'),
+    es: 'One-pager B2B · feed',
+    en: 'B2B one-pager · feed',
+  },
+  {
+    href: posterFile('hidromiel-temporada', lang, 'feed'),
+    es: 'Poster de hidromiel · feed',
+    en: 'Mead poster · feed',
+  },
+  {
+    href: spotFile('socios', lang, 'vertical'),
+    es: 'Spot B2B · vertical',
+    en: 'B2B spot · vertical',
+  },
+  {
+    href: spotFile('socios', lang, 'horizontal'),
+    es: 'Spot B2B · horizontal',
+    en: 'B2B spot · horizontal',
+  },
+  {
+    href: '/media/index.json',
+    es: 'Índice de entregables',
+    en: 'Deliverables index',
   },
 ];
 
@@ -118,6 +148,32 @@ const maquila = [
         <li>{lang === 'es' ? 'Pago 50% al inicio y 50% al completar el envasado.' : '50% upfront and 50% when packaging is complete.'}</li>
         <li>{lang === 'es' ? 'Producto resguardado 7 días después del envasado; después corre por cuenta del propietario.' : 'Product held 7 days after packaging; after that it is at the owner’s risk.'}</li>
         <li>{lang === 'es' ? 'Formatos: lata y barril. Sin botella por razones de calidad, ambiente y logística.' : 'Formats: cans and kegs. No bottles for quality, environmental and logistics reasons.'}</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="section kit">
+    <div class="container">
+      <div class="partners-head">
+        <p class="eyebrow">{lang === 'es' ? 'Kit de distribuidor' : 'Distributor kit'}</p>
+        <h2>{lang === 'es' ? 'Piezas listas para compartir.' : 'Assets ready to share.'}</h2>
+      </div>
+      <ul class="kit-list">
+        {kit.map((item) => (
+          <li>
+            <a
+              class="kit-link"
+              href={withBase(item.href)}
+              download
+              data-ga-event="campaign_asset_download"
+              data-ga-source="kit-distribuidor"
+              data-ga-lang={lang}
+            >
+              <span>{item[lang]}</span>
+              <span class="mono" aria-hidden="true">↓</span>
+            </a>
+          </li>
+        ))}
       </ul>
     </div>
   </section>
@@ -284,6 +340,43 @@ const maquila = [
     border-top: 1px solid var(--line);
   }
 
+  .kit {
+    padding-top: 0;
+  }
+
+  .kit-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1px;
+    background: var(--line);
+    border: 1px solid var(--line);
+  }
+
+  .kit-link {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-4);
+    min-height: 64px;
+    padding: var(--space-4) var(--space-5);
+    background: var(--surface);
+    color: var(--bone);
+    text-decoration: none;
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    transition: background var(--motion-fast) var(--ease), color var(--motion-fast) var(--ease);
+  }
+
+  .kit-link:hover {
+    background: var(--surface-2);
+    color: var(--brass);
+  }
+
   .partners-cta__inner {
     display: grid;
     grid-template-columns: 1.05fr 0.95fr;
@@ -317,10 +410,15 @@ const maquila = [
     .maquila {
       grid-template-columns: 1fr;
     }
+
+    .kit-list {
+      grid-template-columns: 1fr 1fr;
+    }
   }
 
   @media (max-width: 560px) {
-    .segments {
+    .segments,
+    .kit-list {
       grid-template-columns: 1fr;
     }
   }

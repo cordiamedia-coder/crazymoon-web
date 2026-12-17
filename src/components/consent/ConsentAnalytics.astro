@@ -111,11 +111,18 @@ const t = {
         document.addEventListener('click', function (event) {
           var target = event.target && event.target.closest ? event.target.closest('[data-ga-event]') : null;
           if (!target || readChoice() !== 'granted' || typeof window.gtag !== 'function') return;
+          var params = new URLSearchParams(window.location.search);
+          var utmSource = params.get('utm_source');
+          var utmMedium = params.get('utm_medium');
+          var utmCampaign = params.get('utm_campaign');
           window.gtag('event', target.getAttribute('data-ga-event'), {
             audience: target.getAttribute('data-ga-audience') || undefined,
             source: target.getAttribute('data-ga-source') || undefined,
             lang: target.getAttribute('data-ga-lang') || undefined,
             page: window.location.pathname,
+            utm_source: utmSource || undefined,
+            utm_medium: utmMedium || undefined,
+            utm_campaign: utmCampaign || undefined,
           });
         });
       })();

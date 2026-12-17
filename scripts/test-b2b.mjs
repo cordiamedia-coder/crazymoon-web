@@ -14,6 +14,9 @@ const valid = {
   consent: true,
   website: '',
   elapsedMs: 5000,
+  utmSource: 'linkedin',
+  utmMedium: 'social',
+  utmCampaign: 'socios-2026',
 };
 
 test('accepts a complete lead and normalizes fields', () => {
@@ -54,5 +57,20 @@ test('builds an email with escaped values and reply-to data', () => {
   assert.doesNotMatch(email.html, /<script>alert/);
   assert.match(email.html, /Línea 1<br>Línea 2/);
   assert.match(email.text, /Correo: ana@example.com/);
+  assert.match(email.text, /Origen \(UTM\): linkedin \/ social \/ socios-2026/);
   assert.equal(escapeHtml(`"'&<>`), '&quot;&#39;&amp;&lt;&gt;');
+});
+
+test('accepts optional campaign UTMs and rejects invalid ones', () => {
+  const accepted = validateLead({ ...valid, utmSource: '', utmMedium: '', utmCampaign: '' });
+  assert.equal(accepted.ok, true);
+  assert.equal(accepted.data.utmSource, '');
+  assert.match(buildLeadEmail(accepted.data).text, /Origen \(UTM\): —/);
+
+  const tooLong = validateLead({ ...valid, utmSource: 'x'.repeat(101) });
+  assert.equal(tooLong.ok, false);
+  assert.ok(tooLong.errors.some((error) => error.includes('Campaign parameters')));
+
+  const control = validateLead({ ...valid, utmCampaign: 'bad\nline' });
+  assert.equal(control.ok, false);
 });

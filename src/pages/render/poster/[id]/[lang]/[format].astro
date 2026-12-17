@@ -1,0 +1,478 @@
+---
+import '@fontsource-variable/fraunces';
+import '@fontsource-variable/space-grotesk';
+import '@fontsource/jetbrains-mono/400.css';
+import '../../../../../theme/tokens.css';
+import { Image } from 'astro:assets';
+import QRCode from 'qrcode';
+import campaign from '../../../../../data/campaign.json';
+import { beerBySlug, beerImage } from '../../../../../data/content';
+
+export function getStaticPaths() {
+  const paths = [];
+  for (const poster of campaign.posters) {
+    for (const lang of poster.langs) {
+      for (const format of poster.formats) {
+        paths.push({ params: { id: poster.id, lang, format }, props: { id: poster.id, lang, format } });
+      }
+    }
+  }
+  return paths;
+}
+
+const { id, lang, format } = Astro.props as { id: string; lang: 'es' | 'en'; format: string };
+const piece = campaign.posters.find((item) => item.id === id);
+const cfg = campaign.formats[format as keyof typeof campaign.formats];
+if (!piece || !cfg) throw new Error(`Unknown poster piece: ${id}/${lang}/${format}`);
+const tallFormat = format === 'vertical';
+
+const beer = piece.kind === 'product' ? beerBySlug(piece.beer!) : undefined;
+if (piece.kind === 'product' && !beer) throw new Error(`Unknown beer for poster ${id}`);
+const spec = beer
+  ? [beer.abv === null ? null : `${beer.abv}% ABV`, beer.ibu === null ? null : `${beer.ibu} IBU`]
+      .filter(Boolean)
+      .join(' · ')
+  : '';
+
+const copy = piece.kind === 'campaign' && piece.copy ? piece.copy[lang] : null;
+const qrSvg =
+  piece.kind === 'campaign' && piece.qr && copy
+    ? await QRCode.toString(copy.ctaUrl, {
+        type: 'svg',
+        margin: 0,
+        width: 260,
+        color: { dark: '#07060b', light: '#f3e8d7' },
+      })
+    : null;
+const urlLabel = copy ? `${new URL(copy.ctaUrl).host}${new URL(copy.ctaUrl).pathname}` : '';
+const hidromielBeer = beerBySlug('hidromiel')!;
+---
+
+<!doctype html>
+<html lang={lang}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex, nofollow" />
+    <link rel="icon" href="data:," />
+    <title>Poster {id}-{lang}-{format}</title>
+    <style is:inline>
+      * { box-sizing: border-box; }
+      html, body { margin: 0; padding: 0; width: 100%; height: 100%; background: #07060b; }
+    </style>
+  </head>
+  <body>
+    {piece.kind === 'product' && beer && (
+      <div class="poster product-poster" style={`--accent:${beer.accent}`}>
+        <div class="accent-line"></div>
+        <div class="product-top">
+          <span>Crazy Moon</span>
+          <span>Cholula · MX</span>
+        </div>
+        <div class="product-middle">
+          <div>
+            <h1>{beer.name}</h1>
+            <p class="product-style">{beer.style}</p>
+          </div>
+          <div class="product-can">
+            <Image src={beerImage(beer.image)} alt={beer.name} widths={[300, 500]} sizes="500px" loading="eager" />
+          </div>
+        </div>
+        <div class="product-mark">{lang === 'es' ? 'La vida sabe mejor bajo la luna.' : 'Life tastes better under the moon.'}</div>
+        <div class="product-bottom">
+          <span><strong>{spec || 'House style'}</strong></span>
+          <span>crazymoon.mx</span>
+        </div>
+      </div>
+    )}
+
+    {piece.kind === 'campaign' && copy && (
+      <div class:list={['poster', 'campaign-poster', `campaign-${piece.theme}`, { 'is-tall': tallFormat }]}>
+        <div class="campaign-glow" aria-hidden="true"></div>
+        <header class="campaign-top">
+          <span>CRAZY MOON</span>
+          <span>CHOLULA · MX</span>
+        </header>
+
+        <main class="campaign-main">
+          <div class="campaign-copy">
+            <p class="campaign-eyebrow">{copy.eyebrow}</p>
+            <h1>{copy.headline}</h1>
+            <p class="campaign-subline">{copy.subline}</p>
+            <p class="campaign-note">{copy.note}</p>
+            <div class="campaign-cta">
+              <span class="cta-label">{copy.cta}</span>
+              <span class="cta-url">{urlLabel}</span>
+            </div>
+          </div>
+
+          <div class="campaign-art">
+            {piece.theme === 'hidromiel' && (
+              <Image
+                src={beerImage(hidromielBeer.image)}
+                alt={hidromielBeer.name}
+                widths={[400, 640]}
+                sizes="640px"
+                loading="eager"
+              />
+            )}
+            {piece.theme === 'socios' && qrSvg && (
+              <div class="qr-card">
+                <div class="qr-code" set:html={qrSvg}></div>
+                <p class="qr-caption">{copy.cta}</p>
+                <p class="qr-url">{urlLabel}</p>
+              </div>
+            )}
+          </div>
+        </main>
+
+        <footer class="campaign-footer">
+          <span>{lang === 'es' ? '18+ · Evita el exceso. Venta exclusiva a mayores de 18 años.' : '18+ · Enjoy responsibly. Sold to adults 18+ only.'}</span>
+          <span>CRAZY MOON {campaign.campaign}</span>
+        </footer>
+      </div>
+    )}
+  </body>
+</html>
+
+<style>
+  .poster {
+    position: relative;
+    width: 100vw;
+    height: 100vh;
+    overflow: hidden;
+    padding: 64px;
+    display: grid;
+    grid-template-rows: auto 1fr auto;
+    background:
+      radial-gradient(circle at 78% 18%, color-mix(in srgb, var(--accent) 46%, transparent), transparent 42%),
+      linear-gradient(155deg, #141019, #07060b 62%);
+    color: var(--bone);
+  }
+
+  .poster::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-image: radial-gradient(rgba(243, 232, 215, 0.14) 1px, transparent 1px);
+    background-size: 34px 34px;
+    opacity: 0.35;
+    pointer-events: none;
+  }
+
+  .product-top,
+  .product-bottom {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    justify-content: space-between;
+    gap: 24px;
+    font-family: var(--font-mono);
+    font-size: 18px;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+  }
+
+  .product-top {
+    color: var(--brass);
+  }
+
+  .product-middle {
+    position: relative;
+    z-index: 2;
+    display: grid;
+    grid-template-columns: 1.1fr 0.9fr;
+    align-items: center;
+    gap: 32px;
+  }
+
+  .product-poster h1 {
+    margin: 0;
+    font-family: var(--font-display);
+    font-size: 96px;
+    line-height: 0.9;
+    letter-spacing: -0.04em;
+    font-weight: 600;
+    text-transform: uppercase;
+  }
+
+  .product-style {
+    margin-top: 20px;
+    font-family: var(--font-mono);
+    font-size: 20px;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: color-mix(in srgb, var(--accent) 55%, var(--bone));
+  }
+
+  .product-can {
+    display: grid;
+    place-items: center;
+  }
+
+  .product-can img {
+    width: 78%;
+    height: auto;
+    filter: drop-shadow(0 40px 50px rgba(0, 0, 0, 0.65));
+  }
+
+  .product-bottom {
+    border-top: 1px solid rgba(243, 232, 215, 0.24);
+    padding-top: 20px;
+    color: var(--muted);
+  }
+
+  .product-bottom strong {
+    color: var(--bone);
+    font-weight: 400;
+  }
+
+  .product-mark {
+    position: absolute;
+    left: 64px;
+    bottom: 130px;
+    z-index: 2;
+    font-family: var(--font-display);
+    font-size: 54px;
+    font-style: italic;
+    color: rgba(243, 232, 215, 0.22);
+  }
+
+  .accent-line {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 12px;
+    height: 100%;
+    background: var(--accent);
+    z-index: 1;
+  }
+
+  /* Campaign posters */
+  .campaign-poster {
+    padding: 6vw 6vw 4.5vw;
+    --accent: var(--brass);
+    background: linear-gradient(160deg, #15101d 0%, #07060b 58%, #120c08 100%);
+  }
+
+  .campaign-poster.campaign-socios {
+    background: linear-gradient(155deg, #0d1420 0%, #07060b 58%, #17110a 100%);
+  }
+
+  .campaign-glow {
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(circle at 78% 26%, color-mix(in srgb, var(--accent) 32%, transparent), transparent 44%),
+      radial-gradient(circle at 18% 88%, color-mix(in srgb, var(--moon) 12%, transparent), transparent 40%);
+    pointer-events: none;
+  }
+
+  .campaign-top,
+  .campaign-footer {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    justify-content: space-between;
+    gap: 4vw;
+    font-family: var(--font-mono);
+    font-size: min(1.65vw, 20px);
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+  }
+
+  .campaign-top {
+    color: var(--brass);
+  }
+
+  .campaign-footer {
+    border-top: 1px solid var(--line);
+    padding-top: 2vw;
+    color: var(--muted);
+    font-size: min(1.2vw, 15px);
+    letter-spacing: 0.1em;
+  }
+
+  .campaign-main {
+    position: relative;
+    z-index: 2;
+    display: grid;
+    grid-template-columns: 1.15fr 0.85fr;
+    align-items: center;
+    gap: 4vw;
+    min-height: 0;
+    padding-block: 3vw;
+  }
+
+  .campaign-copy {
+    display: grid;
+    gap: 2vw;
+    align-content: center;
+  }
+
+  .campaign-eyebrow {
+    font-family: var(--font-mono);
+    font-size: min(1.5vw, 18px);
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--accent);
+  }
+
+  .campaign-copy h1 {
+    font-family: var(--font-display);
+    font-weight: 600;
+    font-size: min(7.2vw, 108px);
+    line-height: 0.95;
+    letter-spacing: -0.03em;
+    margin: 0;
+    color: var(--bone);
+  }
+
+  .campaign-subline {
+    font-family: var(--font-display);
+    font-style: italic;
+    font-size: min(2.8vw, 40px);
+    line-height: 1.1;
+    color: color-mix(in srgb, var(--accent) 60%, var(--bone));
+  }
+
+  .campaign-note {
+    font-family: var(--font-mono);
+    font-size: min(1.35vw, 17px);
+    letter-spacing: 0.08em;
+    line-height: 1.5;
+    color: var(--muted);
+    max-width: 34ch;
+  }
+
+  .campaign-cta {
+    display: grid;
+    gap: 0.8vw;
+    justify-items: start;
+    margin-top: 1vw;
+  }
+
+  .cta-label {
+    display: inline-block;
+    padding: 1.1vw 1.6vw;
+    border: 1px solid var(--accent);
+    background: var(--brass);
+    color: var(--ink);
+    font-family: var(--font-mono);
+    font-size: min(1.35vw, 18px);
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+  }
+
+  .campaign-socios .cta-label {
+    background: var(--moon);
+    border-color: var(--moon);
+  }
+
+  .cta-url {
+    font-family: var(--font-mono);
+    font-size: min(1.15vw, 15px);
+    color: var(--muted);
+    letter-spacing: 0.04em;
+  }
+
+  .campaign-art {
+    display: grid;
+    place-items: center;
+    min-height: 0;
+  }
+
+  .campaign-art img {
+    width: min(88%, 520px);
+    height: auto;
+    filter: drop-shadow(0 40px 60px rgba(0, 0, 0, 0.7));
+  }
+
+  .qr-card {
+    display: grid;
+    justify-items: center;
+    gap: 1.6vw;
+    padding: 2.4vw;
+    background: var(--surface);
+    border: 1px solid var(--line-strong);
+  }
+
+  .qr-code {
+    width: min(22vw, 320px);
+    aspect-ratio: 1;
+    background: var(--bone);
+    padding: 1.4vw;
+  }
+
+  .qr-code :global(svg) {
+    display: block;
+    width: 100%;
+    height: 100%;
+  }
+
+  .qr-caption {
+    font-family: var(--font-mono);
+    font-size: min(1.4vw, 18px);
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--bone);
+    text-align: center;
+  }
+
+  .qr-url {
+    font-family: var(--font-mono);
+    font-size: min(1.15vw, 14px);
+    color: var(--muted);
+    letter-spacing: 0.06em;
+  }
+
+  .campaign-poster.is-tall {
+    padding: 8vw 7vw 6vw;
+  }
+
+  .is-tall .campaign-main {
+    grid-template-columns: 1fr;
+    align-items: start;
+    gap: 5vw;
+    padding-block: 6vw 3vw;
+  }
+
+  .is-tall .campaign-copy h1 {
+    font-size: min(12vw, 112px);
+  }
+
+  .is-tall .campaign-subline {
+    font-size: min(4.6vw, 44px);
+  }
+
+  .is-tall .campaign-eyebrow,
+  .is-tall .campaign-note {
+    font-size: min(2.4vw, 18px);
+  }
+
+  .is-tall .cta-label {
+    font-size: min(2.2vw, 18px);
+    padding: 2vw 2.6vw;
+  }
+
+  .is-tall .cta-url {
+    font-size: min(2vw, 15px);
+  }
+
+  .is-tall .campaign-art img {
+    width: min(56%, 420px);
+  }
+
+  .is-tall .qr-code {
+    width: min(42vw, 360px);
+  }
+
+  .is-tall .campaign-top,
+  .is-tall .campaign-footer {
+    font-size: min(2.2vw, 19px);
+  }
+
+  .is-tall .campaign-footer {
+    font-size: min(1.8vw, 15px);
+  }
+</style>

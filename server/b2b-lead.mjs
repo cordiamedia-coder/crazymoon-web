@@ -47,6 +47,16 @@ export function validateLead(payload) {
   const message = clean(input.message);
   if (message.length > 2000) errors.push('Message is too long');
 
+  const utmSource = clean(input.utmSource);
+  const utmMedium = clean(input.utmMedium);
+  const utmCampaign = clean(input.utmCampaign);
+  for (const value of [utmSource, utmMedium, utmCampaign]) {
+    if (value.length > 100 || /[\u0000-\u001f\u007f]/.test(value)) {
+      errors.push('Campaign parameters are invalid');
+      break;
+    }
+  }
+
   const consent = input.consent === true || input.consent === 'true' || input.consent === 'on';
   if (!consent) errors.push('Privacy consent is required');
 
@@ -55,7 +65,20 @@ export function validateLead(payload) {
   return {
     ok: true,
     spam: false,
-    data: { name, company, businessType, city, email, phone, volume, message, consent },
+    data: {
+      name,
+      company,
+      businessType,
+      city,
+      email,
+      phone,
+      volume,
+      message,
+      consent,
+      utmSource,
+      utmMedium,
+      utmCampaign,
+    },
   };
 }
 
@@ -94,6 +117,7 @@ export function buildLeadEmail(data) {
     ['Teléfono / WhatsApp', data.phone],
     ['Volumen estimado', VOLUME_LABELS[data.volume] ?? data.volume],
     ['Mensaje', data.message || '—'],
+    ['Origen (UTM)', [data.utmSource, data.utmMedium, data.utmCampaign].filter(Boolean).join(' / ') || '—'],
   ];
   const subject = `Nuevo lead B2B — ${data.company} (${BUSINESS_LABELS[data.businessType] ?? data.businessType})`;
   const text = rows.map(([label, value]) => `${label}: ${value}`).join('\n');

@@ -48,6 +48,12 @@
     "h1": { "es": "Encuéntranos bajo la luz de la luna loca.", "en": "Find us under the crazy moon." },
     "lede": { "es": "Escríbenos, llámanos o ven al Tap Room.", "en": "Write, call, or come by the Taproom." }
   },
+  "hidromiel": {
+    "title": { "es": "Hidromiel — Crazy Moon Brewing", "en": "Mead — Crazy Moon Brewing" },
+    "description": { "es": "Hidromiel artesanal de Crazy Moon: miel de la Huasteca, levadura noruega y 11.5% ABV. Pídelo por WhatsApp o llévalo a tu negocio.", "en": "Crazy Moon craft mead: Huasteca honey, Norwegian yeast and 11.5% ABV. Order on WhatsApp or bring it to your business." },
+    "h1": { "es": "No es cerveza. Es hidromiel.", "en": "Not beer. It is mead." },
+    "lede": { "es": "Miel multifloral de la Huasteca, levadura noruega y 11.5% ABV, hecha en Cholula, Puebla.", "en": "Multi-flower honey from the Huasteca, Norwegian yeast and 11.5% ABV, made in Cholula, Puebla." }
+  },
   "privacy": {
     "title": { "es": "Aviso de privacidad — Crazy Moon Brewing", "en": "Privacy policy — Crazy Moon Brewing" },
     "description": { "es": "Cómo Crazy Moon trata los datos de contacto, formularios y analítica del sitio.", "en": "How Crazy Moon handles contact, form and analytics data from this site." },

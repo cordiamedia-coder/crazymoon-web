@@ -14,14 +14,14 @@
 npm install
 npm run assets          # descarga 25 activos y genera logo/OG
 npm run check           # astro check
-npm run build           # valida contenido, genera 28 rutas + 8 spots + 6 posters + 404
+npm run build           # valida contenido y manifiesto; genera rutas, renders y 404
 npm run preview         # http://localhost:4321/crazymoon-web/
 npm run qa              # QA con Playwright sobre el build
-npm run render:spots    # 8 MP4 en public/media/spots
-npm run render:posters  # 6 JPG en public/media/posters
+npm run render:spots    # 18 MP4 en public/media/spots + índice
+npm run render:posters  # 14 JPG en public/media/posters + índice
 ```
 
-Filtros útiles: `SPOTS=hidromiel LANGS=es npm run render:spots`.
+Filtros útiles: `SPOTS=hidromiel LANGS=es FORMAT=feed npm run render:spots` y `POSTERS=socios-b2b FORMAT=vertical npm run render:posters`. Detalle en `docs/campaign-ops.md`.
 
 ## Publicación
 
@@ -29,6 +29,7 @@ El build usa `PUBLIC_SITE_URL` y `PUBLIC_BASE` (por defecto `https://cordiamedia
 
 Repo: `https://github.com/cordiamedia-coder/crazymoon-web`
 Preview: `https://cordiamedia-coder.github.io/crazymoon-web/`
+Vercel: `https://crazymoon-web.vercel.app/` (base `/`, deploy temporal mientras se recupera Hostinger)
 
 El deploy usa la rama `gh-pages` (Pages configurado con `source.branch=gh-pages`, `source.path=/`). El token de `gh` de esta máquina no tiene scope `workflow`, por lo que el workflow de Actions no se pudo subir; la rama `gh-pages` evita esa dependencia. Si se recupera el scope, se puede volver a Actions.
 

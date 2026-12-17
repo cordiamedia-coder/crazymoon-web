@@ -1,0 +1,202 @@
+---
+import '@fontsource-variable/fraunces';
+import '@fontsource-variable/fraunces/wght-italic.css';
+import '@fontsource-variable/space-grotesk';
+import '@fontsource/jetbrains-mono/400.css';
+import campaign from '../../../../data/campaign.json';
+
+type Lang = 'es' | 'en';
+type SpotPiece = (typeof campaign.spots)[number];
+
+export function getStaticPaths() {
+  const paths = [];
+  for (const spot of campaign.spots) {
+    for (const lang of spot.langs) {
+      for (const format of spot.formats) {
+        paths.push({ params: { spot: spot.id, lang, format }, props: { spot: spot.id, lang, format } });
+      }
+    }
+  }
+  return paths;
+}
+
+const { spot: spotId, lang, format } = Astro.props as { spot: string; lang: Lang; format: string };
+const piece = campaign.spots.find((item) => item.id === spotId) as SpotPiece;
+const cfg = campaign.formats[format as keyof typeof campaign.formats];
+if (!piece || !cfg) throw new Error(`Unknown render piece: ${spotId}/${lang}/${format}`);
+const copy = piece.copy[lang];
+---
+
+<!doctype html>
+<html lang={lang}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex, nofollow" />
+    <link rel="icon" href="data:," />
+    <title>{spotId}-{lang}-{format}</title>
+    <style is:inline>
+      html,
+      body {
+        margin: 0;
+        padding: 0;
+        width: 100%;
+        height: 100%;
+        overflow: hidden;
+        background: #07060b;
+      }
+      canvas {
+        display: block;
+        width: 100vw;
+        height: 100vh;
+      }
+    </style>
+  </head>
+  <body>
+    <canvas
+      data-spot={spotId}
+      data-lang={lang}
+      data-width={cfg.width}
+      data-height={cfg.height}
+      data-duration={piece.duration}
+    ></canvas>
+
+    <script is:inline type="application/json" id="spot-copy" set:html={JSON.stringify({ beats: copy.beats, cta: copy.cta, scene: piece.scene })} />
+    <script>
+      const LOADERS = {
+        'honey-pour': () => import('../../../../scripts/scenes/honey-pour'),
+        'taproom-steam': () => import('../../../../scripts/scenes/taproom-steam'),
+        'export-globe': () => import('../../../../scripts/scenes/export-globe'),
+        'moon-marquee': () => import('../../../../scripts/scenes/moon-marquee'),
+        pour: () => import('../../../../scripts/scenes/pour'),
+        hops: () => import('../../../../scripts/scenes/hops'),
+        'club-phases': () => import('../../../../scripts/scenes/club-phases'),
+      } as const;
+
+      const canvas = document.querySelector<HTMLCanvasElement>('canvas')!;
+      const ctx = canvas.getContext('2d')!;
+      const data = JSON.parse(document.getElementById('spot-copy')!.textContent!);
+      const sceneName = data.scene as keyof typeof LOADERS;
+      const beats = data.beats as [string, string, string][];
+      const cta = data.cta as string;
+      const width = Number(canvas.dataset.width);
+      const height = Number(canvas.dataset.height);
+      const duration = Number(canvas.dataset.duration);
+
+      function wrap(text: string, maxWidth: number, font: string): string[] {
+        ctx.font = font;
+        const words = text.split(' ');
+        const lines: string[] = [];
+        let line = '';
+        for (const word of words) {
+          const test = line ? `${line} ${word}` : word;
+          if (ctx.measureText(test).width > maxWidth && line) {
+            lines.push(line);
+            line = word;
+          } else {
+            line = test;
+          }
+        }
+        if (line) lines.push(line);
+        return lines;
+      }
+
+      function drawOverlay(t: number) {
+        const beatDuration = duration / 3;
+        const index = Math.min(2, Math.floor(t / beatDuration));
+        const local = t - index * beatDuration;
+        const fadeIn = Math.min(1, local / 0.55);
+        const fadeOut = Math.min(1, (beatDuration - local) / 0.55);
+        const alpha = Math.max(0, Math.min(fadeIn, fadeOut));
+
+        const margin = Math.round(width * (width > height ? 0.05 : 0.075));
+        const vertical = height > width;
+
+        const topScrim = ctx.createLinearGradient(0, 0, 0, height * 0.22);
+        topScrim.addColorStop(0, 'rgba(7,6,11,.72)');
+        topScrim.addColorStop(1, 'rgba(7,6,11,0)');
+        ctx.fillStyle = topScrim;
+        ctx.fillRect(0, 0, width, height * 0.22);
+
+        const bottomScrim = ctx.createLinearGradient(0, height * 0.36, 0, height);
+        bottomScrim.addColorStop(0, 'rgba(7,6,11,0)');
+        bottomScrim.addColorStop(0.45, 'rgba(7,6,11,.75)');
+        bottomScrim.addColorStop(1, 'rgba(7,6,11,.97)');
+        ctx.fillStyle = bottomScrim;
+        ctx.fillRect(0, height * 0.36, width, height * 0.64);
+
+        ctx.textAlign = 'left';
+        ctx.textBaseline = 'alphabetic';
+        ctx.fillStyle = '#f3e8d7';
+        ctx.font = '400 22px "JetBrains Mono", monospace';
+        ctx.fillText('CRAZY MOON', margin, margin + 26);
+        ctx.textAlign = 'right';
+        ctx.fillStyle = '#c9a227';
+        ctx.fillText('CHOLULA · MX', width - margin, margin + 26);
+        ctx.textAlign = 'left';
+
+        const [eyebrow, headline, subline] = beats[index];
+        const headlineFont = `${vertical ? 104 : 118}px "Fraunces Variable", serif`;
+        const subFont = `${vertical ? 34 : 36}px "Space Grotesk Variable", sans-serif`;
+        const lines = wrap(headline, width - margin * 2, headlineFont);
+        const subLines = wrap(subline, width * (vertical ? 0.9 : 0.56), subFont);
+
+        const baseY = height - margin - (vertical ? 250 : 210);
+        const lineHeight = vertical ? 1.02 : 1.05;
+        const fontSize = vertical ? 104 : 118;
+
+        ctx.globalAlpha = alpha;
+        ctx.fillStyle = '#c9a227';
+        ctx.font = '400 24px "JetBrains Mono", monospace';
+        ctx.fillText(eyebrow, margin, baseY - lines.length * fontSize * lineHeight - 64);
+
+        ctx.fillStyle = '#f3e8d7';
+        ctx.font = headlineFont;
+        lines.forEach((line, i) => {
+          ctx.fillText(line, margin, baseY - (lines.length - 1 - i) * fontSize * lineHeight);
+        });
+
+        ctx.font = subFont;
+        ctx.fillStyle = '#d8cbb8';
+        const subStart = baseY + 40;
+        subLines.forEach((line, i) => {
+          ctx.fillText(line, margin, subStart + i * (vertical ? 44 : 46));
+        });
+
+        ctx.strokeStyle = 'rgba(243,232,215,.55)';
+        ctx.lineWidth = 1.5;
+        const ctaY = subStart + subLines.length * 46 + 40;
+        ctx.font = '400 22px "JetBrains Mono", monospace';
+        const ctaWidth = ctx.measureText(cta).width + 44;
+        ctx.strokeRect(margin, ctaY - 26, ctaWidth, 52);
+        ctx.fillStyle = '#f3e8d7';
+        ctx.fillText(cta, margin + 22, ctaY + 8);
+        ctx.globalAlpha = 1;
+      }
+
+      async function boot() {
+        await Promise.all([
+          document.fonts.load('600 104px "Fraunces Variable"'),
+          document.fonts.load('400 34px "Space Grotesk Variable"'),
+          document.fonts.load('400 22px "JetBrains Mono"'),
+        ]);
+        await document.fonts.ready;
+        const mod = await LOADERS[sceneName]();
+        const scene = mod.default(canvas, { reducedMotion: false });
+        scene.resize();
+        window.__seek = (t: number) => {
+          scene.seek(t);
+          drawOverlay(t);
+        };
+        window.__duration = duration;
+        window.__seek(0);
+        window.__ready = true;
+      }
+
+      boot().catch((error) => {
+        console.error(error);
+        window.__error = String(error);
+      });
+    </script>
+  </body>
+</html>

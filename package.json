@@ -14,6 +14,8 @@
     "render:posters": "node scripts/render-posters.mjs",
     "qa": "node scripts/qa.mjs",
     "test:lead": "node --test scripts/test-b2b.mjs",
+    "test:campaign": "node --test scripts/test-campaign.mjs",
+    "test": "node --test scripts/test-b2b.mjs scripts/test-campaign.mjs",
     "deploy:pages": "bash scripts/deploy-gh-pages.sh"
   },
   "keywords": [],
