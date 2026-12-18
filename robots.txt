@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+Disallow: /render/
+
+Sitemap: https://cordiamedia-coder.github.io/crazymoon-web/sitemap-index.xml
