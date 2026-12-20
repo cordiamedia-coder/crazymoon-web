@@ -17,6 +17,19 @@ tres palancas reales:
 Meta de los 3 meses (proponer y ajustar con dueño): **25–40 cuentas vendiendo en carta** y
 **1 cata abierta por semana** desde la semana 3.
 
+## 1b. Nota de estilo (referencias)
+
+- **Referencia de diseño = el sitio nuevo de Crazy Moon en luxnovalab.shop/crazymoon** (no
+  crazymoon.com.mx, que es el viejo de Wix: paginado, 5 fuentes distintas, texto en inglés y español
+  mezclado). El estilo que queremos para campañas es el nuevo: oscuro `#07060B`, latón `#C9A227` y
+  miel `#D8C56A`, texto gigante partido letra por letra, latas 3D, secciones con scroll.
+- El viejo sí tiene datos útiles del producto que el nuevo resume: **Hidromiel Dulce (Sweet Mead),
+  11.5 % ABV, fermentación con ligera acidez y gran balance en dulzor; aromas florales, cera de abeja,
+  miel y cítricos; miel multiflor de la Huasteca Potosina y levadura noruega. Maridaje: comida ligera,
+  patés, quesos suaves, carne blanca a la plancha y pasta.** Usar ese maridaje en la ficha de venta.
+- El viejo también cuenta: John & Alma Lord en 2017, «60+ bares y restaurantes en Cholula, CDMX y Baja
+  California» (usar con cuidado: cifra del cliente, pero es un truco de conversión para Tijuana).
+
 ## 2. Enemigo y categoría
 
 - **No es cerveza.** Si se vende como «cerveza dulce», compite por precio de tarro y pierde.
