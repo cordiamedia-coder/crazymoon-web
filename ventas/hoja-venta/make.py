@@ -115,10 +115,10 @@ esc("de 90–120 ml", W - M - 60 - ancho("de 90–120 ml", F("light", 44)), y + 
 
 # --- pie: QR + contacto
 ybot = H - 470
-qr = qrcode.QRCode(border=2, box_size=20, error_correction=qrcode.constants.ERROR_CORRECT_M)
+qr = qrcode.QRCode(border=4, box_size=20, error_correction=qrcode.constants.ERROR_CORRECT_M)
 qr.add_data("https://luxnovalab.shop/crazymoon/")
 qr.make()
-qimg = qr.make_image(fill_color=(11, 9, 14), back_color=(245, 240, 232)).convert("RGB").resize((300, 300), getattr(Image, 'Resampling', Image).NEAREST)
+qimg = qr.make_image(fill_color=(11, 9, 14), back_color=(245, 240, 232)).convert("RGB").resize((320, 320), getattr(Image, 'Resampling', Image).NEAREST)
 img.paste(qimg, (W - M - 300, ybot))
 d.rectangle([W - M - 310, ybot - 10, W - M + 10, ybot + 310], outline=(90, 74, 30), width=3)
 
