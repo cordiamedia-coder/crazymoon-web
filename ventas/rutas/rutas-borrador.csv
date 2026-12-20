@@ -1,0 +1,13 @@
+ruta,orden,nombre,tipo,cocina,lat,lon,telefono,web,google_maps
+La Cacho,1,Restaurante AMOR,restaurant,international,32.521378,-117.023462,,,"https://www.google.com/maps/search/?api=1&query=32.521378,-117.023462"
+La Cacho,2,Cuarto Etílico,bar,,32.522322,-117.020884,,https://www.instagram.com/cuarto.etilico/,"https://www.google.com/maps/search/?api=1&query=32.522322,-117.020884"
+La Cacho,3,Chiltepinos,restaurant,,32.523343,-117.012930,,,"https://www.google.com/maps/search/?api=1&query=32.523343,-117.012930"
+La Cacho,4,Menuderia El Tapatio,restaurant,,32.512054,-117.022041,,,"https://www.google.com/maps/search/?api=1&query=32.512054,-117.022041"
+La Cacho,5,Cervecería Madero,bar,mexican,32.521714,-117.029235,+52 664 207 8132,https://facebook.com/cerveceriamaderotijuana/,"https://www.google.com/maps/search/?api=1&query=32.521714,-117.029235"
+La Cacho,6,Baja BBQ Pitt,restaurant,barbecue,32.524435,-117.033955,,,"https://www.google.com/maps/search/?api=1&query=32.524435,-117.033955"
+Revolución,1,La Mezcalera,bar,,32.530847,-117.035566,,,"https://www.google.com/maps/search/?api=1&query=32.530847,-117.035566"
+Revolución,2,La Corriente,restaurant,,32.531136,-117.034863,,,"https://www.google.com/maps/search/?api=1&query=32.531136,-117.034863"
+Revolución,3,Pollos asados El Diamante,restaurant,steak_house,32.526359,-117.041687,,,"https://www.google.com/maps/search/?api=1&query=32.526359,-117.041687"
+Revolución,4,Los Chilaquiles,restaurant,,32.522371,-117.032161,,,"https://www.google.com/maps/search/?api=1&query=32.522371,-117.032161"
+Revolución,5,Sushi Tei,restaurant,japanese;sushi,32.529605,-117.024938,,,"https://www.google.com/maps/search/?api=1&query=32.529605,-117.024938"
+Revolución,6,Hong Kong,bar,,32.537281,-117.039926,,,"https://www.google.com/maps/search/?api=1&query=32.537281,-117.039926"
