@@ -119,8 +119,8 @@ qr = qrcode.QRCode(border=4, box_size=20, error_correction=qrcode.constants.ERRO
 qr.add_data("https://luxnovalab.shop/crazymoon/")
 qr.make()
 qimg = qr.make_image(fill_color=(11, 9, 14), back_color=(245, 240, 232)).convert("RGB").resize((320, 320), getattr(Image, 'Resampling', Image).NEAREST)
-img.paste(qimg, (W - M - 300, ybot))
-d.rectangle([W - M - 310, ybot - 10, W - M + 10, ybot + 310], outline=(90, 74, 30), width=3)
+img.paste(qimg, (W - M - 320, ybot))
+d.rectangle([W - M - 330, ybot - 10, W - M + 10, ybot + 330], outline=(90, 74, 30), width=3)
 
 tx = M
 esc("Escanea para ficha y formatos", tx, ybot + 6, F("bold", 50), BLANCO, 0)
