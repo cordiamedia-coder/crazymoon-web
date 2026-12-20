@@ -66,7 +66,27 @@ pruebe la copa el jueves anterior.
 - Mapa: Google Maps con paradas en orden; **los links los genera el agente desde OSM** (falta hacerlo).
 - En el coche: 1 lata muestra por parada + 1 hoja de una cara por barra + 1 QR al sitio.
 
-## 6. Canales
+## 6. Experiencia en eventos (experience marketing)
+
+**Es el diferencial que pidió Jhonatan** y lo que distingue la campaña de una simple puerta fría.
+La venta no es «pruébalo»: es **un momento que se recuerda y se comparte**.
+
+Piezas a montar (por orden de costo):
+
+1. **Proyector + pared:** en la cata, la lata en grande sobre la pared; el texto «No es cerveza.
+   Es hidromiel» y las tres palabras (Miel / Levadura / Paciencia) apareciendo con el brindis.
+2. **Juegos digitales de barra:** «¿Adivina qué hay en la copa?» — tres opciones (miel, flor, cítrico),
+   el que acierta se lleva la segunda copa. Se juega desde el teléfono con un QR (página ligera, sin app).
+3. **Ruleta de la luna:** ruleta giratoria con premios (una copa, un par, una caja); en eventos y catas.
+4. **Barra de luz:** vasos de hidromiel sobre mesas con luz cálida; la lata se ve como un objeto,
+   no como una bebida más.
+5. **Lo que NO:** DJ ni pantallas gigantes ni producción caras. La hidromiel se vende con **poco ruido
+   y mucha luz cálida**; el presupuesto va a repetir 40 veces, no a un solo evento.
+
+**Dónde:** catas en bares aliados (1 por semana desde S3), «noche de vino dulce» en Revolución,
+eventos de productores (ferias de comida), San Valentín como fecha de pareja, cierres de mes.
+
+## 7. Canales
 
 1. **Puerta fría con muestra** (principal): gratis, cara a cara, 2 minutos.
 2. **Catas abiertas** (semanal desde S3): evento en un bar aliado, 1 copa gratis, 20 personas.
@@ -74,20 +94,22 @@ pruebe la copa el jueves anterior.
 3. **Instagram/TikTok** (orgánico, sin pauta al inicio): 2 posts/semana — cata, barra servida,
    cóctel de autor. Hashtags locales: `#Tijuana`, `#Cacho`, `#RevolucionTJ`, `#VinoTijuana`.
 4. **WhatsApp**: lista de los 20 encargados; mensaje corto con una foto de la copa servida.
+5. **Eventos con experiencia** (ver §6): proyector, juegos digitales, ruleta, luz cálida.
 
-## 7. Oferta (decidir con el dueño — cifras a confirmar)
+## 8. Oferta (precio mínimo confirmado: $126/lata)
 
 - **Consignación:** se dejan N latas, la barra cobra al servir; pago mensual.
 - **Directa:** la barra compra caja de 24 a precio fijo.
-- **Precio sugerido a barra:** [PRECIO_LATA] MXN por lata, **Precio de carta sugerido: $140–$180**
-  la copa de 110 ml. *(a llenar cuando se confirme costo de las 72 latas)*
+- **Precio mínimo a barra:** **$126 MXN por lata** (dato de Jhonatan, 20 dic). Cada restaurante/bar decide
+  su margen y precio de carta; la barra puede subir. Referencia de carta: **$150–$200 la copa de 110 ml**
+  (equivale a ~$126 + margen).
 
-## 8. Qué se mide (y nada más)
+## 9. Qué se mide (y nada más)
 
 Cuentas activas (con ≥1 lata servida en carta) · latas/mes por cuenta · catas con 20+ asistentes ·
 costo por cuenta (gasolina + latas de muestra) · **latas vendidas a 90 días**.
 
-## 9. Lo que tiene que confirmar Jhonatan/dueño
+## 10. Lo que tiene que confirmar Jhonatan/dueño
 
 1. Costo de las 72 latas (3×24) y precio de venta por lata a barra.
 2. Dueño del inventario (¿tú vendes o la cervecería? ¿comisión?).
