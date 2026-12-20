@@ -52,6 +52,25 @@ autor (para volver con la cuenta que cerró en febrero).
 para eventos de pareja; **no** son fechas de ventas mágicas. Lo que hace la diferencia es que la barra
 pruebe la copa el jueves anterior.
 
+## 3b. Ajustes tras crítica CO-029 (phone1)
+
+- **Las 72 latas (3 cajas) no alcanzan para 10–15 cuentas.** Reparto: reservar **30–40 latas** para muestras
+  y catas de enero; quedan **32–42** → abrir **3–5 cuentas** (7–12 latas cada una), no 10–15. O subir a
+  5–6 cajas si se puede; reorden al 25 % de rotación. 72 × $126 = **$9,072 de valor a barra** (precio, no costo).
+- **Datos que faltan antes de vender:** costo real, margen, dueño del inventario, consignación vs venta
+  directa, forma de pago y factura, merma. Sin eso no se firma.
+- **«No hay hidromiel en Tijuana»: sin validar.** Va la **acción 1 del sondeo de 1 día (10 bares)** antes de
+  usarlo como claim. Los sitios se contradicen (**60+ vs 100+ cuentas**): no usar esa cifra sin verificar.
+  Corregir «Miel multiflor» → **multifloral**.
+- **Un solo URL/QR:** `https://luxnovalab.shop/crazymoon/` (probar que resuelve desde cualquier teléfono,
+  y solo un QR en la pieza). Nota: «vino blanco dulce» es *analogía de servicio*, no el nombre legal del
+  producto: en carta es **Hidromiel Dulce (Sweet Mead), 11.5 % ABV**.
+- **Legal:** 18+ con ID en puerta, cata solo en bar con licencia y permiso de degustación, 2–3 muestras
+  de 30–35 ml, agua y alimento, **cero segunda copa o juegos de consumo**, premios sellados para llevar o
+  no alcohólicos; leyenda «Evite el consumo excesivo de alcohol. Prohibida la venta a menores de 18 años».
+- **Cata recomendada para abrir:** «Tres Lunas, Tres Bocados» si el bar tiene cocina; «La Luna a Ciegas»
+  si no hay cocina; «La Ruleta» solo como captación. Detalle y guiones en `co-tijuana/catas.md`.
+
 ## 4. Las 13 semanas
 
 | Semana | Foco | Acción |
