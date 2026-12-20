@@ -4,6 +4,23 @@ const WINDOW_MS = 10 * 60 * 1000;
 const MAX_REQUESTS = 5;
 const hits = new Map();
 
+const DEFAULT_ORIGINS = [
+  'https://luxnovalab.shop',
+  'https://www.luxnovalab.shop',
+  'https://crazymoon-web.vercel.app',
+];
+
+function allowedOrigin(origin) {
+  if (!origin) return null;
+  const configured = String(process.env.LEAD_ALLOWED_ORIGINS ?? '')
+    .split(',')
+    .map((item) => item.trim())
+    .filter(Boolean);
+  if ([...DEFAULT_ORIGINS, ...configured].includes(origin)) return origin;
+  if (/^https:\/\/crazymoon-web-[a-z0-9-]+\.vercel\.app$/.test(origin)) return origin;
+  return null;
+}
+
 function rateLimited(ip) {
   const now = Date.now();
   const recent = (hits.get(ip) ?? []).filter((time) => now - time < WINDOW_MS);
@@ -30,6 +47,17 @@ function parseBody(req) {
 
 export default async function handler(req, res) {
   res.setHeader('Cache-Control', 'no-store');
+
+  const origin = allowedOrigin(String(req.headers.origin ?? ''));
+  if (origin) {
+    res.setHeader('Access-Control-Allow-Origin', origin);
+    res.setHeader('Vary', 'Origin');
+    res.setHeader('Access-Control-Allow-Methods', 'POST, OPTIONS');
+    res.setHeader('Access-Control-Allow-Headers', 'Content-Type');
+  }
+  if (req.method === 'OPTIONS') {
+    return res.status(origin ? 204 : 403).end();
+  }
 
   if (req.method !== 'POST') {
     return res.status(405).json({ ok: false, error: 'METHOD' });
