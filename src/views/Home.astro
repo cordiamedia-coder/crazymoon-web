@@ -330,17 +330,28 @@ const messages = {
             <span class="mono">{blockProof[index].label[lang]}</span>
           </div>
         </div>
-        <div class="fx-block__art reveal" aria-hidden="true" style={`--reveal-delay: ${index === 1 ? 80 : 140}ms`}>
-          <span class="fx-block__ring"></span>
-          <span class="fx-block__num">0{index + 1}</span>
-          <Image
-            src={beerImage(mead.image)}
-            alt=""
-            widths={[420, 640, 900]}
-            sizes="(max-width: 800px) 68vw, 460px"
-            loading="lazy"
-          />
-        </div>
+        {index === 2 ? (
+          <div class="fx-block__art fx-block__art--type reveal" aria-hidden="true" style="--reveal-delay: 140ms">
+            <span class="fx-block__ring"></span>
+            <span class="fx-block__num">03</span>
+            <div class="fx-block__type">
+              <span class="fx-block__big">11.5<span class="fx-block__pct">%</span></span>
+              <span class="fx-block__typecap mono">{lang === 'es' ? 'Lata 355 ml · en copa de 90–120 ml' : '355 ml can · 90–120 ml pour'}</span>
+            </div>
+          </div>
+        ) : (
+          <div class="fx-block__art reveal" aria-hidden="true" style={`--reveal-delay: ${index === 1 ? 80 : 140}ms`}>
+            <span class="fx-block__ring"></span>
+            <span class="fx-block__num">0{index + 1}</span>
+            <Image
+              src={beerImage(mead.image)}
+              alt=""
+              widths={[420, 640, 900]}
+              sizes="(max-width: 800px) 68vw, 460px"
+              loading="lazy"
+            />
+          </div>
+        )}
       </div>
     </section>
   ))}
@@ -1831,6 +1842,40 @@ const messages = {
     display: grid;
     place-items: center;
     min-height: clamp(360px, 50svh, 560px);
+  }
+
+  /* Bloque 03: variación tipográfica (sin lata) para romper la repetición */
+  .fx-block__type {
+    position: relative;
+    z-index: 2;
+    display: grid;
+    gap: 10px;
+    justify-items: center;
+    text-align: center;
+    padding-inline: 12px;
+  }
+
+  .fx-block__big {
+    font-family: var(--font-display);
+    font-weight: 600;
+    font-size: clamp(5rem, 21vw, 11rem);
+    line-height: 0.82;
+    letter-spacing: -0.05em;
+    color: var(--block-accent);
+    text-shadow: 0 24px 60px rgb(0 0 0 / 0.45);
+  }
+
+  .fx-block__pct {
+    font-size: 0.42em;
+    vertical-align: super;
+    letter-spacing: 0;
+  }
+
+  .fx-block__typecap {
+    color: var(--muted);
+    font-size: 0.78rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
   }
 
   .fx-block__art :global(img) {
