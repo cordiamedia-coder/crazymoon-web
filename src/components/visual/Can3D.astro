@@ -17,6 +17,9 @@ const { lang } = Astro.props;
     alt={lang === 'es' ? 'Lata de hidromiel Crazy Moon' : 'Crazy Moon mead can'}
     widths={[280, 420, 620]}
     sizes="(max-width: 900px) 60vw, 34vw"
+    loading="eager"
+    fetchpriority="high"
+    decoding="async"
   />
   <span class="can3d__placeholder" aria-hidden="true"></span>
   <div class="can3d__canvas" data-can-canvas aria-hidden="true"></div>
