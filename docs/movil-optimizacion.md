@@ -10,7 +10,10 @@
 |---|---:|---|
 | 1 (antes) | **7.0** | toques <44, microtipografía decorativa, rejilla sin nombres, pin de 2.4 pantallas, typo «multiflor», «Tienda» 404 |
 | 2 | **8.6** | piso tipográfico y toques resueltos; faltan links cortos del footer, NEIPA sin ABV, home solo 148 px más corta |
-| 3 (final) | **9.0** | «el build móvil ya está para publicar»; solo quedaba la entrada lenta del titular (corregida) |
+| 3 | **9.0** | «el build móvil ya está para publicar»; solo quedaba la entrada lenta del titular (corregida) |
+| 4 (en vivo) | **9.0** | confirma que producción ya trae todo; sin errores de carga; único P1: ABV de NEIPA (no publicado por la marca) |
+| 5–6 | **9.2** | tras preload de fuentes: arrancan a ~290 ms en vez de ~890 ms, CLS 0 |
+| 7 | **9.3** | bloque 03 tipográfico: «rompe la repetición y se ve de estudio» |
 
 ## Qué cambió
 
