@@ -179,7 +179,7 @@ const messages = {
             <Image src={beerImage(beer.image)} alt={beer.name} widths={[240, 420]} sizes="(max-width: 900px) 45vw, 280px" loading="lazy" />
             <figcaption>
               <span class="fx-can__name">{beer.name}</span>
-              <span class="fx-can__spec mono">{beer.abv === null ? '—' : `${beer.abv}% ABV`} · {beer.style}</span>
+              <span class="fx-can__spec mono">{beer.abv === null ? beer.style : `${beer.abv}% ABV · ${beer.style}`}</span>
             </figcaption>
           </figure>
         ))}
@@ -2145,6 +2145,7 @@ const messages = {
     display: inline-flex;
     align-items: center;
     min-height: 44px;
+    min-width: 44px;
     color: var(--ink);
     font-family: var(--font-mono);
     font-size: 0.78rem;
@@ -2177,6 +2178,7 @@ const messages = {
     display: inline-flex;
     align-items: center;
     min-height: 44px;
+    min-width: 44px;
     color: var(--ink);
     text-decoration: none;
     font-family: var(--font-mono);
@@ -2209,6 +2211,7 @@ const messages = {
     display: inline-flex;
     align-items: center;
     min-height: 44px;
+    min-width: 44px;
     color: var(--ink);
   }
 
@@ -2333,11 +2336,11 @@ const messages = {
     }
 
     .fx-hero__visual {
-      min-height: 300px;
+      min-height: 272px;
     }
 
     .fx-hero__visual :global(.can3d) {
-      width: min(86%, 360px);
+      width: min(74%, 300px);
     }
 
     .fx-hero__stamp {
@@ -2347,8 +2350,22 @@ const messages = {
       transform-origin: bottom right;
     }
 
+    .fx-statement {
+      padding-block: 56px;
+    }
+
+    .fx-statement__copy {
+      gap: var(--space-4);
+    }
+
     .fx-statement__proof {
-      grid-template-columns: 1fr;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: var(--space-3);
+      padding-top: var(--space-4);
+    }
+
+    .fx-statement__proof strong {
+      font-size: 1.25rem;
     }
 
     .fx-can-stack {
@@ -2367,7 +2384,7 @@ const messages = {
     }
 
     .fx-pin {
-      height: 170vh;
+      height: 128vh;
     }
 
     .fx-pin__can {
