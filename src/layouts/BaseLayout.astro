@@ -10,6 +10,7 @@ import { site } from '../data/site';
 import frauncesNormal from '@fontsource-variable/fraunces/files/fraunces-latin-wght-normal.woff2?url';
 import frauncesItalic from '@fontsource-variable/fraunces/files/fraunces-latin-wght-italic.woff2?url';
 import groteskNormal from '@fontsource-variable/space-grotesk/files/space-grotesk-latin-wght-normal.woff2?url';
+import monoNormal from '@fontsource/jetbrains-mono/files/jetbrains-mono-latin-400-normal.woff2?url';
 
 interface Props {
   lang: Lang;
@@ -86,6 +87,7 @@ const json = JSON.stringify(graphs).replace(/</g, '\\u003c');
     <link rel="preload" as="font" type="font/woff2" href={frauncesNormal} crossorigin />
     <link rel="preload" as="font" type="font/woff2" href={frauncesItalic} crossorigin />
     <link rel="preload" as="font" type="font/woff2" href={groteskNormal} crossorigin />
+    <link rel="preload" as="font" type="font/woff2" href={monoNormal} crossorigin />
 
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="Crazy Moon Brewing" />
