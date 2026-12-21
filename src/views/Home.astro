@@ -358,6 +358,48 @@ const messages = {
     </section>
   ))}
 
+  <!-- Cómo se sirve -->
+  <section class="fx-serve">
+    <div class="container fx-serve__inner">
+      <div class="fx-serve__copy reveal">
+        <p class="eyebrow">{l.serving.eyebrow[lang]}</p>
+        <SplitText as="h2" text={l.serving.title[lang]} />
+        <p class="fx-serve__body">{l.serving.body[lang]}</p>
+        <p class="fx-serve__pair"><b>{l.serving.pairingLabel[lang]}</b> {l.serving.pairing[lang]}</p>
+      </div>
+      <div class="fx-serve__art reveal" aria-hidden="true" style="--reveal-delay: 140ms">
+        <svg viewBox="0 0 200 290" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="fx-serve-fill" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#e9cf7a" />
+              <stop offset="1" stop-color="#c9a227" />
+            </linearGradient>
+            <clipPath id="fx-serve-bowl">
+              <path d="M46 18 C46 96 70 150 100 160 C130 150 154 96 154 18 Z" />
+            </clipPath>
+          </defs>
+          <path d="M46 18 C46 96 70 150 100 160 C130 150 154 96 154 18 Z" fill="none" stroke="#f3e8d7" stroke-width="2.6" opacity="0.85" />
+          <g clip-path="url(#fx-serve-bowl)">
+            <rect x="36" y="86" width="128" height="90" fill="url(#fx-serve-fill)" />
+            <ellipse cx="100" cy="86" rx="66" ry="7" fill="#f0d98a" opacity="0.85" />
+          </g>
+          <circle cx="122" cy="120" r="3" fill="#fff6d8" opacity="0.7" />
+          <circle cx="86" cy="104" r="2" fill="#fff6d8" opacity="0.7" />
+          <line x1="100" y1="160" x2="100" y2="246" stroke="#f3e8d7" stroke-width="2.6" opacity="0.85" />
+          <path d="M54 250 Q100 262 146 250" fill="none" stroke="#f3e8d7" stroke-width="2.6" opacity="0.85" stroke-linecap="round" />
+        </svg>
+      </div>
+      <ul class="fx-serve__facts reveal" style="--reveal-delay: 220ms">
+        {l.serving.facts.map((fact) => (
+          <li>
+            <strong>{fact.value}</strong>
+            <span class="mono">{fact.label[lang]}</span>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
   <!-- B2B band -->
   <section class="fx-b2b">
     <div class="container fx-b2b__inner reveal">
@@ -1967,6 +2009,117 @@ const messages = {
     will-change: transform;
   }
 
+  /* ---------- En copa (cómo se sirve) ---------- */
+  .fx-serve {
+    position: relative;
+    overflow: hidden;
+    padding-block: clamp(64px, 9vw, 128px);
+    color: var(--bone);
+    background:
+      var(--grain-fiber),
+      var(--fx-grain-2),
+      radial-gradient(circle at 84% 14%, rgb(201 162 39 / 0.2), transparent 46%),
+      linear-gradient(160deg, var(--wine-deep) 0%, var(--wine) 56%, color-mix(in srgb, var(--wine) 70%, var(--ink)) 100%);
+  }
+
+  .fx-serve__inner {
+    display: grid;
+    grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr);
+    grid-template-areas:
+      'copy art'
+      'facts art';
+    align-items: center;
+    column-gap: clamp(28px, 6vw, 96px);
+    row-gap: clamp(28px, 4vw, 48px);
+  }
+
+  .fx-serve__copy {
+    grid-area: copy;
+    display: grid;
+    gap: var(--space-4);
+    justify-items: start;
+  }
+
+  .fx-serve__copy .eyebrow {
+    color: var(--brass-bright);
+  }
+
+  .fx-serve__copy :global(h2) {
+    font-size: clamp(2.2rem, 4.6vw, 4.2rem);
+    line-height: 0.96;
+    max-width: 14ch;
+  }
+
+  .fx-serve__body {
+    color: color-mix(in srgb, var(--bone) 82%, transparent);
+    font-size: clamp(1rem, 1.25vw, 1.18rem);
+    line-height: 1.55;
+    max-width: 46ch;
+  }
+
+  .fx-serve__pair {
+    display: inline-flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 6px 10px;
+    padding: 10px 16px;
+    border: 1px solid rgb(243 232 215 / 0.28);
+    border-radius: 999px;
+    font-size: 0.85rem;
+    letter-spacing: 0.02em;
+    color: var(--bone);
+  }
+
+  .fx-serve__pair b {
+    color: var(--brass-bright);
+    font-size: 0.68rem;
+    font-weight: 600;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+  }
+
+  .fx-serve__facts {
+    grid-area: facts;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--space-4);
+    border-top: 1px solid rgb(243 232 215 / 0.24);
+    padding-top: var(--space-5);
+  }
+
+  .fx-serve__facts li {
+    display: grid;
+    gap: 4px;
+  }
+
+  .fx-serve__facts strong {
+    font-family: var(--font-display);
+    font-weight: 500;
+    font-size: clamp(1.5rem, 2.6vw, 2.3rem);
+    line-height: 1;
+    color: var(--brass-bright);
+  }
+
+  .fx-serve__facts span {
+    color: color-mix(in srgb, var(--bone) 68%, transparent);
+    font-size: 0.72rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+  }
+
+  .fx-serve__art {
+    grid-area: art;
+    justify-self: center;
+    width: min(100%, 300px);
+    filter: drop-shadow(0 30px 50px rgb(0 0 0 / 0.45));
+  }
+
+  .fx-serve__art svg {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+
   /* ---------- B2B band ---------- */
   .fx-b2b {
     position: relative;
@@ -2517,6 +2670,50 @@ const messages = {
 
     .fx-block__art :global(img) {
       width: min(56vw, 260px);
+    }
+
+    .fx-serve__inner {
+      grid-template-columns: minmax(0, 1fr);
+      grid-template-areas:
+        'copy'
+        'art'
+        'facts';
+      justify-items: center;
+      text-align: center;
+      row-gap: var(--space-5);
+    }
+
+    .fx-serve__copy {
+      justify-items: center;
+    }
+
+    .fx-serve__copy :global(h2),
+    .fx-serve__body {
+      margin-inline: auto;
+    }
+
+    .fx-serve__pair {
+      justify-content: center;
+      text-align: center;
+    }
+
+    .fx-serve__art {
+      width: min(58vw, 230px);
+    }
+
+    .fx-serve__facts {
+      width: 100%;
+      gap: var(--space-2);
+    }
+
+    .fx-serve__facts strong {
+      font-size: clamp(1.15rem, 5.6vw, 1.6rem);
+      white-space: nowrap;
+    }
+
+    .fx-serve__facts span {
+      font-size: 0.62rem;
+      letter-spacing: 0.08em;
     }
 
     .fx-b2b__inner {

@@ -5,7 +5,10 @@
     "style": "Helles Lager",
     "abv": 5.1,
     "ibu": 22,
-    "format": { "es": "Lata 355 ml · Barril", "en": "355 ml can · Keg" },
+    "format": {
+      "es": "Lata 355 ml · Barril",
+      "en": "355 ml can · Keg"
+    },
     "description": {
       "es": "Dorada, ligera y refrescante, con carbonatación moderada. Una lager clásica para un día caluroso.",
       "en": "Golden, light and refreshing, with moderate carbonation. A classic lager for a hot day."
@@ -24,7 +27,10 @@
     "style": "Blonde Ale",
     "abv": 8,
     "ibu": 21,
-    "format": { "es": "Lata 355 ml · Barril", "en": "355 ml can · Keg" },
+    "format": {
+      "es": "Lata 355 ml · Barril",
+      "en": "355 ml can · Keg"
+    },
     "description": {
       "es": "Clara, fresca y de cuerpo medio, con notas de miel de azahar.",
       "en": "Bright, fresh and medium-bodied, with orange-blossom honey notes."
@@ -43,7 +49,10 @@
     "style": "Irish Stout",
     "abv": 5.5,
     "ibu": 36,
-    "format": { "es": "Lata 355 ml · Barril", "en": "355 ml can · Keg" },
+    "format": {
+      "es": "Lata 355 ml · Barril",
+      "en": "355 ml can · Keg"
+    },
     "description": {
       "es": "Seca y ligeramente carbonatada, con café y chocolate de la malta tostada. Una receta de pub inglés.",
       "en": "Dry and lightly carbonated, with coffee and chocolate from roasted malt. A proper English pub recipe."
@@ -62,7 +71,10 @@
     "style": "APA Rye",
     "abv": 6.2,
     "ibu": 50,
-    "format": { "es": "Lata 355 ml · Barril", "en": "355 ml can · Keg" },
+    "format": {
+      "es": "Lata 355 ml · Barril",
+      "en": "355 ml can · Keg"
+    },
     "description": {
       "es": "Especiada por el centeno, equilibrada con lúpulo floral y cítrico.",
       "en": "Rye spice balanced by floral and citrus American hops."
@@ -81,7 +93,10 @@
     "style": "NEIPA",
     "abv": null,
     "ibu": null,
-    "format": { "es": "Lata 355 ml · Barril", "en": "355 ml can · Keg" },
+    "format": {
+      "es": "Lata 355 ml · Barril",
+      "en": "355 ml can · Keg"
+    },
     "description": {
       "es": "Turbia, amarillo pajizo, con mango, guayaba y maracuyá. Amargura ligera.",
       "en": "Hazy straw yellow, with mango, guava and passion fruit. Light bitterness."
@@ -100,7 +115,10 @@
     "style": "Sweet Mead",
     "abv": 11.5,
     "ibu": null,
-    "format": { "es": "Lata 355 ml · Barril", "en": "355 ml can · Keg" },
+    "format": {
+      "es": "Lata 355 ml · copa 90–120 ml",
+      "en": "355 ml can · 90–120 ml pour"
+    },
     "description": {
       "es": "Dulzor balanceado con acidez ligera. Aromas florales, cera de abeja, miel y cítricos.",
       "en": "Sweetness balanced by light acidity. Floral aromas, beeswax, honey and citrus."

@@ -130,13 +130,58 @@
         "en": "Put mead on your list."
       },
       "body": {
-        "es": "Hoteles, restaurantes, bares y distribuidores: pide muestra y precios por volumen.",
-        "en": "Hotels, restaurants, bars and distributors: ask for samples and volume pricing."
+        "es": "Hoteles, restaurantes, bares y distribuidores: pide muestra y precios por volumen. En enero de 2027 llegamos a Tijuana: La Cacho, Revolución y Zona Río.",
+        "en": "Hotels, restaurants, bars and distributors: ask for samples and volume pricing. In January 2027 we arrive in Tijuana: La Cacho, Revolución and Zona Río."
       }
     },
     "detailLabel": {
       "es": "Ver ficha y formatos",
       "en": "See product details"
+    },
+    "serving": {
+      "eyebrow": {
+        "es": "Cómo se sirve",
+        "en": "How to serve"
+      },
+      "title": {
+        "es": "En copa. No en tarro.",
+        "en": "In a glass. Not from the can."
+      },
+      "body": {
+        "es": "La hidromiel dulce se sirve como un vino blanco dulce: en copa de 90–120 ml. Una lata de 355 ml da para 3–4 copas.",
+        "en": "Sweet mead is poured like a sweet white wine: into a 90–120 ml glass. One 355 ml can serves 3–4 glasses."
+      },
+      "pairingLabel": {
+        "es": "Va con",
+        "en": "Pairs with"
+      },
+      "pairing": {
+        "es": "patés, quesos suaves, carne blanca a la plancha y pasta.",
+        "en": "pâtés, soft cheeses, grilled white meat and pasta."
+      },
+      "facts": [
+        {
+          "value": "90–120 ml",
+          "label": {
+            "es": "por copa",
+            "en": "per glass"
+          }
+        },
+        {
+          "value": "3–4",
+          "label": {
+            "es": "copas por lata",
+            "en": "glasses per can"
+          }
+        },
+        {
+          "value": "11.5%",
+          "label": {
+            "es": "ABV",
+            "en": "ABV"
+          }
+        }
+      ]
     }
   }
 }

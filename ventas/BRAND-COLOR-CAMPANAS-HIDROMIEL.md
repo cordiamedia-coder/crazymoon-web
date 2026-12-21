@@ -14,7 +14,7 @@
 - **Categoría nueva, no peldaño a peldaño:** la categoría no existe en Tijuana; como dice Ries & Trout, si no eres primero, crea una categoría (`wiki/conceptos/posicionamiento.md`).
 - **Una palabra en la mente:** **“hidromiel”** (si alguien dice «quiere un vino dulce raro», que salga la luna). Ley 5 (Enfoque) y Ley 6 (Exclusividad).
 - **Franqueza que vende (Ley 15):** «Es dulce, y no es cerveza» dicho sin disculpa; la debilidad admitida se vuelve credibilidad (`wiki/temas/marketing.md`).
-- **B2B (para la barra):** «pone **$150–$200 la copa**; le cuesta **$126 la lata**; 5 copas por lata; 0 competencia local; se sirve en 30 segundos».
+- **B2B (para la barra):** «pone **$150–$200 la copa**; le cuesta **$126 la lata** (rinde 3–4 copas); se sirve en 30 segundos».
 
 ### Jerarquía de mensajes
 1. Inicial: **“No es cerveza. Es hidromiel.”** (ES) / **“Not beer. Mead.”** (EN)
