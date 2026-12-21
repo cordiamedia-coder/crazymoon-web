@@ -1,0 +1,1 @@
+const n=Math.PI*2,s=(e,a,t)=>Math.min(t,Math.max(a,e)),o=e=>1-Math.pow(1-e,3);function c(e){let a=e>>>0;return()=>{a=a+1831565813|0;let t=Math.imul(a^a>>>15,1|a);return t=t+Math.imul(t^t>>>7,61|t)^t,((t^t>>>14)>>>0)/4294967296}}const m={ink:"#07060b",bone:"#f3e8d7",muted:"#a79e8f",brass:"#c9a227",moon:"#bfe3f2"};export{m as C,n as T,s as c,o as e,c as m};
