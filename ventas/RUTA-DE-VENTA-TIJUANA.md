@@ -49,6 +49,10 @@
 | 5 | **Lion Fish** | Cacho | [abrir](https://www.google.com/maps/search/?api=1&query=32.52597,-117.02337) | mariscos; picante/cítrico + floral |
 | 6 | **Cervecería Madero** | Av. Colima 2393 · 664 207 8132 | [abrir](https://www.google.com/maps/search/?api=1&query=32.52171,-117.02923) | cervecería con barra; público afin |
 
+**Recorrido por calles (tramos):**
+1 → 2: Avenida Guanajuato → Blvd. Agua Caliente → Avenida Unión (0.3 km) · 2 → 3: Avenida Unión → Calle 12 → Avenida Camino Nuevo → Calle Río Suchiate (0.3 km) · 3 → 4: Río Suchiate → Avenida Río Balsas → Blvd. Agua Caliente → Av. Guanajuato → Av. Brasil (1.1 km) · 4 → 5: Av. Brasil → Av. Ensenada → Av. Andrés Quintana Roo → Av. Juan Sarabia → Av. Independencia → C. Guadalupe Victoria → Av. Erasmo Castellanos (1.5 km) · 5 → 6: Av. Erasmo Castellanos → C. Plutarco Elías Calles → Av. Sirak Baloyan → Av. Colima → Av. Brasil (1.0 km).
+**Total: 4.2 km por calles · 8 min conduciendo sin tráfico.**
+
 **Suplente:** Baja BBQ Pitt (parrilla, Calle 11).
 **Horario sugerido:** 11:00–14:00 (barra cerrada, encargado disponible).
 **Ventana:** 3.4 km rectos ≈ **9–12 km recorridos** en una salida de ~3 h con este orden.
@@ -65,6 +69,10 @@
 | 4 | **Black Box Tijuana** | Av. A – Revolución 1217 | [abrir](https://www.google.com/maps/search/?api=1&query=32.53074,-117.03665) | barra de cóctelería |
 | 5 | **Dandy del Sur** | Calle Flores Magón 8267 | [abrir](https://www.google.com/maps/search/?api=1&query=32.53117,-117.03549) | bar clásico de la zona |
 | 6 | **Mestizo Tasting Room** | Flores Magón | [abrir](https://www.google.com/maps/search/?api=1&query=32.53095,-117.03518) | tasting room = cata |
+
+**Recorrido por calles (tramos):**
+1 → 2: Av. Ignacio Zaragoza → Av. Constitución → Av. Juan Sarabia → Av. Revolución → Blvd. Agua Caliente (1.7 km) · 2 → 3: Blvd. Agua Caliente → Av. Miguel Negrete → C. Hermenegildo Galeana (1.5 km) · 3 → 4: C. Hermenegildo Galeana → Av. Constitución → C. Flores Magón (0.6 km) · 4 → 5 → 6: C. Flores Magón (0.2 km).
+**Total: 4.0 km por calles · 7 min conduciendo sin tráfico.**
 
 **Suplentes:** Tropic's Bar, Chez (Flores Magón), Cervecería Bigou.
 **Horario sugerido:** 16:00–18:00 (antes de apertura) o 11:00–14:00.
