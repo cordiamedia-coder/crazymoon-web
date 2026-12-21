@@ -7,6 +7,9 @@ import ConsentAnalytics from '../components/consent/ConsentAnalytics.astro';
 import { absolute, withBase } from '../lib/paths';
 import { routes, beerPath, type Lang, type PageKey } from '../lib/i18n';
 import { site } from '../data/site';
+import frauncesNormal from '@fontsource-variable/fraunces/files/fraunces-latin-wght-normal.woff2?url';
+import frauncesItalic from '@fontsource-variable/fraunces/files/fraunces-latin-wght-italic.woff2?url';
+import groteskNormal from '@fontsource-variable/space-grotesk/files/space-grotesk-latin-wght-normal.woff2?url';
 
 interface Props {
   lang: Lang;
@@ -80,6 +83,9 @@ const json = JSON.stringify(graphs).replace(/</g, '\\u003c');
     {!canonicalPath && <link rel="alternate" hreflang="x-default" href={absolute(page === 'beers' && beerSlug ? beerPath(beerSlug, 'es') : routes[page].es)} />}
     <meta name="theme-color" content="#07060B" />
     <link rel="icon" href={withBase('/favicon.svg')} type="image/svg+xml" />
+    <link rel="preload" as="font" type="font/woff2" href={frauncesNormal} crossorigin />
+    <link rel="preload" as="font" type="font/woff2" href={frauncesItalic} crossorigin />
+    <link rel="preload" as="font" type="font/woff2" href={groteskNormal} crossorigin />
 
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="Crazy Moon Brewing" />

@@ -45,6 +45,10 @@
 - `site.store` al listado válido de la tienda (`/store/c1/Featured_Products.html`, 200) → se acabó el 404 de «Tienda».
 - `beers.json`: «Miel multiflor» → **multifloral** (ficha de hidromiel).
 
+**Rendimiento (extra, tras la ronda 5)**
+- Preload de las 3 fuentes críticas (Fraunces normal/italic, Space Grotesk) en `<head>` → CLS 0.049→**0** en 4G simulado; LCP ≈1.8–2.0 s con 4G + CPU 2×. `fetchpriority="high"` + `loading="eager"` en la lata del hero.
+- `grep preload` en vivo: 3 `<link rel="preload" as="font">`.
+
 **Rendimiento medido (local, sin comprimir)**: 19 peticiones, 371 KB, load 857 ms a 390 px DPR 2; en Hostinger 0.30 s TTFB.
 
 ## Pendiente / decisión del dueño
