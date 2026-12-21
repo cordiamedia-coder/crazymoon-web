@@ -29,6 +29,9 @@
 
 **Rejilla de 6 latas** — cada lata muestra **nombre + ABV + estilo** (Fraunces + mono) y la NEIPA (sin ABV publicado) ya no muestra «— ·». El bloque dejó de ser `aria-hidden` (ahora es contenido legible).
 
+**Rotura de la repetición (estética)**
+- Bloque 03 «Paciencia» ya no repite la lata: ahora es una **composición tipográfica** con «11.5%» gigante en óxido, anillo, número 03 de fondo y leyenda «Lata 355 ml · en copa de 90–120 ml». Los bloques 01 y 02 siguen con lata;
+
 **Recorrido**
 - Home 8,423 → **7,822 px** (−600, antes de la ronda 2 eran 8,616).
 - Pin 240vh → **128vh** (1,080 px, −29 % → antes 2,026).
