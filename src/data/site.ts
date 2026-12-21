@@ -22,7 +22,7 @@ export const site = {
   },
   addressLine: 'Av. Miguel Hidalgo 106 A, Centro, 72760 Cholula, Puebla',
   maps: 'https://www.google.com/maps/search/?api=1&query=Av.+Miguel+Hidalgo+106+A%2C+Centro%2C+72760+Cholula%2C+Puebla',
-  store: 'https://www.crazymoon.com.mx/store/',
+  store: 'https://www.crazymoon.com.mx/store/c1/Featured_Products.html',
   hours: [
     { day: { es: 'Lunes', en: 'Monday' }, value: { es: 'Cerrado', en: 'Closed' } },
     { day: { es: 'Martes', en: 'Tuesday' }, value: { es: '14:00–22:00', en: '2 pm–10 pm' } },

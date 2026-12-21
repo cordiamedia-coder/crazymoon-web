@@ -35,8 +35,10 @@ body::after {
   inset: 0;
   z-index: 90;
   pointer-events: none;
-  opacity: 0.05;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.55'/%3E%3C/svg%3E");
+  opacity: 0.7;
+  background-image: var(--grain-fine);
+  background-size: 140px 140px;
+  mix-blend-mode: soft-light;
 }
 
 img,
@@ -148,7 +150,7 @@ section[id],
 
 .eyebrow {
   font-family: var(--font-mono);
-  font-size: 0.72rem;
+  font-size: 0.78rem;
   font-weight: 400;
   letter-spacing: 0.16em;
   text-transform: uppercase;
@@ -174,8 +176,8 @@ section[id],
 }
 
 .rule {
-  height: 1px;
-  background: var(--line);
+  height: 2px;
+  background: var(--brass-brush), var(--line);
   border: 0;
   margin: 0;
 }
@@ -189,7 +191,7 @@ section[id],
   padding: 14px 22px;
   border: 1px solid transparent;
   font-family: var(--font-mono);
-  font-size: 0.74rem;
+  font-size: 0.78rem;
   letter-spacing: 0.12em;
   text-transform: uppercase;
   text-decoration: none;
@@ -230,7 +232,7 @@ section[id],
 
 .btn--sm {
   padding: 10px 14px;
-  font-size: 0.68rem;
+  font-size: 0.78rem;
 }
 
 .pill {
@@ -241,10 +243,16 @@ section[id],
   border: 1px solid var(--line-strong);
   border-radius: 999px;
   font-family: var(--font-mono);
-  font-size: 0.68rem;
+  font-size: 0.78rem;
   letter-spacing: 0.1em;
   text-transform: uppercase;
   color: var(--muted);
+}
+
+.foot-link {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
 }
 
 .skip-link {
@@ -256,7 +264,7 @@ section[id],
   background: var(--bone);
   color: var(--ink);
   font-family: var(--font-mono);
-  font-size: 0.75rem;
+  font-size: 0.78rem;
   text-transform: uppercase;
 }
 
@@ -303,9 +311,10 @@ section[id],
 .link-arrow {
   display: inline-flex;
   align-items: center;
+  min-height: 44px;
   gap: var(--space-2);
   font-family: var(--font-mono);
-  font-size: 0.72rem;
+  font-size: 0.78rem;
   letter-spacing: 0.12em;
   text-transform: uppercase;
   text-decoration: none;
@@ -325,8 +334,12 @@ section[id],
 }
 
 .link-arrow::after {
-  content: '↗';
-  font-family: var(--font-body);
+  content: '';
+  width: 0.5em;
+  height: 0.5em;
+  border-top: 1.5px solid currentColor;
+  border-right: 1.5px solid currentColor;
+  transform: translateY(0.06em) rotate(45deg);
 }
 
 /* Age gate */
@@ -353,8 +366,13 @@ html.age-ok #age-gate {
   text-align: center;
 }
 
+.age-card {
+  background-image: var(--grain-coarse), radial-gradient(120% 80% at 50% 0%, rgb(201 162 39 / 0.1), transparent 60%);
+  background-size: 180px 180px, auto;
+}
+
 .age-card img {
-  width: 84px;
+  width: 104px;
   margin: 0 auto var(--space-6);
 }
 
@@ -389,7 +407,7 @@ html.age-ok #age-gate {
   padding-right: 2.5rem;
   animation: marquee 46s linear infinite;
   font-family: var(--font-mono);
-  font-size: 0.72rem;
+  font-size: 0.78rem;
   letter-spacing: 0.18em;
   text-transform: uppercase;
   color: var(--brass);
