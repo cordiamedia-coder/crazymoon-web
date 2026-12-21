@@ -325,10 +325,12 @@ const messages = {
           <p class="eyebrow reveal" style="--reveal-delay: 0ms">{step.step} / 03 · {step.word[lang]}</p>
           <SplitText as="h2" text={step.title[lang]} />
           <p class="fx-block__body reveal" style="--reveal-delay: 120ms">{step.body[lang]}</p>
-          <div class="fx-block__stat reveal" style="--reveal-delay: 220ms">
-            <strong>{blockProof[index].value}</strong>
-            <span class="mono">{blockProof[index].label[lang]}</span>
-          </div>
+          {index !== 2 && (
+            <div class="fx-block__stat reveal" style="--reveal-delay: 220ms">
+              <strong>{blockProof[index].value}</strong>
+              <span class="mono">{blockProof[index].label[lang]}</span>
+            </div>
+          )}
         </div>
         {index === 2 ? (
           <div class="fx-block__art fx-block__art--type reveal" aria-hidden="true" style="--reveal-delay: 140ms">
