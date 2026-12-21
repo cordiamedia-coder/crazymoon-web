@@ -1,0 +1,13 @@
+ruta,orden,nombre,tipo,cocina,direccion,lat,lon,telefono,web,google_maps
+La Cacho,1,Almanara Cacho,restaurante,libanesa,Av. Guanajuato 2350,32.52121,-117.02542,+52 664 906 0367,,"https://www.google.com/maps/search/?api=1&query=32.52121,-117.02542"
+La Cacho,2,Anitas Place,restaurante,regional,Blvd. Agua Caliente,32.52247,-117.02490,,,"https://www.google.com/maps/search/?api=1&query=32.52247,-117.02490"
+La Cacho,3,Asador Pamplona,restaurante,española,Rio Suchiate,32.52448,-117.02398,,,"https://www.google.com/maps/search/?api=1&query=32.52448,-117.02398"
+La Cacho,4,Lorca,restaurante,española,,32.52164,-117.03007,,,"https://www.google.com/maps/search/?api=1&query=32.52164,-117.03007"
+La Cacho,5,Lion Fish,restaurante,mariscos,,32.52597,-117.02337,,,"https://www.google.com/maps/search/?api=1&query=32.52597,-117.02337"
+La Cacho,6,Cervecería Madero,bar,cervecería,Av. Colima 2393,32.52171,-117.02923,+52 664 207 8132,,"https://www.google.com/maps/search/?api=1&query=32.52171,-117.02923"
+Revolución,1,Vittorio's,restaurante,italiana,Av. Revolución,32.52704,-117.03621,,,"https://www.google.com/maps/search/?api=1&query=32.52704,-117.03621"
+Revolución,2,La Telefónica GastroPark,restaurante,gastro park,,32.52316,-117.02812,,,"https://www.google.com/maps/search/?api=1&query=32.52316,-117.02812"
+Revolución,3,Tajima,restaurante,sushi,Av. Revolución 1356,32.52999,-117.03620,+52 664 971 3132,,"https://www.google.com/maps/search/?api=1&query=32.52999,-117.03620"
+Revolución,4,Black Box Tijuana,bar,cóctelería,Av. A - Revolución 1217,32.53074,-117.03665,,,"https://www.google.com/maps/search/?api=1&query=32.53074,-117.03665"
+Revolución,5,Dandy del Sur,bar,,Flores Magón 8267,32.53117,-117.03549,,,"https://www.google.com/maps/search/?api=1&query=32.53117,-117.03549"
+Revolución,6,Mestizo Tasting Room,bar,tasting room,Flores Magón,32.53095,-117.03518,,,"https://www.google.com/maps/search/?api=1&query=32.53095,-117.03518"
