@@ -47,6 +47,17 @@ gh repo create cordiamedia-coder/crazymoon-web --public --source=. --push
 gh api --method POST repos/cordiamedia-coder/crazymoon-web/pages -f 'source[branch]=gh-pages' -f 'source[path]=/'
 ```
 
+## Endpoint B2B en Hostinger (PHP)
+
+El formulario de `/socios/` hace `POST {base}/api/b2b-lead`. En Hostinger no corre la función serverless de Vercel, así que se publica `public/api/b2b-lead.php` (mismas reglas de validación que `server/b2b-lead.mjs`: honeypot, `elapsedMs < 1500`, rate-limit 5/10 min por IP, CORS). `.htaccess` reescribe `api/b2b-lead` → `api/b2b-lead.php`.
+
+- **Config fuera de `public_html`:** `~/leads/b2b-config.php` (0600) con `lead_to`, `smtp_user`, `smtp_pass`, `telegram_token`, `telegram_chat`. Sin ese archivo cae a `mail()` de Hostinger (no sirve para Gmail: el dominio no tiene SPF/DKIM).
+- **Correo:** por SMTP de Gmail (`smtp.gmail.com:587`, STARTTLS + AUTH LOGIN) con contraseña de aplicación; plantilla HTML de marca con botones de WhatsApp/correo. Cae en `cordiamedia@gmail.com`.
+- **Aviso instantáneo:** Telegram (`notifyTelegram`), chat de Jhona.
+- **Registro:** cada lead se añade a `~/leads/b2b-leads.jsonl` (fuera de `public_html`).
+- **Probar a mano:** `curl -s -X POST -H 'Content-Type: application/json' -d '{"name":"Prueba","company":"X","businessType":"bar-restaurante","city":"Tijuana","email":"a@b.com","phone":"6641234567","consent":true,"elapsedMs":4000}' https://luxnovalab.shop/crazymoon/api/b2b-lead` → `{"ok":true,"mailed":true,"via":"smtp","telegram":true}`.
+- **Si el correo falla:** revisa `~/leads/b2b-config.php` (código de aplicación revocado = `235` error de auth) y `~/.logs/mail.log`.
+
 ## Cambios de contenido
 
 - **Cervezas:** `src/data/beers.json` (nombre, ABV/IBU, ingredientes, imagen, link de tienda). La NEIPA debe mantener `abv: null` hasta que el cliente publique el dato.
