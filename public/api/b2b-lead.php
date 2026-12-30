@@ -12,8 +12,21 @@
 
 declare(strict_types=1);
 
-const LEAD_TO = 'cordiamedia@gmail.com';
-const LEAD_FROM = 'Crazy Moon <no-reply@luxnovalab.shop>';
+// Config fuera de public_html (buzón destino + bot de Telegram para el aviso instantáneo)
+$config = [];
+$configFile = dirname(__DIR__, 5) . '/leads/b2b-config.php';
+if (is_file($configFile)) {
+  $loaded = include $configFile;
+  if (is_array($loaded)) {
+    $config = $loaded;
+  }
+}
+define('LEAD_TO', $config['lead_to'] ?? 'cordiamedia@gmail.com');
+define('LEAD_FROM', $config['lead_from'] ?? 'Crazy Moon <no-reply@luxnovalab.shop>');
+define('TELEGRAM_TOKEN', $config['telegram_token'] ?? '');
+define('TELEGRAM_CHAT', $config['telegram_chat'] ?? '');
+define('SMTP_USER', $config['smtp_user'] ?? '');
+define('SMTP_PASS', $config['smtp_pass'] ?? '');
 const BUSINESS_TYPES = ['hotel', 'centro-comercial', 'bar-restaurante', 'distribuidor', 'otro'];
 const VOLUMES = ['por-definir', 'menos-100l', '100-500l', '500-1500l', 'mas-1500l'];
 const BUSINESS_LABELS = [
@@ -178,6 +191,166 @@ function validateLead(array $input): array
   ];
 }
 
+function smtpSend(string $to, string $subject, string $body, string $replyTo, string $html = ''): bool
+{
+  $host = 'smtp.gmail.com';
+  $port = 587;
+  $ctx = stream_context_create(['ssl' => ['verify_peer' => true, 'verify_peer_name' => true, 'SNI_enabled' => true, 'peer_name' => $host]]);
+  $fp = @stream_socket_client("tcp://$host:$port", $errno, $errstr, 12, STREAM_CLIENT_CONNECT, $ctx);
+  if (!$fp) {
+    return false;
+  }
+  stream_set_timeout($fp, 12);
+
+  $read = static function () use ($fp): string {
+    $data = '';
+    while (($line = fgets($fp, 1024)) !== false) {
+      $data .= $line;
+      if (strlen($line) < 4 || $line[3] === ' ') break;
+    }
+    return $data;
+  };
+  $cmd = static function (string $line) use ($fp, $read): string {
+    fwrite($fp, $line . "\r\n");
+    return $read();
+  };
+  $ok = static fn(string $resp, string $code): bool => str_starts_with(trim($resp), $code);
+
+  if (!$ok($read(), '220')) { fclose($fp); return false; }
+  $ehlo = $cmd('EHLO crazymoon.local');
+  if (!$ok($ehlo, '250')) { fclose($fp); return false; }
+  if (!$ok($cmd('STARTTLS'), '220')) { fclose($fp); return false; }
+  if (!@stream_socket_enable_crypto($fp, true, STREAM_CRYPTO_METHOD_TLS_CLIENT)) { fclose($fp); return false; }
+  if (!$ok($cmd('EHLO crazymoon.local'), '250')) { fclose($fp); return false; }
+  if (!$ok($cmd('AUTH LOGIN'), '334')) { fclose($fp); return false; }
+  if (!$ok($cmd(base64_encode(SMTP_USER)), '334')) { fclose($fp); return false; }
+  if (!$ok($cmd(base64_encode(SMTP_PASS)), '235')) { fclose($fp); return false; }
+  if (!$ok($cmd('MAIL FROM:<' . SMTP_USER . '>'), '250')) { fclose($fp); return false; }
+  if (!$ok($cmd('RCPT TO:<' . $to . '>'), '250')) { fclose($fp); return false; }
+  if (!$ok($cmd('DATA'), '354')) { fclose($fp); return false; }
+
+  $domain = substr(strrchr(SMTP_USER, '@'), 1) ?: 'crazymoon.local';
+  $headers = implode("\r\n", [
+    'Date: ' . date('r'),
+    'From: Crazy Moon <' . SMTP_USER . '>',
+    'To: <' . $to . '>',
+    'Reply-To: ' . $replyTo,
+    'Subject: =?UTF-8?B?' . base64_encode($subject) . '?=',
+    'Message-ID: <' . bin2hex(random_bytes(12)) . '@' . $domain . '>',
+    'MIME-Version: 1.0',
+  ]);
+  if ($html !== '') {
+    $boundary = 'cm-' . bin2hex(random_bytes(8));
+    $headers .= "\r\n" . 'Content-Type: multipart/alternative; boundary="' . $boundary . '"';
+    $message = $headers . "\r\n\r\n"
+      . '--' . $boundary . "\r\n"
+      . 'Content-Type: text/plain; charset=UTF-8' . "\r\n"
+      . 'Content-Transfer-Encoding: 8bit' . "\r\n\r\n"
+      . str_replace("\n", "\r\n", $body) . "\r\n"
+      . '--' . $boundary . "\r\n"
+      . 'Content-Type: text/html; charset=UTF-8' . "\r\n"
+      . 'Content-Transfer-Encoding: 8bit' . "\r\n\r\n"
+      . $html . "\r\n"
+      . '--' . $boundary . '--';
+  } else {
+    $headers .= "\r\n" . 'Content-Type: text/plain; charset=UTF-8' . "\r\n" . 'Content-Transfer-Encoding: 8bit';
+    $message = $headers . "\r\n\r\n" . str_replace("\n", "\r\n", $body);
+  }
+  $message = preg_replace('/^\./m', '..', $message);
+  fwrite($fp, $message . "\r\n.\r\n");
+  $accepted = $ok($read(), '250');
+  @$cmd('QUIT');
+  fclose($fp);
+  return $accepted;
+}
+
+function leadHtml(array $data, string $createdAt): string
+{
+  $row = static function (string $label, string $value): string {
+    return '<tr>'
+      . '<td style="padding:9px 14px 9px 0;font:600 12px/1.4 Georgia,serif;letter-spacing:.14em;text-transform:uppercase;color:#9C8F79;white-space:nowrap;vertical-align:top;">' . $label . '</td>'
+      . '<td style="padding:9px 0;font:400 16px/1.45 Georgia,serif;color:#F3EADB;vertical-align:top;">' . $value . '</td>'
+      . '</tr>';
+  };
+  $e = static fn(string $v): string => htmlspecialchars($v, ENT_QUOTES, 'UTF-8');
+  $business = $e(BUSINESS_LABELS[$data['businessType']] ?? $data['businessType']);
+  $volume = $e(VOLUME_LABELS[$data['volume']] ?? $data['volume']);
+  $utm = $e(implode(' / ', array_filter([$data['utmSource'], $data['utmMedium'], $data['utmCampaign']])) ?: '—');
+  $digits = preg_replace('/\D/', '', $data['phone']);
+  $wa = $digits !== '' ? 'https://wa.me/' . (strlen($digits) === 10 ? '52' . $digits : $digits) : '';
+  $msg = $e($data['message'] !== '' ? $data['message'] : '—');
+
+  $html = '<!doctype html><html lang="es"><body style="margin:0;padding:24px;background:#0E0C15;">';
+  $html .= '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:600px;margin:0 auto;background:#15121E;border:1px solid #2A2438;border-radius:14px;">';
+  $html .= '<tr><td style="padding:26px 28px 10px;">'
+        . '<div style="font:700 12px/1.4 Georgia,serif;letter-spacing:.22em;text-transform:uppercase;color:#C9A227;">Crazy Moon · Socios</div>'
+        . '<div style="margin-top:10px;font:700 28px/1.15 Georgia,serif;color:#F3EADB;">Nuevo lead B2B</div>'
+        . '<div style="margin-top:6px;font:400 15px/1.4 Georgia,serif;color:#A79E8F;">' . $e($data['company']) . ' · ' . $e($data['city']) . '</div>'
+        . '</td></tr>';
+  $html .= '<tr><td style="padding:8px 28px 4px;"><table role="presentation" width="100%" cellpadding="0" cellspacing="0">'
+        . $row('Nombre', $e($data['name']))
+        . $row('Negocio', $business)
+        . $row('Volumen', $volume)
+        . $row('Correo', '<a href="mailto:' . $e($data['email']) . '" style="color:#F3EADB;">' . $e($data['email']) . '</a>')
+        . $row('Teléfono', '<a href="tel:' . $e($data['phone']) . '" style="color:#F3EADB;">' . $e($data['phone']) . '</a>')
+        . $row('Mensaje', $msg)
+        . $row('Origen', $utm)
+        . '</table></td></tr>';
+  $html .= '<tr><td style="padding:14px 28px 26px;">';
+  if ($wa !== '') {
+    $html .= '<a href="' . $wa . '" style="display:inline-block;padding:12px 20px;margin-right:10px;border-radius:999px;background:#C9A227;color:#0E0C15;font:700 14px/1 Arial,sans-serif;text-decoration:none;">Responder por WhatsApp</a>';
+  }
+  $html .= '<a href="mailto:' . $e($data['email']) . '?subject=' . rawurlencode('Crazy Moon · ' . $data['company']) . '" style="display:inline-block;padding:12px 20px;border-radius:999px;border:1px solid #3A3350;color:#F3EADB;font:700 14px/1 Arial,sans-serif;text-decoration:none;">Responder por correo</a>';
+  $html .= '</td></tr>';
+  $html .= '<tr><td style="padding:14px 28px 22px;border-top:1px solid #2A2438;font:400 12px/1.5 Georgia,serif;color:#8A7F6E;">'
+        . 'Recibido ' . $e($createdAt) . ' desde luxnovalab.shop/crazymoon/socios · también quedó guardado en el servidor.'
+        . '</td></tr>';
+  $html .= '</table></body></html>';
+  return $html;
+}
+
+function notifyTelegram(array $data, string $createdAt): bool
+{
+  if (TELEGRAM_TOKEN === '' || TELEGRAM_CHAT === '') {
+    return false;
+  }
+  $business = BUSINESS_LABELS[$data['businessType']] ?? $data['businessType'];
+  $volume = VOLUME_LABELS[$data['volume']] ?? $data['volume'];
+  $lines = [
+    '🔔 Nuevo lead B2B · ' . $data['company'],
+    '',
+    '👤 ' . $data['name'],
+    '🏢 ' . $business . ' · ' . $data['city'],
+    '📦 ' . $volume,
+    '✉️ ' . $data['email'] . ' · ' . $data['phone'],
+  ];
+  if ($data['message'] !== '') {
+    $lines[] = '';
+    $lines[] = '💬 ' . $data['message'];
+  }
+  $utm = array_filter([$data['utmSource'], $data['utmMedium'], $data['utmCampaign']]);
+  if ($utm) {
+    $lines[] = '📈 ' . implode(' / ', $utm);
+  }
+  $lines[] = '';
+  $lines[] = '🕒 ' . $createdAt;
+
+  $ch = curl_init('https://api.telegram.org/bot' . TELEGRAM_TOKEN . '/sendMessage');
+  curl_setopt_array($ch, [
+    CURLOPT_POST => true,
+    CURLOPT_RETURNTRANSFER => true,
+    CURLOPT_TIMEOUT => 8,
+    CURLOPT_POSTFIELDS => http_build_query([
+      'chat_id' => TELEGRAM_CHAT,
+      'text' => implode("\n", $lines),
+      'disable_web_page_preview' => 'true',
+    ]),
+  ]);
+  $ok = curl_exec($ch) !== false;
+  curl_close($ch);
+  return $ok;
+}
+
 $origin = allowedOrigin((string) ($_SERVER['HTTP_ORIGIN'] ?? ''));
 if ($origin !== null) {
   header("Access-Control-Allow-Origin: $origin");
@@ -237,12 +410,25 @@ $lines = [
   'Recibido: ' . $createdAt . ' · IP ' . $ip,
 ];
 $body = implode("\n", $lines);
-$headers = implode("\r\n", [
-  'From: ' . LEAD_FROM,
-  'Reply-To: ' . $data['email'],
-  'Content-Type: text/plain; charset=UTF-8',
-  'MIME-Version: 1.0',
-]);
-$sent = @mail(LEAD_TO, '=?UTF-8?B?' . base64_encode($subject) . '?=', $body, $headers);
+if (SMTP_USER !== '' && SMTP_PASS !== '') {
+  $sent = smtpSend(LEAD_TO, $subject, $body, $data['email'], leadHtml($data, $createdAt));
+  $via = 'smtp';
+} else {
+  $headers = implode("\r\n", [
+    'From: ' . LEAD_FROM,
+    'Reply-To: ' . $data['email'],
+    'Content-Type: text/plain; charset=UTF-8',
+    'MIME-Version: 1.0',
+  ]);
+  $sent = @mail(
+    LEAD_TO,
+    '=?UTF-8?B?' . base64_encode($subject) . '?=',
+    $body,
+    $headers,
+    '-fno-reply@luxnovalab.shop'
+  );
+  $via = 'mail';
+}
+$telegram = notifyTelegram($data, $createdAt);
 
-respond(200, ['ok' => true, 'mailed' => $sent]);
+respond(200, ['ok' => true, 'mailed' => $sent, 'via' => $via, 'telegram' => $telegram]);
