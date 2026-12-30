@@ -182,6 +182,16 @@
           }
         }
       ]
+    },
+    "statement": {
+      "eyebrow": {
+        "es": "Cerveza e hidromiel",
+        "en": "Beer and mead"
+      },
+      "lede": {
+        "es": "Cinco cervezas y una hidromiel, todas hechas en Cholula. La hidromiel abre la carta: miel multifloral de la Huasteca, levadura noruega y paciencia.",
+        "en": "Five beers and one mead, all made in Cholula. The mead opens the lineup: multifloral honey from the Huasteca, Norwegian yeast and patience."
+      }
     }
   }
 }

@@ -158,9 +158,9 @@ const messages = {
   <section class="fx-statement">
     <div class="container fx-statement__inner">
       <div class="fx-statement__copy reveal">
-        <p class="eyebrow">{l.eyebrow[lang]}</p>
+        <p class="eyebrow">{l.statement.eyebrow[lang]}</p>
         <SplitText as="h2" class="fx-statement__title" text={messages.statementTitle[lang]} />
-        <p class="lede">{l.intro[lang]}</p>
+        <p class="lede">{l.statement.lede[lang]}</p>
         <div class="fx-statement__proof">
           {l.proof.map((item) => (
             <div>
@@ -898,6 +898,18 @@ const messages = {
       linear-gradient(160deg, color-mix(in srgb, var(--brass) 7%, var(--ink)) 0%, var(--ink) 62%);
   }
 
+  .fx-hero::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: clamp(90px, 18vh, 220px);
+    z-index: 1;
+    pointer-events: none;
+    background: linear-gradient(180deg, transparent 0%, var(--ink) 96%);
+  }
+
   .fx-hero__bg {
     position: absolute;
     inset: 0;
@@ -1163,7 +1175,21 @@ const messages = {
       linear-gradient(180deg, var(--ink), var(--surface) 60%, var(--ink));
   }
 
+  .fx-statement::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 0;
+    height: clamp(110px, 18vh, 210px);
+    z-index: 0;
+    pointer-events: none;
+    background: linear-gradient(180deg, var(--ink) 0%, transparent 100%);
+  }
+
   .fx-statement__inner {
+    position: relative;
+    z-index: 1;
     display: grid;
     grid-template-columns: 0.95fr 1.05fr;
     gap: clamp(28px, 5vw, 80px);
