@@ -1336,10 +1336,24 @@ const messages = {
   /* ---------- Ticker ---------- */
   .fx-ticker {
     position: relative;
+    background: var(--ink);
+  }
+
+  .fx-ticker::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
     background:
       var(--fx-grain-2),
       color-mix(in srgb, var(--ink) 88%, var(--brass));
-    border-block: 1px solid color-mix(in srgb, var(--brass) 34%, transparent);
+    -webkit-mask-image: linear-gradient(180deg, transparent 0%, #000 32%, #000 68%, transparent 100%);
+    mask-image: linear-gradient(180deg, transparent 0%, #000 32%, #000 68%, transparent 100%);
+  }
+
+  .fx-ticker > * {
+    position: relative;
+    z-index: 1;
   }
 
   .fx-ticker :global(.marquee) {
@@ -1384,7 +1398,7 @@ const messages = {
     background:
       var(--fx-grain),
       radial-gradient(circle at 50% 42%, color-mix(in srgb, var(--pin-accent) 15%, transparent), transparent 46%),
-      linear-gradient(180deg, color-mix(in srgb, var(--moon) 6%, var(--ink)), var(--ink) 80%);
+      linear-gradient(180deg, var(--ink) 0%, color-mix(in srgb, var(--moon) 6%, var(--ink)) 28%, var(--ink) 80%);
   }
 
   .fx-pin__glow {
