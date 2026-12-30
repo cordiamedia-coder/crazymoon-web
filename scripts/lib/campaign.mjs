@@ -232,7 +232,7 @@ export function posterDeliverables(manifest = CAMPAIGN) {
           use: poster.use,
           priority: poster.priority,
           qr: Boolean(poster.qr),
-          cta: poster.kind === 'campaign' ? poster.copy[lang].cta : 'crazymoon.mx',
+          cta: poster.kind === 'campaign' ? poster.copy[lang].cta : 'crazymoon.com.mx',
           ctaUrl: poster.kind === 'campaign' ? poster.copy[lang].ctaUrl : null,
           sourceUrl: `/render/poster/${poster.id}/${lang}/${format}/`,
           output: `public/media/posters/${posterFileName(poster, lang, format)}`,

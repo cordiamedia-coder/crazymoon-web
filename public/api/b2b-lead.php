@@ -303,10 +303,22 @@ function leadHtml(array $data, string $createdAt): string
   $html .= '<a href="mailto:' . $e($data['email']) . '?subject=' . rawurlencode('Crazy Moon · ' . $data['company']) . '" style="display:inline-block;padding:12px 20px;border-radius:999px;border:1px solid #3A3350;color:#F3EADB;font:700 14px/1 Arial,sans-serif;text-decoration:none;">Responder por correo</a>';
   $html .= '</td></tr>';
   $html .= '<tr><td style="padding:14px 28px 22px;border-top:1px solid #2A2438;font:400 12px/1.5 Georgia,serif;color:#8A7F6E;">'
-        . 'Recibido ' . $e($createdAt) . ' desde luxnovalab.shop/crazymoon/socios · también quedó guardado en el servidor.'
+        . 'Recibido ' . $e(mxTime($createdAt)) . ' desde luxnovalab.shop/crazymoon/socios · también quedó guardado en el servidor.'
         . '</td></tr>';
   $html .= '</table></body></html>';
   return $html;
+}
+
+function mxTime(string $iso): string
+{
+  try {
+    $d = new DateTimeImmutable($iso, new DateTimeZone('UTC'));
+    $d = $d->setTimezone(new DateTimeZone('America/Mexico_City'));
+    $months = [1 => 'ene', 2 => 'feb', 3 => 'mar', 4 => 'abr', 5 => 'may', 6 => 'jun', 7 => 'jul', 8 => 'ago', 9 => 'sep', 10 => 'oct', 11 => 'nov', 12 => 'dic'];
+    return $d->format('j') . ' ' . $months[(int) $d->format('n')] . ' ' . $d->format('Y') . ' · ' . $d->format('g:i a') . ' (CDMX)';
+  } catch (Throwable $e) {
+    return $iso;
+  }
 }
 
 function notifyTelegram(array $data, string $createdAt): bool
@@ -333,7 +345,7 @@ function notifyTelegram(array $data, string $createdAt): bool
     $lines[] = '📈 ' . implode(' / ', $utm);
   }
   $lines[] = '';
-  $lines[] = '🕒 ' . $createdAt;
+  $lines[] = '🕒 ' . mxTime($createdAt);
 
   $ch = curl_init('https://api.telegram.org/bot' . TELEGRAM_TOKEN . '/sendMessage');
   curl_setopt_array($ch, [
@@ -407,7 +419,7 @@ $lines = [
   'Mensaje:            ' . ($data['message'] !== '' ? $data['message'] : '—'),
   'Origen (UTM):       ' . (implode(' / ', array_filter([$data['utmSource'], $data['utmMedium'], $data['utmCampaign']])) ?: '—'),
   '',
-  'Recibido: ' . $createdAt . ' · IP ' . $ip,
+  'Recibido: ' . mxTime($createdAt) . ' · IP ' . $ip,
 ];
 $body = implode("\n", $lines);
 if (SMTP_USER !== '' && SMTP_PASS !== '') {

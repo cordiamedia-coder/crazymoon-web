@@ -34,7 +34,7 @@
       "use": "Reels · TikTok · feed · YouTube",
       "priority": "core",
       "scene": "honey-pour",
-      "cta": "CRAZYMOON.MX/HIDROMIEL",
+      "cta": "CRAZYMOON.COM.MX",
       "output": "public/media/spots/hidromiel-es-vertical.mp4",
       "file": "media/spots/hidromiel-es-vertical.mp4"
     },
@@ -50,7 +50,7 @@
       "use": "Reels · TikTok · feed · YouTube",
       "priority": "core",
       "scene": "honey-pour",
-      "cta": "CRAZYMOON.MX/EN/MEAD",
+      "cta": "CRAZYMOON.COM.MX",
       "output": "public/media/spots/hidromiel-en-vertical.mp4",
       "file": "media/spots/hidromiel-en-vertical.mp4"
     },
@@ -66,7 +66,7 @@
       "use": "Reels · TikTok · feed · YouTube",
       "priority": "core",
       "scene": "honey-pour",
-      "cta": "CRAZYMOON.MX/HIDROMIEL",
+      "cta": "CRAZYMOON.COM.MX",
       "output": "public/media/spots/hidromiel-es-feed.mp4",
       "file": "media/spots/hidromiel-es-feed.mp4"
     },
@@ -82,7 +82,7 @@
       "use": "Reels · TikTok · feed · YouTube",
       "priority": "core",
       "scene": "honey-pour",
-      "cta": "CRAZYMOON.MX/EN/MEAD",
+      "cta": "CRAZYMOON.COM.MX",
       "output": "public/media/spots/hidromiel-en-feed.mp4",
       "file": "media/spots/hidromiel-en-feed.mp4"
     },
@@ -98,7 +98,7 @@
       "use": "Reels · TikTok · feed · YouTube",
       "priority": "core",
       "scene": "honey-pour",
-      "cta": "CRAZYMOON.MX/HIDROMIEL",
+      "cta": "CRAZYMOON.COM.MX",
       "output": "public/media/spots/hidromiel-es-horizontal.mp4",
       "file": "media/spots/hidromiel-es-horizontal.mp4"
     },
@@ -114,7 +114,7 @@
       "use": "Reels · TikTok · feed · YouTube",
       "priority": "core",
       "scene": "honey-pour",
-      "cta": "CRAZYMOON.MX/EN/MEAD",
+      "cta": "CRAZYMOON.COM.MX",
       "output": "public/media/spots/hidromiel-en-horizontal.mp4",
       "file": "media/spots/hidromiel-en-horizontal.mp4"
     },
@@ -130,7 +130,7 @@
       "use": "Reels · Stories · feed",
       "priority": "core",
       "scene": "taproom-steam",
-      "cta": "CRAZYMOON.MX/TAPROOM",
+      "cta": "CRAZYMOON.COM.MX",
       "output": "public/media/spots/taproom-es-vertical.mp4",
       "file": "media/spots/taproom-es-vertical.mp4"
     },
@@ -146,7 +146,7 @@
       "use": "Reels · Stories · feed",
       "priority": "core",
       "scene": "taproom-steam",
-      "cta": "CRAZYMOON.MX/EN/TAPROOM",
+      "cta": "CRAZYMOON.COM.MX",
       "output": "public/media/spots/taproom-en-vertical.mp4",
       "file": "media/spots/taproom-en-vertical.mp4"
     },
@@ -162,7 +162,7 @@
       "use": "Reels · Stories · feed",
       "priority": "core",
       "scene": "taproom-steam",
-      "cta": "CRAZYMOON.MX/TAPROOM",
+      "cta": "CRAZYMOON.COM.MX",
       "output": "public/media/spots/taproom-es-feed.mp4",
       "file": "media/spots/taproom-es-feed.mp4"
     },
@@ -178,7 +178,7 @@
       "use": "Reels · Stories · feed",
       "priority": "core",
       "scene": "taproom-steam",
-      "cta": "CRAZYMOON.MX/EN/TAPROOM",
+      "cta": "CRAZYMOON.COM.MX",
       "output": "public/media/spots/taproom-en-feed.mp4",
       "file": "media/spots/taproom-en-feed.mp4"
     },
@@ -194,7 +194,7 @@
       "use": "LinkedIn · WhatsApp · YouTube",
       "priority": "growth",
       "scene": "export-globe",
-      "cta": "CRAZYMOON.MX/SOCIOS",
+      "cta": "CRAZYMOON.COM.MX",
       "output": "public/media/spots/socios-es-vertical.mp4",
       "file": "media/spots/socios-es-vertical.mp4"
     },
@@ -210,7 +210,7 @@
       "use": "LinkedIn · WhatsApp · YouTube",
       "priority": "growth",
       "scene": "export-globe",
-      "cta": "CRAZYMOON.MX/EN/PARTNERS",
+      "cta": "CRAZYMOON.COM.MX",
       "output": "public/media/spots/socios-en-vertical.mp4",
       "file": "media/spots/socios-en-vertical.mp4"
     },
@@ -226,7 +226,7 @@
       "use": "LinkedIn · WhatsApp · YouTube",
       "priority": "growth",
       "scene": "export-globe",
-      "cta": "CRAZYMOON.MX/SOCIOS",
+      "cta": "CRAZYMOON.COM.MX",
       "output": "public/media/spots/socios-es-horizontal.mp4",
       "file": "media/spots/socios-es-horizontal.mp4"
     },
@@ -242,7 +242,7 @@
       "use": "LinkedIn · WhatsApp · YouTube",
       "priority": "growth",
       "scene": "export-globe",
-      "cta": "CRAZYMOON.MX/EN/PARTNERS",
+      "cta": "CRAZYMOON.COM.MX",
       "output": "public/media/spots/socios-en-horizontal.mp4",
       "file": "media/spots/socios-en-horizontal.mp4"
     },
@@ -258,7 +258,7 @@
       "use": "YouTube · sitio · reels",
       "priority": "core",
       "scene": "moon-marquee",
-      "cta": "CRAZYMOON.MX",
+      "cta": "CRAZYMOON.COM.MX",
       "output": "public/media/spots/manifiesto-es-horizontal.mp4",
       "file": "media/spots/manifiesto-es-horizontal.mp4"
     },
@@ -274,7 +274,7 @@
       "use": "YouTube · sitio · reels",
       "priority": "core",
       "scene": "moon-marquee",
-      "cta": "CRAZYMOON.MX",
+      "cta": "CRAZYMOON.COM.MX",
       "output": "public/media/spots/manifiesto-en-horizontal.mp4",
       "file": "media/spots/manifiesto-en-horizontal.mp4"
     },
@@ -290,7 +290,7 @@
       "use": "YouTube · sitio · reels",
       "priority": "core",
       "scene": "moon-marquee",
-      "cta": "CRAZYMOON.MX",
+      "cta": "CRAZYMOON.COM.MX",
       "output": "public/media/spots/manifiesto-es-vertical.mp4",
       "file": "media/spots/manifiesto-es-vertical.mp4"
     },
@@ -306,7 +306,7 @@
       "use": "YouTube · sitio · reels",
       "priority": "core",
       "scene": "moon-marquee",
-      "cta": "CRAZYMOON.MX",
+      "cta": "CRAZYMOON.COM.MX",
       "output": "public/media/spots/manifiesto-en-vertical.mp4",
       "file": "media/spots/manifiesto-en-vertical.mp4"
     }
@@ -327,7 +327,7 @@
       "use": "Feed / impresión",
       "priority": "core",
       "qr": false,
-      "cta": "crazymoon.mx",
+      "cta": "crazymoon.com.mx",
       "ctaUrl": null,
       "output": "public/media/posters/munich-helles.jpg",
       "file": "media/posters/munich-helles.jpg"
@@ -347,7 +347,7 @@
       "use": "Feed / impresión",
       "priority": "core",
       "qr": false,
-      "cta": "crazymoon.mx",
+      "cta": "crazymoon.com.mx",
       "ctaUrl": null,
       "output": "public/media/posters/honey-blonde.jpg",
       "file": "media/posters/honey-blonde.jpg"
@@ -367,7 +367,7 @@
       "use": "Feed / impresión",
       "priority": "core",
       "qr": false,
-      "cta": "crazymoon.mx",
+      "cta": "crazymoon.com.mx",
       "ctaUrl": null,
       "output": "public/media/posters/dry-irish-stout.jpg",
       "file": "media/posters/dry-irish-stout.jpg"
@@ -387,7 +387,7 @@
       "use": "Feed / impresión",
       "priority": "core",
       "qr": false,
-      "cta": "crazymoon.mx",
+      "cta": "crazymoon.com.mx",
       "ctaUrl": null,
       "output": "public/media/posters/apa-rye.jpg",
       "file": "media/posters/apa-rye.jpg"
@@ -407,7 +407,7 @@
       "use": "Feed / impresión",
       "priority": "core",
       "qr": false,
-      "cta": "crazymoon.mx",
+      "cta": "crazymoon.com.mx",
       "ctaUrl": null,
       "output": "public/media/posters/neipa.jpg",
       "file": "media/posters/neipa.jpg"
@@ -427,7 +427,7 @@
       "use": "Feed / impresión",
       "priority": "core",
       "qr": false,
-      "cta": "crazymoon.mx",
+      "cta": "crazymoon.com.mx",
       "ctaUrl": null,
       "output": "public/media/posters/hidromiel.jpg",
       "file": "media/posters/hidromiel.jpg"

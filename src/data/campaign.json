@@ -1,6 +1,6 @@
 {
   "campaign": "2026",
-  "baseUrl": "https://crazymoon-web.vercel.app",
+  "baseUrl": "https://luxnovalab.shop/crazymoon",
   "formats": {
     "vertical": { "ratio": "9:16", "width": 1080, "height": 1920, "label": "Vertical 9:16" },
     "feed": { "ratio": "4:5", "width": 1080, "height": 1350, "label": "Feed 4:5" },
@@ -22,7 +22,7 @@
             ["11.5% ABV", "Miel de la Huasteca.", "Levadura noruega y paciencia."],
             ["DULCE · FLORAL", "Pídela en el Tap Room.", "Cholula, Puebla."]
           ],
-          "cta": "CRAZYMOON.MX/HIDROMIEL"
+          "cta": "CRAZYMOON.COM.MX"
         },
         "en": {
           "beats": [
@@ -30,7 +30,7 @@
             ["11.5% ABV", "Huasteca honey.", "Norwegian yeast and patience."],
             ["SWEET · FLORAL", "Find it at the Tap Room.", "Cholula, Puebla."]
           ],
-          "cta": "CRAZYMOON.MX/EN/MEAD"
+          "cta": "CRAZYMOON.COM.MX"
         }
       }
     },
@@ -49,7 +49,7 @@
             ["COCINA DE HUMO", "Seis estilos", "en barril."],
             ["MAR–DOM", "Reserva por WhatsApp.", "Av. Miguel Hidalgo 106 A."]
           ],
-          "cta": "CRAZYMOON.MX/TAPROOM"
+          "cta": "CRAZYMOON.COM.MX"
         },
         "en": {
           "beats": [
@@ -57,7 +57,7 @@
             ["SMOKE KITCHEN", "Six beers", "on tap."],
             ["TUE–SUN", "Book on WhatsApp.", "Av. Miguel Hidalgo 106 A."]
           ],
-          "cta": "CRAZYMOON.MX/EN/TAPROOM"
+          "cta": "CRAZYMOON.COM.MX"
         }
       }
     },
@@ -74,17 +74,17 @@
           "beats": [
             ["SOCIOS", "100+ bares", "ya lo hacen."],
             ["DISTRIBUCIÓN", "Lleva Crazy Moon", "a tu carta."],
-            ["LATA · BARRIL · MAQUILA", "Hablemos.", "crazymoon.mx/socios"]
+            ["LATA · BARRIL · MAQUILA", "Hablemos.", "crazymoon.com.mx"]
           ],
-          "cta": "CRAZYMOON.MX/SOCIOS"
+          "cta": "CRAZYMOON.COM.MX"
         },
         "en": {
           "beats": [
             ["PARTNERS", "100+ bars", "already do."],
             ["DISTRIBUTION", "Put Crazy Moon", "on your list."],
-            ["CAN · KEG · CONTRACT", "Let’s talk.", "crazymoon.mx/en/partners"]
+            ["CAN · KEG · CONTRACT", "Let’s talk.", "crazymoon.com.mx"]
           ],
-          "cta": "CRAZYMOON.MX/EN/PARTNERS"
+          "cta": "CRAZYMOON.COM.MX"
         }
       }
     },
@@ -103,7 +103,7 @@
             ["LO HICIMOS TODO", "Abrimos otro tap room.", "Hicimos hidromiel. Ganamos premios."],
             ["CHOLULA · MÉXICO", "La vida sabe mejor", "bajo Crazy Moon."]
           ],
-          "cta": "CRAZYMOON.MX"
+          "cta": "CRAZYMOON.COM.MX"
         },
         "en": {
           "beats": [
@@ -111,7 +111,7 @@
             ["WE DID IT ALL", "We opened another taproom.", "We made mead. We won awards."],
             ["CHOLULA · MEXICO", "Life tastes better", "under Crazy Moon."]
           ],
-          "cta": "CRAZYMOON.MX"
+          "cta": "CRAZYMOON.COM.MX"
         }
       }
     }
@@ -187,7 +187,7 @@
           "subline": "No es cerveza. Es hidromiel.",
           "note": "Miel multifloral · levadura noruega · 11.5% ABV",
           "cta": "Pídelo por WhatsApp",
-          "ctaUrl": "https://crazymoon-web.vercel.app/?utm_source=poster&utm_medium=print&utm_campaign=hidromiel-2026"
+          "ctaUrl": "https://luxnovalab.shop/crazymoon/?utm_source=poster&utm_medium=print&utm_campaign=hidromiel-2026"
         },
         "en": {
           "eyebrow": "SEASON · MEAD",
@@ -195,7 +195,7 @@
           "subline": "Not beer. Mead.",
           "note": "Multi-flower honey · Norwegian yeast · 11.5% ABV",
           "cta": "Order on WhatsApp",
-          "ctaUrl": "https://crazymoon-web.vercel.app/en/?utm_source=poster&utm_medium=print&utm_campaign=hidromiel-2026"
+          "ctaUrl": "https://luxnovalab.shop/crazymoon/en/?utm_source=poster&utm_medium=print&utm_campaign=hidromiel-2026"
         }
       }
     },
@@ -215,7 +215,7 @@
           "subline": "Tu carta necesita una luna.",
           "note": "Lata · barril · maquila · exportación",
           "cta": "Escanea y hablemos",
-          "ctaUrl": "https://crazymoon-web.vercel.app/socios/?utm_source=poster&utm_medium=print&utm_campaign=socios-2026"
+          "ctaUrl": "https://luxnovalab.shop/crazymoon/socios/?utm_source=poster&utm_medium=print&utm_campaign=socios-2026"
         },
         "en": {
           "eyebrow": "BUSINESS PARTNERS",
@@ -223,7 +223,7 @@
           "subline": "Your list needs a moon.",
           "note": "Cans · kegs · contract brewing · export",
           "cta": "Scan and let’s talk",
-          "ctaUrl": "https://crazymoon-web.vercel.app/en/partners/?utm_source=poster&utm_medium=print&utm_campaign=socios-2026"
+          "ctaUrl": "https://luxnovalab.shop/crazymoon/en/partners/?utm_source=poster&utm_medium=print&utm_campaign=socios-2026"
         }
       }
     }
