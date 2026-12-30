@@ -1794,11 +1794,63 @@ const messages = {
     align-items: center;
     overflow: hidden;
     padding-block: clamp(52px, 7vw, 96px);
-    border-top: 1px solid rgb(243 232 215 / 0.08);
     background:
       var(--fx-grain-2),
       radial-gradient(circle at 72% 44%, color-mix(in srgb, var(--block-accent) 26%, transparent), transparent 48%),
       linear-gradient(135deg, color-mix(in srgb, var(--block-accent) 14%, var(--ink)) 0%, color-mix(in srgb, var(--block-accent) 4%, var(--ink)) 56%, var(--ink) 100%);
+  }
+
+  /* Fundido de entrada/salida en cada bloque de color para evitar cortes duros */
+  .fx-block::before,
+  .fx-serve::before,
+  .fx-final::before,
+  .fx-footer::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 0;
+    height: clamp(90px, 16vh, 200px);
+    z-index: 0;
+    pointer-events: none;
+    background: linear-gradient(180deg, var(--ink) 0%, transparent 100%);
+  }
+
+  .fx-serve::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: clamp(90px, 16vh, 200px);
+    z-index: 0;
+    pointer-events: none;
+    background: linear-gradient(0deg, var(--ink) 0%, transparent 100%);
+  }
+
+  .fx-block::after,
+  .fx-carousel::after,
+  .fx-final::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: clamp(90px, 16vh, 200px);
+    z-index: 0;
+    pointer-events: none;
+    background: linear-gradient(0deg, var(--ink) 0%, transparent 100%);
+  }
+
+  .fx-carousel > * {
+    position: relative;
+    z-index: 1;
+  }
+
+  .fx-serve__inner,
+  .fx-final__inner {
+    position: relative;
+    z-index: 1;
   }
 
   .fx-block--honey {
