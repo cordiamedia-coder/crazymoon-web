@@ -26,6 +26,7 @@ const p = pages.beers;
 
   <section class="section">
     <div class="container">
+      <h2 class="sr-only">{lang === 'es' ? 'Seis lunas: cerveza e hidromiel' : 'Six moons: beer and mead'}</h2>
       <div class="beers-grid">
         {beers.map((beer) => <BeerCard beer={beer} lang={lang} />)}
       </div>

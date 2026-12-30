@@ -35,8 +35,11 @@ const { lang } = Astro.props;
   const yes = document.querySelector<HTMLButtonElement>('[data-age-yes]');
   const no = document.querySelector<HTMLButtonElement>('[data-age-no]');
 
+  const background = Array.from(document.querySelectorAll<HTMLElement>('header, main, footer, .skip-link'));
+
   function closeGate() {
     document.documentElement.classList.add('age-ok');
+    background.forEach((el) => el.removeAttribute('inert'));
     try {
       localStorage.setItem('cmAge', '1');
     } catch (e) {}
@@ -44,6 +47,7 @@ const { lang } = Astro.props;
   }
 
   if (gate && !document.documentElement.classList.contains('age-ok')) {
+    background.forEach((el) => el.setAttribute('inert', ''));
     const first = gate.querySelector<HTMLElement>('button, a, input');
     window.setTimeout(() => first?.focus(), 60);
 

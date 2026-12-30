@@ -81,7 +81,8 @@ const spec = [
   }
 
   .beer-card__style {
-    color: var(--accent);
+    /* mezcla con la tinta clara para que el acento nunca baje de 4.5:1 sobre la superficie oscura */
+    color: color-mix(in srgb, var(--accent) 62%, #f3eadb);
     font-size: 0.78rem;
   }
 

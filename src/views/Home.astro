@@ -69,7 +69,6 @@ const messages = {
   next: { es: 'Siguiente luna', en: 'Next moon' },
   detail: { es: 'Ver ficha', en: 'See details' },
   store: { es: 'Comprar en la tienda', en: 'Buy at the store' },
-  abvUnknown: { es: 'ABV no publicado', en: 'ABV not published' },
   b2bCta: { es: 'Conoce el programa de socios', en: 'See the partner program' },
   b2bWa: { es: 'Hablemos por WhatsApp', en: 'Chat on WhatsApp' },
   finalLines: { es: ['No es', 'Cerveza.', 'Es hidromiel.'], en: ['Not', 'beer.', 'It is mead.'] },
@@ -260,7 +259,7 @@ const messages = {
             </div>
             <div class="fx-slide__info">
               <p class="fx-slide__spec mono">
-                {beer.abv === null ? messages.abvUnknown[lang] : `${beer.abv}% ABV`} · {beer.style}
+                {beer.abv === null ? beer.style : `${beer.abv}% ABV · ${beer.style}`}
               </p>
               <h3>{beer.name}</h3>
               <p class="fx-slide__desc">{beer.description[lang]}</p>

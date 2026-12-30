@@ -147,6 +147,24 @@ const t = {
     const submit = form.querySelector<HTMLButtonElement>('button[type="submit"]');
     const elapsed = form.querySelector<HTMLInputElement>('input[name="elapsedMs"]');
     const isEs = document.documentElement.lang === 'es';
+    const waFallback = form.querySelector<HTMLAnchorElement>('.b2b-fallback a[href*="wa.me"]');
+    const waNumber = waFallback ? new URL(waFallback.href).pathname.replace(/\D/g, '') : '';
+    const prefillWhatsApp = (data: Record<string, unknown>) => {
+      if (!waFallback || !waNumber) return;
+      const label = (name: string, fallback: string) => {
+        const el = form.querySelector<HTMLSelectElement>(`[name="${name}"]`);
+        return el?.selectedOptions?.[0]?.textContent?.trim() || fallback;
+      };
+      const lines = [
+        isEs ? 'Hola Crazy Moon, quiero llevar Crazy Moon a mi negocio:' : 'Hi Crazy Moon, I would like to carry Crazy Moon:',
+        `${data.name ?? ''} — ${data.company ?? ''}`,
+        `${isEs ? 'Tipo' : 'Type'}: ${label('businessType', String(data.businessType ?? ''))} · ${isEs ? 'Ciudad' : 'City'}: ${data.city ?? ''}`,
+        `${isEs ? 'Volumen' : 'Volume'}: ${label('volume', String(data.volume ?? ''))}`,
+        data.message ? `${isEs ? 'Mensaje' : 'Message'}: ${data.message}` : '',
+        `${data.email ?? ''} · ${data.phone ?? ''}`,
+      ].filter((line) => String(line).trim().length > 0);
+      waFallback.href = `https://wa.me/${waNumber}?text=${encodeURIComponent(lines.join('\n'))}`;
+    };
     const labels = {
       sending: isEs ? 'Enviando…' : 'Sending…',
       success: isEs ? 'Recibimos tu solicitud. Te contactaremos pronto.' : 'We received your request. We will contact you soon.',
@@ -242,10 +260,12 @@ const t = {
           const code = result.error ?? (response.status === 429 ? 'RATE_LIMITED' : 'SEND_FAILED');
           setStatus(code === 'RATE_LIMITED' ? labels.rate : code === 'VALIDATION' ? labels.validation : labels.failed, 'error');
           track('b2b_form_error', { code, ...utmTrack });
+          if (code !== 'VALIDATION') prefillWhatsApp(payload);
         }
       } catch {
         setStatus(labels.failed, 'error');
         track('b2b_form_error', { code: 'NETWORK', ...utmTrack });
+        prefillWhatsApp(payload);
       } finally {
         sending = false;
         if (submit) submit.disabled = false;
