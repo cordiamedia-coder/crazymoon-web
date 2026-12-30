@@ -6,5 +6,11 @@
   Header always set Referrer-Policy "strict-origin-when-cross-origin"
 </IfModule>
 
+# Endpoint B2B en PHP (Hostinger no ejecuta la función serverless de Vercel)
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  RewriteRule ^api/b2b-lead/?$ api/b2b-lead.php [L,QSA]
+</IfModule>
+
 # Mantener la 404 propia cuando el sitio vive en /crazymoon (Hostinger/LiteSpeed)
 ErrorDocument 404 /crazymoon/404.html

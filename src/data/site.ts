@@ -11,7 +11,7 @@ export const site = {
   phone: '+52 222 261 9290',
   phoneHref: 'tel:+522222619290',
   whatsapp: '522222619290',
-  email: 'info@crazymoon.mx',
+  email: 'info@crazymoon.com.mx',
   address: {
     street: 'Av. Miguel Hidalgo 106 A',
     neighborhood: 'Centro',
