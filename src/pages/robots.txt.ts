@@ -6,6 +6,7 @@ export const GET: APIRoute = () => {
     'User-agent: *',
     'Allow: /',
     'Disallow: /render/',
+    'Disallow: /prospeccion/',
     '',
     `Sitemap: ${absolute('/sitemap-index.xml')}`,
     '',
